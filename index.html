@@ -872,8 +872,8 @@ function stage(f){
   return `<div class="stage draw"><span class="badge ${f.tipo.toLowerCase()}">${f.tipo}</span><div class="${cls}" style="--fill:${s.fill};--sheen:${s.sheen};--glow:${s.glow}" role="img" aria-label="Ilustração do rolo ${f.nome}"><div class="fil"></div><div class="hub"></div></div><span class="ilus">ilustração</span></div>`;
 }
 function render(){
-  const term=norm(q.value.trim());
-  const list=ALL.filter(f=>(tipo==="Todos"||f.tipo===tipo||f.cat===tipo) && (!term || norm(`${f.nome} ${f.marca} ${LABEL[f.acab]||""} ${f.tipo} ${f.cat} ${f.desc||""}`).includes(term)))
+  const terms=norm(q.value.trim()).split(/\s+/).filter(Boolean);
+  const list=ALL.filter(f=>(tipo==="Todos"||f.tipo===tipo||f.cat===tipo) && (!terms.length || (h=>terms.every(w=>h.includes(w)))(norm(`${f.nome} ${f.marca} ${LABEL[f.acab]||""} ${f.tipo} ${f.cat} ${f.desc||""}`))))
     .sort((a,b)=>ESG.has(a.id)-ESG.has(b.id)||a.tipo.localeCompare(b.tipo)||a.preco-b.preco||a.nome.localeCompare(b.nome,"pt-BR"));
   const card=f=>`<article class="card${picked.has(f.id)?" sel":""}${ESG.has(f.id)?" esg":""}" data-id="${f.id}">
       ${stage(f)}${ESG.has(f.id)?'<span class="esg-tag">Esgotado</span>':CHEG.has(f.id)?'<span class="cheg-tag">Chegando</span>':""}
@@ -886,7 +886,7 @@ function render(){
       <div class="foot"><div class="price">${f.preco==null?`<span class="comb">A combinar</span>`:`<small>R$</small>${num(f.preco)}`}${f.parc?`<span class="parc">${f.parc}</span>`:""}</div>
         ${ESG.has(f.id)?`<button class="pick" type="button" disabled>Esgotado</button>`:`<button class="pick" type="button" aria-pressed="${picked.has(f.id)}">${picked.has(f.id)?(CHEG.has(f.id)?"✓ Reservado":"✓ Escolhido"):(CHEG.has(f.id)?"Reservar":"Quero")}</button>`}</div>
     </article>`;
-  grid.innerHTML=CATS.map(([c,h])=>{ const it=list.filter(f=>f.cat===c); return it.length?`<h2 class="sec">${c}</h2><p class="hint">${h} Toque em <b>Quero</b> para montar sua lista.</p><div class="grid">${it.map(card).join("")}</div>${c==="Serviços"&&!term?PORTF:""}`:""; }).join("");
+  grid.innerHTML=CATS.map(([c,h])=>{ const it=list.filter(f=>f.cat===c); return it.length?`<h2 class="sec">${c}</h2><p class="hint">${h} Toque em <b>Quero</b> para montar sua lista.</p><div class="grid">${it.map(card).join("")}</div>${c==="Serviços"&&!terms.length?PORTF:""}`:""; }).join("");
   empty.hidden=list.length>0;
 }
 function qtd(sel){ const n=sel.length, r=sel.filter(f=>f.cat==="Filamentos").length; return r===n?`${n} rolo${n>1?"s":""}`:`${n} ${n>1?"itens":"item"}`; }
