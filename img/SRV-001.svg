@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<rect width="400" height="400" fill="#FFF4E8"/>
+<g fill="none" stroke="#F7931E" stroke-width="6" stroke-linecap="round" opacity=".85">
+<path d="M150 70c-12-14 12-24 0-40"/><path d="M200 66c-12-14 12-24 0-40"/><path d="M250 70c-12-14 12-24 0-40"/></g>
+<rect x="95" y="215" width="210" height="135" rx="16" fill="#2B2B2B"/>
+<path d="M105 225V150a95 70 0 0 1 190 0v75z" fill="#DDEFF7" fill-opacity=".55" stroke="#9BB7C4" stroke-width="4"/>
+<circle cx="200" cy="190" r="72" fill="#F7931E"/>
+<g stroke="#D9790E" stroke-width="3" fill="none"><circle cx="200" cy="190" r="62"/><circle cx="200" cy="190" r="52"/><circle cx="200" cy="190" r="42"/></g>
+<circle cx="200" cy="190" r="24" fill="#3a3a3a"/><circle cx="200" cy="190" r="9" fill="#FFF4E8"/>
+<rect x="95" y="215" width="210" height="135" rx="16" fill="#2B2B2B"/>
+<rect x="120" y="245" width="100" height="44" rx="6" fill="#111"/>
+<text x="170" y="275" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" fill="#7CFFB2" text-anchor="middle">55°C</text>
+<circle cx="260" cy="267" r="18" fill="#555" stroke="#777" stroke-width="3"/>
+<text x="170" y="322" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#bbb" text-anchor="middle">umidade 12%</text>
+</svg>

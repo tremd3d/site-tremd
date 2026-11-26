@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tremd3d.com.br/sitemap.xml
