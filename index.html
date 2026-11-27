@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://tremd3d.com.br/">
 <meta property="og:image" content="https://tremd3d.com.br/img/PRT-001.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23f7931e'%3ETD%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "TremD Impressões 3D", "url": "https://tremd3d.com.br/", "image": "https://tremd3d.com.br/img/PRT-001.jpg", "description": "Filamentos PLA e PETG a pronta entrega, acessórios para impressora 3D, peças impressas sob encomenda e serviços de impressão 3D em Montes Claros – MG.", "telephone": "+55-38-99981-1981", "address": {"@type": "PostalAddress", "addressLocality": "Montes Claros", "addressRegion": "MG", "addressCountry": "BR"}, "areaServed": {"@type": "City", "name": "Montes Claros"}, "sameAs": ["https://www.instagram.com/tremd_impressoes3d/"], "paymentAccepted": "Pix, cartão de crédito", "priceRange": "R$"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "TremD Impressões 3D", "url": "https://tremd3d.com.br/", "image": "https://tremd3d.com.br/img/PRT-001.jpg", "description": "Filamentos PLA, PETG, ABS e TPU a pronta entrega, acessórios para impressora 3D, peças impressas sob encomenda e serviços de impressão 3D em Montes Claros – MG.", "telephone": "+55-38-99981-1981", "address": {"@type": "PostalAddress", "addressLocality": "Montes Claros", "addressRegion": "MG", "addressCountry": "BR"}, "areaServed": {"@type": "City", "name": "Montes Claros"}, "sameAs": ["https://www.instagram.com/tremd_impressoes3d/"], "paymentAccepted": "Pix, cartão de crédito", "priceRange": "R$"}</script>
 
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -94,6 +94,8 @@ main .wrap { padding-block: 24px 140px; }
 .stage.draw { background: linear-gradient(180deg, #f3f1ed, #ebe8e2); }
 .badge { position: absolute; top: 8px; left: 8px; font: 800 11px var(--display); letter-spacing: .08em; background: var(--ink); color: #fff; padding: 3px 8px; border-radius: 6px; z-index: 2; }
 .badge.petg { background: #fff; color: var(--ink); border: 1.5px solid var(--ink); }
+.badge.abs { background: #b3261e; }
+.badge.tpu { background: #1f5fbf; }
 .ilus { position: absolute; bottom: 8px; right: 8px; font-size: 10px; color: var(--muted); background: rgba(255,255,255,.85); padding: 1px 6px; border-radius: 4px; }
 
 /* Rolo ilustrativo (quando não há foto) */
@@ -455,7 +457,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
       <div class="s-txt">
         <h1 class="kick">Filamento PLA e PETG em Montes Claros&nbsp;–&nbsp;MG</h1>
         <h2 class="ht">Filamento bom, cor que você quer e preço justo.</h2>
-        <p>PLA e PETG das marcas que a gente usa todo dia: silk, translúcido, matte, metálico e as cores básicas.</p>
+        <p>PLA, PETG, ABS e TPU das marcas que a gente usa todo dia: silk, translúcido, matte, metálico e as cores básicas.</p>
         <a class="cta" href="#produtos" data-go="Filamentos">Ver filamentos</a>
       </div>
       <div class="s-pics">
@@ -514,7 +516,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
 <main id="produtos">
 
 <section class="cats wrap" aria-label="Compre por categoria">
-  <a href="#produtos" data-go="Filamentos" class="cat"><img src="img/FIL-047-real.jpg" alt=""><span>Filamentos<small>PLA e PETG</small></span></a>
+  <a href="#produtos" data-go="Filamentos" class="cat"><img src="img/FIL-047-real.jpg" alt=""><span>Filamentos<small>PLA, PETG, ABS e TPU</small></span></a>
   <a href="#produtos" data-go="Acessórios" class="cat"><img src="img/ACE-003-real.jpg" alt=""><span>Acessórios<small>Placas, bicos, colas e mais</small></span></a>
   <a href="#produtos" data-go="Impressos 3D" class="cat"><img src="img/PORT-2.jpg" alt=""><span>Impressos 3D<small>Peças prontas e sob encomenda</small></span></a>
   <a href="#produtos" data-go="Serviços" class="cat"><img src="img/PORT-5.jpg" alt=""><span>Serviços<small>Secagem, ajuste e projetos</small></span></a>
@@ -767,6 +769,8 @@ const F = [
   ["FIL-049","PLA","Masterprint","Azul","#1565C0","solido",120,0],
   ["FIL-050","PETG","Masterprint","Marrom","#4E342E","solido",95,1],
 ["FIL-051","PETG","Polimus","Preto Brilho","#111111","solido",85,1],
+  ["FIL-052","ABS","Masterprint","Preto","#111111","solido",105,1],
+  ["FIL-053","TPU","Masterprint","Preto Flexível","#111111","solido",160,1],
 ].map(([id,tipo,marca,nome,hex,acab,preco,foto,cores,transl,silk])=>({id,cat:"Filamentos",un:"rolo",tipo,marca,nome,hex,acab,preco,foto,cores,transl,silk}));
 // outros produtos: [id, categoria, tipo, marca, nome, detalhe, preço, unidade]
 const P = [
@@ -821,8 +825,8 @@ const PORT = [["img/PORT-4.jpg","Brinquedos educativos"],["img/PORT-5.jpg","Chav
 const PORTF = `<h3 class="sec2">Portfólio</h3><p class="hint">Alguns trabalhos feitos aqui (mais no <a href="https://www.instagram.com/tremd_impressoes3d/" target="_blank" rel="noopener">@tremd_impressoes3d</a>). Quer uma peça sob medida? Me chama no WhatsApp para um orçamento.</p><div class="port">${PORT.map(([src,t])=>`<figure><img src="${src}" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join("")}</div>`;
 const CATS = [["Filamentos","Preço por rolo."],["Acessórios","Preço por unidade."],["Impressos 3D","Peças impressas aqui na TremD. Preço por unidade."],["Serviços","Serviços feitos aqui na TremD."]];
 // fotos reais do estoque (aparecem como 2ª foto, arrastando para o lado)
-const REAL = {"ACE-010":"img/ACE-010-real.jpg","FIL-018":"img/FIL-018-real.jpg","FIL-024":"img/FIL-024-real.jpg","FIL-019":"img/FIL-019-real.jpg","FIL-021":"img/FIL-021-real.jpg","FIL-041":"img/FIL-041-real.jpg","FIL-027":"img/FIL-027-real.jpg","FIL-009":"img/FIL-009-real.jpg","FIL-017":"img/FIL-017-real.jpg","FIL-032":"img/FIL-032-real.jpg","FIL-014":["img/FIL-014-real.jpg","img/FIL-014-real2.jpg"],"FIL-043":["img/FIL-043-real.jpg","img/FIL-043-real2.jpg"],"IMP-002":["img/IMP-002-real.jpg","img/IMP-002-real2.jpg"],"IMP-001":["img/IMP-001-real.jpg","img/IMP-001-real2.jpg","img/IMP-001-real3.jpg"],"ACE-003":"img/ACE-003-real.jpg","ACE-002":["img/ACE-002-real.jpg","img/ACE-002-real2.jpg"],"FIL-047":["img/FIL-047-real.jpg","img/FIL-047-real2.jpg","img/FIL-047-real3.jpg"],"FIL-034":["img/FIL-034-real.jpg","img/FIL-034-real2.jpg"],"FIL-023":["img/FIL-023-real.jpg","img/FIL-023-real2.jpg"],"FIL-050":["img/FIL-050-real.jpg","img/FIL-050-real2.jpg"],"FIL-051":["img/FIL-051-real.jpg","img/FIL-051-real2.jpg"]};
-const IMG = {"FIL-050":"img/FIL-050.jpg","FIL-051":"img/FIL-051.jpg","ACE-013":"img/ACE-013.jpg","ACE-011":"img/ACE-011.svg","ACE-012":"img/ACE-012.svg","SRV-003": "img/SRV-003.svg", "SRV-004": "img/SRV-004.svg", "SRV-002": ["img/PORT-5.jpg","img/PORT-4.jpg","img/PORT-6.jpg","img/PORT-3.jpg"], "SRV-001": "img/SRV-001.svg", "ACE-009": ["img/ACE-009.jpg","img/ACE-009b.jpg","img/ACE-009c.jpg"], "ACE-008": ["img/ACE-008.jpg","img/ACE-008b.jpg"], "ACE-007": ["img/ACE-007.jpg","img/ACE-007b.jpg"], "ACE-006": ["img/ACE-006.jpg","img/ACE-006b.jpg","img/ACE-006c.jpg"], "ACE-005": ["img/ACE-005.jpg","img/ACE-005b.jpg"], "ACE-004": "img/ACE-004.jpg", "ACE-001": "img/ACE-001.jpg", "FIL-001": "img/FIL-001.jpg", "FIL-002": "img/FIL-002.jpg", "FIL-003": "img/FIL-003.jpg", "FIL-004": "img/FIL-004.jpg", "FIL-005": "img/FIL-005.jpg", "FIL-006": "img/FIL-006.jpg", "FIL-007": "img/FIL-007.jpg", "FIL-008": "img/FIL-008.jpg", "FIL-010": "img/FIL-010.jpg", "FIL-011": "img/FIL-011.jpg", "FIL-012": "img/FIL-012.jpg", "FIL-013": "img/FIL-013.jpg", "FIL-015": "img/FIL-015.jpg", "FIL-016": "img/FIL-016.jpg", "FIL-018": "img/FIL-018.jpg", "FIL-020": "img/FIL-020.jpg", "FIL-022": "img/FIL-022.jpg", "FIL-023": "img/FIL-023.jpg", "FIL-024": "img/FIL-024.jpg", "FIL-025": "img/FIL-025.jpg", "FIL-026": "img/FIL-026.jpg", "FIL-027": "img/FIL-027.jpg", "FIL-028": "img/FIL-028.jpg", "FIL-029": "img/FIL-029.jpg", "FIL-030": "img/FIL-030.jpg", "FIL-031": "img/FIL-031.jpg", "FIL-033": "img/FIL-033.jpg", "FIL-034": "img/FIL-034.jpg", "FIL-035": "img/FIL-035.jpg", "FIL-036": "img/FIL-036.jpg", "FIL-037": "img/FIL-037.jpg", "FIL-038": "img/FIL-038.jpg", "FIL-039": "img/FIL-039.jpg", "FIL-040": "img/FIL-040.jpg", "FIL-042": "img/FIL-042.jpg", "FIL-044": "img/FIL-044.jpg", "FIL-045": "img/FIL-045.jpg", "FIL-046": "img/FIL-046.jpg"};
+const REAL = {"FIL-052":["img/FIL-052-real.jpg","img/FIL-052-real2.jpg"],"FIL-053":["img/FIL-053-real.jpg","img/FIL-053-real2.jpg","img/FIL-053-real3.jpg"],"FIL-026":["img/FIL-026-real.jpg","img/FIL-026-real2.jpg","img/FIL-026-real3.jpg"],"ACE-010":"img/ACE-010-real.jpg","FIL-018":"img/FIL-018-real.jpg","FIL-024":"img/FIL-024-real.jpg","FIL-019":"img/FIL-019-real.jpg","FIL-021":"img/FIL-021-real.jpg","FIL-041":"img/FIL-041-real.jpg","FIL-027":"img/FIL-027-real.jpg","FIL-009":"img/FIL-009-real.jpg","FIL-017":"img/FIL-017-real.jpg","FIL-032":"img/FIL-032-real.jpg","FIL-014":["img/FIL-014-real.jpg","img/FIL-014-real2.jpg"],"FIL-043":["img/FIL-043-real.jpg","img/FIL-043-real2.jpg"],"IMP-002":["img/IMP-002-real.jpg","img/IMP-002-real2.jpg"],"IMP-001":["img/IMP-001-real.jpg","img/IMP-001-real2.jpg","img/IMP-001-real3.jpg"],"ACE-003":"img/ACE-003-real.jpg","ACE-002":["img/ACE-002-real.jpg","img/ACE-002-real2.jpg"],"FIL-047":["img/FIL-047-real.jpg","img/FIL-047-real2.jpg","img/FIL-047-real3.jpg"],"FIL-034":["img/FIL-034-real.jpg","img/FIL-034-real2.jpg"],"FIL-023":["img/FIL-023-real.jpg","img/FIL-023-real2.jpg"],"FIL-050":["img/FIL-050-real.jpg","img/FIL-050-real2.jpg"],"FIL-051":["img/FIL-051-real.jpg","img/FIL-051-real2.jpg"]};
+const IMG = {"FIL-052":"img/FIL-052.jpg","FIL-053":"img/FIL-053.jpg","FIL-050":"img/FIL-050.jpg","FIL-051":"img/FIL-051.jpg","ACE-013":"img/ACE-013.jpg","ACE-011":"img/ACE-011.svg","ACE-012":"img/ACE-012.svg","SRV-003": "img/SRV-003.svg", "SRV-004": "img/SRV-004.svg", "SRV-002": ["img/PORT-5.jpg","img/PORT-4.jpg","img/PORT-6.jpg","img/PORT-3.jpg"], "SRV-001": "img/SRV-001.svg", "ACE-009": ["img/ACE-009.jpg","img/ACE-009b.jpg","img/ACE-009c.jpg"], "ACE-008": ["img/ACE-008.jpg","img/ACE-008b.jpg"], "ACE-007": ["img/ACE-007.jpg","img/ACE-007b.jpg"], "ACE-006": ["img/ACE-006.jpg","img/ACE-006b.jpg","img/ACE-006c.jpg"], "ACE-005": ["img/ACE-005.jpg","img/ACE-005b.jpg"], "ACE-004": "img/ACE-004.jpg", "ACE-001": "img/ACE-001.jpg", "FIL-001": "img/FIL-001.jpg", "FIL-002": "img/FIL-002.jpg", "FIL-003": "img/FIL-003.jpg", "FIL-004": "img/FIL-004.jpg", "FIL-005": "img/FIL-005.jpg", "FIL-006": "img/FIL-006.jpg", "FIL-007": "img/FIL-007.jpg", "FIL-008": "img/FIL-008.jpg", "FIL-010": "img/FIL-010.jpg", "FIL-011": "img/FIL-011.jpg", "FIL-012": "img/FIL-012.jpg", "FIL-013": "img/FIL-013.jpg", "FIL-015": "img/FIL-015.jpg", "FIL-016": "img/FIL-016.jpg", "FIL-018": "img/FIL-018.jpg", "FIL-020": "img/FIL-020.jpg", "FIL-022": "img/FIL-022.jpg", "FIL-023": "img/FIL-023.jpg", "FIL-024": "img/FIL-024.jpg", "FIL-025": "img/FIL-025.jpg", "FIL-026": "img/FIL-026.jpg", "FIL-027": "img/FIL-027.jpg", "FIL-028": "img/FIL-028.jpg", "FIL-029": "img/FIL-029.jpg", "FIL-030": "img/FIL-030.jpg", "FIL-031": "img/FIL-031.jpg", "FIL-033": "img/FIL-033.jpg", "FIL-034": "img/FIL-034.jpg", "FIL-035": "img/FIL-035.jpg", "FIL-036": "img/FIL-036.jpg", "FIL-037": "img/FIL-037.jpg", "FIL-038": "img/FIL-038.jpg", "FIL-039": "img/FIL-039.jpg", "FIL-040": "img/FIL-040.jpg", "FIL-042": "img/FIL-042.jpg", "FIL-044": "img/FIL-044.jpg", "FIL-045": "img/FIL-045.jpg", "FIL-046": "img/FIL-046.jpg"};
 
 // esgotados: faixa sobre a foto, vão para o fim da seção e não entram na lista
 const ESG = new Set(["FIL-006"]);
@@ -861,7 +865,7 @@ const chips=$("chips"), grid=$("grid"), q=$("q"), empty=$("empty");
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 
 function renderChips(){
-  const opts=[["Todos",ALL.length],["PLA",F.filter(f=>f.tipo==="PLA").length],["PETG",F.filter(f=>f.tipo==="PETG").length]].concat(CATS.slice(1).map(([c])=>[c,P.filter(f=>f.cat===c).length]));
+  const opts=[["Todos",ALL.length],["PLA",F.filter(f=>f.tipo==="PLA").length],["PETG",F.filter(f=>f.tipo==="PETG").length],["ABS",F.filter(f=>f.tipo==="ABS").length],["TPU",F.filter(f=>f.tipo==="TPU").length]].concat(CATS.slice(1).map(([c])=>[c,P.filter(f=>f.cat===c).length]));
   chips.innerHTML=opts.map(([t,n])=>`<button class="chip" type="button" data-t="${t}" aria-pressed="${t===tipo}">${t}<span class="n">${n}</span></button>`).join("");
 }
 function stage(f){
