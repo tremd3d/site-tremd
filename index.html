@@ -530,9 +530,9 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
   <div class="slide on s-bf">
     <div class="wrap s-in">
       <div class="s-txt">
-        <span class="kick">Ressaca Black Friday</span>
+        <span class="kick">Ressaca Black Friday · até 12/12</span>
         <h2 class="ht">Levando 2 rolos, cada um sai R$&nbsp;5 mais barato.</h2>
-        <p>PETG Preto Masterprint de R$&nbsp;90 por <b>R$&nbsp;85</b> e PETG Branco Hexa de R$&nbsp;85 por <b>R$&nbsp;80</b> cada, a partir de 2 unidades. Enquanto durar o estoque.</p>
+        <p>PETG Preto Masterprint de R$&nbsp;90 por <b>R$&nbsp;85</b> e PETG Branco Hexa de R$&nbsp;85 por <b>R$&nbsp;80</b> cada, a partir de 2 unidades. Válido até 12/12.</p>
         <a class="cta" href="#produtos" data-go="PETG">Aproveitar a promoção</a>
       </div>
       <div class="s-pics">
@@ -896,7 +896,10 @@ const F = [
 ].map(([id,tipo,marca,nome,hex,acab,preco,foto,cores,transl,silk])=>({id,cat:"Filamentos",un:"rolo",tipo,marca,nome,hex,acab,preco,foto,cores,transl,silk}));
 // promoção por quantidade: aparece embaixo do preço e vai na mensagem do WhatsApp
 // {id: {min: a partir de quantas unidades, preco: preço de cada unidade na promoção}}
-const PROMO = {"FIL-016":{min:2,preco:85},"FIL-014":{min:2,preco:80}};
+// Ressaca Black Friday: sai sozinha (desconto e slide) depois de 12/12/2026
+const PROMO_ATE = new Date("2026-12-12T23:59:59-03:00");
+const PROMO = new Date() <= PROMO_ATE ? {"FIL-016":{min:2,preco:85},"FIL-014":{min:2,preco:80}} : {};
+if (new Date() > PROMO_ATE) { document.querySelector(".hero .s-bf")?.remove(); document.querySelector(".hero .slide")?.classList.add("on"); }
 F.forEach(f=>{ const p=PROMO[f.id]; if (p) { f.promo=p; f.parc=`R$ ${p.preco} cada levando ${p.min} ou mais`; } });
 // outros produtos: [id, categoria, tipo, marca, nome, detalhe, preço, unidade]
 const P = [
