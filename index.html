@@ -586,16 +586,12 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
     <p class="empty" id="empty" hidden>Nenhum produto com esse nome. Tenta outra cor ou me chama no WhatsApp.</p>
     <section class="lead" aria-labelledby="lead-t">
       <h3 id="lead-t">Quer receber novidades e promoções?</h3>
-      <p>Deixe seu nome e WhatsApp que a TremD te avisa quando chegar cor nova, promoção ou peça diferente.</p>
-      <form name="leads" method="POST" data-netlify="true" netlify-honeypot="site" id="leadf">
-        <input type="hidden" name="form-name" value="leads">
-        <p hidden><label>Não preencha: <input name="site"></label></p>
+      <p>Mande uma mensagem no WhatsApp e a TremD te avisa quando chegar cor nova, promoção ou peça diferente.</p>
+      <form id="leadf">
         <label>Nome<input name="nome" required autocomplete="name" maxlength="80"></label>
-        <label>WhatsApp<input name="whatsapp" required type="tel" inputmode="tel" autocomplete="tel" placeholder="(38) 99999-9999" pattern="[0-9()\s+-]{10,20}" maxlength="20"></label>
         <label>Interesse (opcional)<input name="interesse" maxlength="120" placeholder="Ex.: PLA silk, chaveiros, peça sob medida"></label>
-        <label class="ck"><input type="checkbox" name="consentimento" value="sim" required> Concordo em receber mensagens da TremD no WhatsApp. Posso pedir para sair a qualquer momento.</label>
-        <button type="submit" class="pill wa">Quero receber novidades</button>
-        <p class="lead-ok" id="leadmsg" hidden></p>
+        <button type="submit" class="pill wa">Quero receber novidades no WhatsApp</button>
+        <p class="ck" style="margin:0;font-size:12px">O WhatsApp abre com a mensagem pronta, é só enviar. Você pode pedir para sair a qualquer momento.</p>
       </form>
     </section>
     <p class="note">Fotos de divulgação dos fabricantes; onde aparece “ilustração”, a imagem é só uma representação da cor. A cor real pode variar um pouco conforme a tela. Estoque sujeito a disponibilidade.</p>
@@ -1048,10 +1044,9 @@ $("copy").addEventListener("click",()=>{ const txt=message(), t=$("toast"); cons
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>show("Lista copiada. Cole no WhatsApp ou no direct.")).catch(()=>{ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");show("Lista copiada")}catch(e){show("Não deu para copiar")} ta.remove(); }); });
 function toGrid(){ const h=document.querySelector("header.nav").offsetHeight; window.scrollTo({top: $("grid").getBoundingClientRect().top+window.scrollY-h-8, behavior:"smooth"}); }
 renderChips(); render(); updateBar();
-$("leadf").addEventListener("submit",e=>{ e.preventDefault(); const f=e.target, m=$("leadmsg");
-  fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()})
-    .then(r=>{ if(!r.ok) throw 0; f.reset(); m.textContent="Pronto! Você vai receber as novidades da TremD no WhatsApp. 🧡"; m.hidden=false; })
-    .catch(()=>{ m.textContent="Não deu para enviar agora. Me chama direto no WhatsApp (38) 99981-1981."; m.hidden=false; }); });
+$("leadf").addEventListener("submit",e=>{ e.preventDefault(); const f=e.target, nome=f.nome.value.trim(), int=f.interesse.value.trim();
+  const txt=`Olá! Quero receber novidades e promoções da TremD no WhatsApp.\nNome: ${nome}${int?`\nInteresse: ${int}`:""}`;
+  window.open(`https://wa.me/5538999811981?text=${encodeURIComponent(txt)}`,"_blank","noopener"); });
 
 // banner rotativo
 (()=>{ const sl=[...document.querySelectorAll(".hero .slide")], dots=[...document.querySelectorAll(".h-dots button")]; let k=0, tm;
