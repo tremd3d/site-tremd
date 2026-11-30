@@ -160,9 +160,41 @@ main .wrap { padding-block: 24px 140px; }
 .bar .acts { display: flex; flex-wrap: wrap; gap: 8px; }
 .bar .acts .pill { font-size: 13px; }
 .bar button.pill { border: 1.5px solid #fff; background: transparent; color: #fff; cursor: pointer; }
-/* espaço para o selo do Netlify (canto inferior direito) não cobrir os botões */
-@media (min-width: 601px) { .bar .wrap { padding-right: 215px; } }
-@media (max-width: 600px) { .bar { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 72px); } }
+/* carrinho: quantidade no card e painel do pedido */
+.qty { display: inline-flex; align-items: center; justify-content: space-between; background: var(--orange); border: 1.5px solid var(--orange); border-radius: 999px; color: var(--ink); }
+.qty button { width: 32px; height: 30px; border: 0; background: transparent; font: 800 18px var(--body); color: var(--ink); cursor: pointer; line-height: 1; }
+.qty button:disabled { opacity: .35; cursor: not-allowed; }
+.qty b { min-width: 22px; text-align: center; font: 800 14px var(--body); }
+.bar button.pill.edit { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+.cart-bg { position: fixed; inset: 0; z-index: 40; background: rgba(17,17,17,.55); display: flex; align-items: flex-end; justify-content: center; }
+.cart-bg[hidden] { display: none; }
+.cart { background: var(--bg); color: var(--ink); width: 100%; max-width: 560px; max-height: 88vh; display: flex; flex-direction: column; border-radius: 18px 18px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.25); padding-bottom: env(safe-area-inset-bottom, 0px); }
+@media (min-width: 601px) { .cart-bg { align-items: center; } .cart { border-radius: 18px; max-height: 84vh; } }
+.cart-h { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 10px; border-bottom: 1px solid var(--line); }
+.cart-h h3 { font: 900 20px var(--display); margin: 0; }
+.cart-x { border: 0; background: transparent; font: 400 28px var(--body); line-height: 1; cursor: pointer; color: var(--ink); padding: 0 4px; }
+.cart-list { overflow-y: auto; padding: 6px 18px; flex: 1 1 auto; }
+.cart-it { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.cart-it:last-child { border-bottom: 0; }
+.cart-it .nm2 { font-weight: 700; font-size: 14px; line-height: 1.3; }
+.cart-it .mt { font-size: 12px; color: var(--muted); }
+.cart-it .pr { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.cart-it .pr .ok { color: #2e7d32; font-weight: 700; }
+.cart-it .lt { font: 800 15px var(--body); text-align: right; align-self: start; }
+.cart-it .row { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cart-rm { border: 0; background: transparent; color: #c62828; font: 700 13px var(--body); cursor: pointer; padding: 6px 0; }
+.cart-empty { text-align: center; color: var(--muted); padding: 28px 0; }
+.cart-f { border-top: 1.5px solid var(--ink); padding: 12px 18px 16px; display: grid; gap: 8px; }
+.cart-f .ln { display: flex; justify-content: space-between; font-size: 14px; }
+.cart-f .ln.dsc { color: #2e7d32; font-weight: 700; }
+.cart-f .ln.tot { font: 900 20px var(--display); }
+.cart-f small { color: var(--muted); font-size: 12px; }
+.cart-f .acts { display: grid; gap: 8px; margin-top: 4px; }
+.cart-f .pill { justify-content: center; font-size: 14px; padding: 11px 14px; }
+.cart-f .alt { display: flex; gap: 8px; flex-wrap: wrap; }
+.cart-f .alt > * { flex: 1 1 140px; }
+.cart-f button.pill { border: 1.5px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
+.cart-f button.pill.clr { border-color: #c62828; color: #c62828; }
 .card { position: relative; }
 .card.esg { opacity: .72; }
 .card.esg .stage img, .card.esg .stage .spool { filter: grayscale(1); }
@@ -179,6 +211,7 @@ main .wrap { padding-block: 24px 140px; }
   .price { font-size: 19px; }
   .foot { flex-direction: column; align-items: stretch; gap: 6px; }
   .pick { text-align: center; }
+  .foot .qty { width: 100%; }
   .tag { display: none; }
   .badge { font-size: 10px; padding: 2px 6px; top: 6px; left: 6px; }
   .bar .acts { width: 100%; }
@@ -720,9 +753,25 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
   <div class="wrap">
     <div class="sum" id="sum">Nenhum item escolhido<small>Toque em Quero nos produtos que você quer</small></div>
     <div class="acts">
+      <button class="pill edit" type="button" id="open-cart" hidden>Ver e editar pedido</button>
       <a class="pill wa" id="wa1" href="https://wa.me/5538999811981" target="_blank" rel="noopener">WhatsApp (38) 99981-1981</a>
-      <a class="pill wa" id="wa2" href="https://wa.me/5538991922819" target="_blank" rel="noopener">WhatsApp (38) 99192-2819</a>
-      <button class="pill" type="button" id="copy">Copiar lista</button>
+    </div>
+  </div>
+</div>
+<div class="cart-bg" id="cart-bg" hidden>
+  <div class="cart" role="dialog" aria-modal="true" aria-labelledby="cart-t">
+    <div class="cart-h"><h3 id="cart-t">Seu pedido</h3><button class="cart-x" type="button" id="cart-x" aria-label="Fechar">×</button></div>
+    <div class="cart-list" id="cart-list"></div>
+    <div class="cart-f" id="cart-f">
+      <div id="cart-tot"></div>
+      <div class="acts">
+        <a class="pill wa" id="wa1b" href="https://wa.me/5538999811981" target="_blank" rel="noopener">Enviar pedido no WhatsApp (38) 99981-1981</a>
+        <div class="alt">
+          <a class="pill wa" id="wa2" href="https://wa.me/5538991922819" target="_blank" rel="noopener">ou (38) 99192-2819</a>
+          <button class="pill" type="button" id="copy">Copiar lista</button>
+          <button class="pill clr" type="button" id="clear">Limpar pedido</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -788,8 +837,9 @@ const F = [
   ["FIL-055","PETG","Masterprint","Verde","#1E8A62","solido",85,1],
 ].map(([id,tipo,marca,nome,hex,acab,preco,foto,cores,transl,silk])=>({id,cat:"Filamentos",un:"rolo",tipo,marca,nome,hex,acab,preco,foto,cores,transl,silk}));
 // promoção por quantidade: aparece embaixo do preço e vai na mensagem do WhatsApp
-const PROMO = {"FIL-016":"R$ 85 cada levando 2 ou mais","FIL-014":"R$ 80 cada levando 2 ou mais"};
-F.forEach(f=>{ if (PROMO[f.id]) f.parc=PROMO[f.id]; });
+// {id: {min: a partir de quantas unidades, preco: preço de cada unidade na promoção}}
+const PROMO = {"FIL-016":{min:2,preco:85},"FIL-014":{min:2,preco:80}};
+F.forEach(f=>{ const p=PROMO[f.id]; if (p) { f.promo=p; f.parc=`R$ ${p.preco} cada levando ${p.min} ou mais`; } });
 // outros produtos: [id, categoria, tipo, marca, nome, detalhe, preço, unidade]
 const P = [
   ["ACE-001","Acessórios","Cola","Flashforge","3D Printing Adhesive 50 ml","Cola para mesa de impressão · PLA, ABS, ASA e PETG",40,"un."],
@@ -805,17 +855,17 @@ const P = [
     "<b>Tamanho:</b> 257 × 257 mm, para Bambu Lab A1, P1P/P1S e X1C/X1E",
     "<b>Alça com isolamento térmico</b> para tirar a placa quente com segurança",
     "<b>Limpeza:</b> água e sabão neutro, ou álcool isopropílico"]}],
-  ["ACE-004","Acessórios","Botão","Switch mecânico azul","Botão clicker","Switch de teclado mecânico com clique tátil e sonoro, para montar clickers e chaveiros impressos em 3D. <b>Preço por unidade.</b>",2,"un.",{pede:"Quantidade: ____ unidades"}],
-  ["ACE-005","Acessórios","Chaveiro","Várias cores","Chaveiro de corda trançada","Corda trançada com mosquetão e argola resistente, para bolsa, mochila ou chave. Várias cores.",5,"un.",{pede:"Cor: ______ (e quantidade)"}],
-  ["ACE-006","Acessórios","Chaveiro","Várias cores","Chaveiro cordinha com argola","Cordão de nylon com argola da mesma cor, cerca de 15 cm. Para chave, mochila ou para pendurar chaveiros impressos em 3D. Várias cores.",5,"un.",{pede:"Cor: ______ (e quantidade)"}],
-  ["ACE-007","Acessórios","Correntinha","Várias cores","Correntinha de bolinhas","Correntinha colorida de bolinhas com fecho, para chaveiros, etiquetas e pingentes impressos em 3D. Várias cores.",1,"un.",{pede:"Cor: ______ (e quantidade)"}],
-  ["ACE-008","Acessórios","Fecho","Várias cores","Fecho lagosta com correntinha","Mosquetão colorido (fecho lagosta) com correntinha de bolinhas, para pendurar chaveiros impressos em 3D em bolsa, mochila ou chave. Várias cores.",2.5,"un.",{pede:"Cor: ______ (e quantidade)"}],
-  ["ACE-009","Acessórios","Chaveiro","Metal prateado","Chaveiro corrente cobra","Haste de corrente cobra (flexível e resistente) com fecho lagosta, cerca de 6,6 cm. Dois modelos: com gancho ou com argola. Para montar chaveiros impressos em 3D.",1.5,"un.",{pede:"Modelo: gancho ou argola (e quantidade)"}],
+  ["ACE-004","Acessórios","Botão","Switch mecânico azul","Botão clicker","Switch de teclado mecânico com clique tátil e sonoro, para montar clickers e chaveiros impressos em 3D. <b>Preço por unidade.</b>",2,"un."],
+  ["ACE-005","Acessórios","Chaveiro","Várias cores","Chaveiro de corda trançada","Corda trançada com mosquetão e argola resistente, para bolsa, mochila ou chave. Várias cores.",5,"un.",{pede:"Cor(es): ______"}],
+  ["ACE-006","Acessórios","Chaveiro","Várias cores","Chaveiro cordinha com argola","Cordão de nylon com argola da mesma cor, cerca de 15 cm. Para chave, mochila ou para pendurar chaveiros impressos em 3D. Várias cores.",5,"un.",{pede:"Cor(es): ______"}],
+  ["ACE-007","Acessórios","Correntinha","Várias cores","Correntinha de bolinhas","Correntinha colorida de bolinhas com fecho, para chaveiros, etiquetas e pingentes impressos em 3D. Várias cores.",1,"un.",{pede:"Cor(es): ______"}],
+  ["ACE-008","Acessórios","Fecho","Várias cores","Fecho lagosta com correntinha","Mosquetão colorido (fecho lagosta) com correntinha de bolinhas, para pendurar chaveiros impressos em 3D em bolsa, mochila ou chave. Várias cores.",2.5,"un.",{pede:"Cor(es): ______"}],
+  ["ACE-009","Acessórios","Chaveiro","Metal prateado","Chaveiro corrente cobra","Haste de corrente cobra (flexível e resistente) com fecho lagosta, cerca de 6,6 cm. Dois modelos: com gancho ou com argola. Para montar chaveiros impressos em 3D.",1.5,"un.",{pede:"Modelo: gancho ou argola"}],
   ["ACE-010","Acessórios","Lubrificante","SIKEZHAN","Óleo lubrificante para impressora 3D","Óleo para guias lineares, eixos e fusos. Deixa o movimento mais suave e silencioso, reduz atrito e desgaste. Frasco de 60 ml com bico aplicador fino.",40,"un."],
   ["ACE-011","Acessórios","Bico","Compatível","Bico para Bambu Lab A1 / A1 mini","Hotend com bico de aço, troca rápida sem ferramenta. Tamanhos <b>0,2 · 0,4 · 0,6 mm</b>. Imagem ilustrativa.",85,"un.",{pede:"Tamanho do bico: 0,2 / 0,4 / 0,6 mm"}],
   ["ACE-012","Acessórios","Bico","Compatível","Bico para Flashforge AD5X","Bico de aço com encaixe rápido para a AD5X. Tamanhos <b>0,25 · 0,4 · 0,6 mm</b>. Imagem ilustrativa.",105,"un.",{pede:"Tamanho do bico: 0,25 / 0,4 / 0,6 mm"}],
   ["ACE-013","Acessórios","Graxa","High-performance Grease","Graxa para impressora 3D (10 g)","Graxa de alto desempenho para engrenagens da extrusora, fusos e guias lineares. Reduz ruído, atrito e desgaste das peças móveis e deixa os movimentos mais suaves. Tubo de 10 g com bico aplicador, rende várias manutenções.",26,"un."],
-  ["SRV-001","Serviços","Secagem","PLA ou PETG","Secagem de filamento","Seco o seu rolo de PLA ou PETG em secador próprio, com temperatura e tempo certos para cada material. Você traz o rolo e leva ele pronto para imprimir.",10,"rolo",{pede:"Quantos rolos e quais materiais: ______",info:[
+  ["SRV-001","Serviços","Secagem","PLA ou PETG","Secagem de filamento","Seco o seu rolo de PLA ou PETG em secador próprio, com temperatura e tempo certos para cada material. Você traz o rolo e leva ele pronto para imprimir.",10,"rolo",{pede:"Materiais (PLA/PETG): ______",info:[
     "<b>Fim dos fiapos:</b> filamento seco faz bem menos “teia” (stringing) entre as partes da peça",
     "<b>Sem estalos e bolhas:</b> a umidade vira vapor no bico e deixa furinhos e superfície áspera",
     "<b>Peça mais forte:</b> as camadas grudam melhor umas nas outras",
@@ -901,9 +951,20 @@ function spoolStyle(f){
 const num = v => v.toLocaleString("pt-BR",{minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2});
 const brl = v => "R$ " + num(v);
 
-let tipo="Todos", picked=new Set();
-try { tipo = localStorage.getItem("tremd-tipo") || "Todos"; picked = new Set(JSON.parse(localStorage.getItem("tremd-pick")||"[]")); } catch(e){}
-ESG.forEach(id=>picked.delete(id));
+// carrinho: {id: quantidade}, salvo no navegador do cliente
+let tipo="Todos", cart={};
+try { tipo = localStorage.getItem("tremd-tipo") || "Todos";
+  const c=localStorage.getItem("tremd-cart");
+  if (c) cart=JSON.parse(c)||{}; else JSON.parse(localStorage.getItem("tremd-pick")||"[]").forEach(id=>cart[id]=1);
+} catch(e){}
+const BYID=Object.fromEntries(ALL.map(f=>[f.id,f]));
+for (const id of Object.keys(cart)) { const n=Math.floor(+cart[id]); if (!BYID[id]||ESG.has(id)||!(n>0)) delete cart[id]; else cart[id]=Math.min(n,maxq(BYID[id])); }
+// rolo fracionado é peça única
+function maxq(f){ return f.cat==="Fracionados"?1:99; }
+function unit(f,n){ return f.promo&&n>=f.promo.min?f.promo.preco:f.preco; }
+function setQ(id,n){ const f=BYID[id]; if(!f||ESG.has(id)) return; n=Math.max(0,Math.min(n,maxq(f))); if(n) cart[id]=n; else delete cart[id]; refresh(); }
+const picked={ has:id=>id in cart };
+function stepper(f){ const n=cart[f.id]; return `<div class="qty" data-id="${f.id}"><button type="button" data-d="-1" aria-label="${n>1?"Diminuir":"Remover"} ${f.nome}">−</button><b aria-live="polite">${n}</b><button type="button" data-d="1" aria-label="Aumentar ${f.nome}"${n>=maxq(f)?" disabled":""}>+</button></div>`; }
 const $=id=>document.getElementById(id);
 const chips=$("chips"), grid=$("grid"), q=$("q"), empty=$("empty");
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
@@ -932,30 +993,61 @@ function render(){
         ${f.info?`<details class="det"><summary>Ver especificações e vantagens</summary><ul>${f.info.map(t=>`<li>${t}</li>`).join("")}</ul></details>`:""}
       </div>
       <div class="foot"><div class="price">${f.preco==null?`<span class="comb">A combinar</span>`:`<small>R$</small>${num(f.preco)}`}${f.parc?`<span class="parc">${f.parc}</span>`:""}</div>
-        ${ESG.has(f.id)?`<button class="pick" type="button" disabled>Esgotado</button>`:`<button class="pick" type="button" aria-pressed="${picked.has(f.id)}">${picked.has(f.id)?(CHEG.has(f.id)?"✓ Reservado":"✓ Escolhido"):(CHEG.has(f.id)?"Reservar":"Quero")}</button>`}</div>
+        ${ESG.has(f.id)?`<button class="pick" type="button" disabled>Esgotado</button>`:picked.has(f.id)?stepper(f):`<button class="pick" type="button">${CHEG.has(f.id)?"Reservar":"Quero"}</button>`}</div>
     </article>`;
-  grid.innerHTML=CATS.map(([c,h])=>{ const it=list.filter(f=>f.cat===c); return it.length?`<h2 class="sec">${c}</h2><p class="hint">${h} Toque em <b>Quero</b> para montar sua lista.</p>${c==="Fracionados"&&!terms.length?CARR:""}<div class="grid">${it.map(card).join("")}</div>${c==="Serviços"&&!terms.length?PORTF:""}`:""; }).join("");
+  grid.innerHTML=CATS.map(([c,h])=>{ const it=list.filter(f=>f.cat===c); return it.length?`<h2 class="sec">${c}</h2><p class="hint">${h} Toque em <b>Quero</b> para montar seu pedido.</p>${c==="Fracionados"&&!terms.length?CARR:""}<div class="grid">${it.map(card).join("")}</div>${c==="Serviços"&&!terms.length?PORTF:""}`:""; }).join("");
   empty.hidden=list.length>0;
 }
-function qtd(sel){ const n=sel.length, r=sel.filter(f=>f.cat==="Filamentos").length; return r===n?`${n} rolo${n>1?"s":""}`:`${n} ${n>1?"itens":"item"}`; }
+function items(){ return ALL.filter(f=>f.id in cart).map(f=>{ const n=cart[f.id], u=unit(f,n); return {f,n,u,sub:u==null?0:u*n,off:u==null?0:(f.preco-u)*n}; }); }
+function totals(it){ return {total:it.reduce((s,x)=>s+x.sub,0), off:it.reduce((s,x)=>s+x.off,0), un:it.reduce((s,x)=>s+x.n,0), comb:it.some(x=>x.u==null)}; }
+function qtd(it){ const n=it.reduce((s,x)=>s+x.n,0), r=it.every(x=>x.f.cat==="Filamentos"||x.f.cat==="Fracionados"); return r?`${n} rolo${n>1?"s":""}`:`${n} ${n>1?"itens":"item"}`; }
+const label=f=>`${norm(f.nome).startsWith(norm(f.tipo))?"":f.tipo+" "}${f.nome} (${f.marca})`;
 function message(){
-  const sel=ALL.filter(f=>picked.has(f.id));
-  if(!sel.length) return "Olá! Vi o catálogo da TremD e quero saber mais.";
-  const total=sel.reduce((s,f)=>s+f.preco,0);
-  return "Olá! Vi o catálogo da TremD e quero:\n"+sel.map(f=>`• ${norm(f.nome).startsWith(norm(f.tipo))?"":f.tipo+" "}${f.nome} (${f.marca}) - ${f.preco==null?"valor a combinar":brl(f.preco)}${f.parc?" "+f.parc:""}${CHEG.has(f.id)?" [reserva, chegando]":""}${f.pede?"\n   "+f.pede:""}`).join("\n")+`\n\nTotal: ${brl(total)}${sel.some(f=>f.preco==null)?" + itens a combinar":""} (${qtd(sel)})`;
+  const it=items();
+  if(!it.length) return "Olá! Vi o catálogo da TremD e quero saber mais.";
+  const t=totals(it);
+  return "Olá! Vi o catálogo da TremD e quero:\n"+it.map(({f,n,u,sub,off})=>`• ${n}x ${label(f)} - ${u==null?"valor a combinar":n>1?`${brl(u)} cada = ${brl(sub)}`:brl(u)}${off?" (promoção)":""}${CHEG.has(f.id)?" [reserva, chegando]":""}${f.pede?"\n   "+f.pede:""}`).join("\n")
+    +`\n\nTotal: ${brl(t.total)}${t.comb?" + itens a combinar":""} (${qtd(it)})`+(t.off?`\nDesconto por quantidade: ${brl(t.off)}`:"");
 }
+function cond(total){ return `${total>=300?"Frete grátis em Montes Claros – MG! ":"Entrega em Montes Claros – MG: R$ 10, grátis acima de R$ 300. "}${total>=200?"Pix com 5% off.":""}`; }
 function updateBar(){
-  const sel=ALL.filter(f=>picked.has(f.id)), total=sel.reduce((s,f)=>s+f.preco,0);
-  $("sum").innerHTML = sel.length
-    ? `${qtd(sel)} · <span>${brl(total)}</span><small>${total>=300?"Frete grátis em Montes Claros – MG! ":"Entrega em Montes Claros – MG: R$ 10, grátis acima de R$ 300. "}${total>=200?"Pix com 5% off.":""}</small>`
+  const it=items(), t=totals(it);
+  $("sum").innerHTML = it.length
+    ? `${qtd(it)} · <span>${brl(t.total)}</span>${t.off?` <em style="font-style:normal;color:#8fd19e;font-size:12px">(−${brl(t.off)})</em>`:""}<small>${cond(t.total)}</small>`
     : `Nenhum item escolhido<small>Toque em Quero nos produtos que você quer</small>`;
-  const t=encodeURIComponent(message());
-  $("wa1").href=`https://wa.me/5538999811981?text=${t}`;
-  $("wa2").href=`https://wa.me/5538991922819?text=${t}`;
-  try { localStorage.setItem("tremd-pick", JSON.stringify([...picked])); } catch(e){}
+  $("open-cart").hidden=!it.length;
+  $("open-cart").textContent=`Ver e editar pedido (${t.un})`;
+  $("wa1").textContent = it.length ? "Enviar no WhatsApp" : "WhatsApp (38) 99981-1981";
+  const msg=encodeURIComponent(message());
+  $("wa1").href=$("wa1b").href=`https://wa.me/5538999811981?text=${msg}`;
+  $("wa2").href=`https://wa.me/5538991922819?text=${msg}`;
+  try { localStorage.setItem("tremd-cart", JSON.stringify(cart)); localStorage.removeItem("tremd-pick"); } catch(e){}
 }
+function renderCart(){
+  const it=items(), t=totals(it);
+  $("cart-list").innerHTML = it.length ? it.map(({f,n,u,sub,off})=>`<div class="cart-it">
+      <div><div class="nm2">${label(f)}</div>
+        <div class="pr">${u==null?"Valor a combinar":`${brl(u)} / ${f.un||"un."}`}${off?` <span class="ok">promoção (era ${brl(f.preco)})</span>`:f.promo?` · ${f.parc}`:""}${CHEG.has(f.id)?" · reserva, chegando":""}${f.cat==="Fracionados"?" · peça única":""}</div>
+        ${f.pede?`<div class="mt">Na mensagem: ${f.pede}</div>`:""}</div>
+      <div class="lt">${u==null?"a combinar":brl(sub)}</div>
+      <div class="row">${stepper(f)}<button class="cart-rm" type="button" data-rm="${f.id}">Excluir</button></div>
+    </div>`).join("") : `<p class="cart-empty">Seu pedido está vazio.<br>Toque em <b>Quero</b> nos produtos.</p>`;
+  $("cart-f").hidden=!it.length;
+  $("cart-tot").innerHTML = it.length ? `${t.off?`<div class="ln"><span>Subtotal</span><span>${brl(t.total+t.off)}</span></div><div class="ln dsc"><span>Desconto por quantidade</span><span>−${brl(t.off)}</span></div>`:""}<div class="ln tot"><span>Total (${qtd(it)})</span><span>${brl(t.total)}${t.comb?" + a combinar":""}</span></div><small>${cond(t.total)} O WhatsApp abre com o pedido pronto, é só tocar em enviar.</small>` : "";
+}
+function refresh(){ render(); updateBar(); if(!$("cart-bg").hidden) renderCart(); }
+function openCart(){ renderCart(); $("cart-bg").hidden=false; document.body.style.overflow="hidden"; $("cart-x").focus(); }
+function closeCart(){ $("cart-bg").hidden=true; document.body.style.overflow=""; }
+$("open-cart").addEventListener("click",openCart);
+$("cart-x").addEventListener("click",closeCart);
+$("cart-bg").addEventListener("click",e=>{ if(e.target===e.currentTarget) return closeCart();
+  const q=e.target.closest(".qty button"); if(q){ const id=q.closest(".qty").dataset.id; setQ(id,(cart[id]||0)+ +q.dataset.d); if(!Object.keys(cart).length) closeCart(); return; }
+  const r=e.target.closest("[data-rm]"); if(r){ setQ(r.dataset.rm,0); if(!Object.keys(cart).length) closeCart(); } });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("cart-bg").hidden) closeCart(); });
+$("clear").addEventListener("click",()=>{ cart={}; refresh(); closeCart(); });
 chips.addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return; tipo=b.dataset.t; try{localStorage.setItem("tremd-tipo",tipo)}catch(e){} renderChips(); render(); toGrid(); });
-grid.addEventListener("click",e=>{ const b=e.target.closest(".pick"); if(!b) return; const id=b.closest(".card").dataset.id; if(ESG.has(id)) return; picked.has(id)?picked.delete(id):picked.add(id); render(); updateBar(); });
+grid.addEventListener("click",e=>{ const q=e.target.closest(".qty button"); if(q){ const id=q.closest(".qty").dataset.id; setQ(id,(cart[id]||0)+ +q.dataset.d); return; }
+  const b=e.target.closest(".pick"); if(!b) return; const id=b.closest(".card").dataset.id; setQ(id,1); });
 q.addEventListener("input",()=>{ render(); if($("grid").getBoundingClientRect().top>window.innerHeight*.6) toGrid(); });
 grid.addEventListener("scroll",e=>{ const sl=e.target; if(!sl.classList||!sl.classList.contains("slides")) return; const k=Math.round(sl.scrollLeft/sl.clientWidth); sl.parentElement.querySelectorAll(".dots i").forEach((d,n)=>d.classList.toggle("on",n===k)); }, true);
 $("copy").addEventListener("click",()=>{ const txt=message(), t=$("toast"); const show=m=>{t.textContent=m;t.hidden=false;setTimeout(()=>t.hidden=true,1800)};
