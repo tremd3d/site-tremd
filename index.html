@@ -257,6 +257,17 @@ header.nav .brand svg { width: clamp(120px, 30vw, 170px); height: auto; display:
 .slide { display: none; position: relative; }
 .slide.on { display: block; animation: fadeIn .6s ease; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.hig { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 22px; }
+.hig-dev { width: 190px; height: 190px; border-radius: 34px; background: linear-gradient(160deg,#fdfdfb,#dcd8d0); box-shadow: 0 18px 30px rgba(0,0,0,.45), inset 0 -6px 0 rgba(0,0,0,.08); display: grid; place-items: center; transform: rotate(-5deg); flex: none; }
+.hig-scr { width: 150px; height: 120px; border-radius: 14px; background: #c9d3c4; box-shadow: inset 0 2px 6px rgba(0,0,0,.25); display: flex; flex-direction: column; justify-content: center; align-items: center; color: #1d2a1d; font-family: "Courier New", monospace; font-weight: 700; line-height: 1; }
+.hig-scr .t { font-size: 22px; } .hig-scr .u { font-size: 50px; margin-top: 6px; } .hig-scr small { font-size: .45em; margin-left: 2px; }
+.hig-tips { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.hig-tips li { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 12px; padding: 8px 14px; display: flex; flex-direction: column; min-width: 150px; }
+.hig-tips b { font: 900 18px var(--display); color: var(--orange); } .hig-tips span { font-size: 13px; color: #e8e4dd; }
+.s-week .wk-img { position: absolute; left: 50%; top: 0; width: min(300px, 70%); aspect-ratio: 1; transform: translateX(-50%) rotate(-3deg); object-fit: cover; border-radius: 18px; border: 5px solid #fff; background: #fff; box-shadow: 0 18px 30px rgba(0,0,0,.45); }
+.s-week .wk-price { position: absolute; z-index: 2; right: 8%; bottom: 0; background: var(--orange); color: var(--ink); font: 900 30px/1 var(--display); padding: 10px 14px; border-radius: 14px; transform: rotate(4deg); box-shadow: 0 10px 20px rgba(0,0,0,.4); }
+.s-week .wk-price small { font-size: 14px; margin-right: 3px; }
+@media (max-width: 760px) { .hig { gap: 12px; } .hig-dev { width: 140px; height: 140px; border-radius: 26px; } .hig-scr { width: 110px; height: 88px; } .hig-scr .t { font-size: 16px; } .hig-scr .u { font-size: 36px; } .hig-tips li { min-width: 0; padding: 5px 10px; } .hig-tips b { font-size: 15px; } .hig-tips span { font-size: 12px; } .s-week .wk-img { width: 200px; } .s-week .wk-price { font-size: 22px; right: 0; } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .hero p b { color: #fff; }
 .bf-tag { position: absolute; z-index: 3; right: 4%; bottom: 0; background: var(--orange); color: var(--ink); font: 900 34px/1 var(--display); padding: 12px 16px 10px; border-radius: 14px; transform: rotate(-4deg); box-shadow: 0 10px 20px rgba(0,0,0,.4); text-align: center; }
@@ -530,6 +541,20 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
       </div>
     </div>
   </div>
+  <div class="slide s-hig">
+    <div class="wrap s-in">
+      <div class="s-txt">
+        <span class="kick">Novidade · chegou na TremD</span>
+        <h2 class="ht">Seu filamento está úmido? Agora dá para saber.</h2>
+        <p>Termo-higrômetro digital por <b>R$&nbsp;22</b>. Coloque na caixa do filamento ou na secadora. A umidade ideal é <b>PLA abaixo de 40%</b> e <b>PETG abaixo de 30%</b>. Passou disso, é hora de secar.</p>
+        <a class="cta" href="#produtos" data-item="ACE-014">Quero o meu</a>
+      </div>
+      <div class="s-pics"><div class="hig" aria-hidden="true">
+        <div class="hig-dev"><div class="hig-scr"><span class="t">24,6<small>°C</small></span><span class="u">38<small>%</small></span></div></div>
+        <ul class="hig-tips"><li><b>PLA</b><span>abaixo de 40%</span></li><li><b>PETG</b><span>abaixo de 30%</span></li><li><b>TPU</b><span>abaixo de 20%</span></li></ul>
+      </div></div>
+    </div>
+  </div>
   <div class="slide s-calc">
     <div class="wrap s-in">
       <div class="s-txt">
@@ -548,6 +573,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
       </div></div>
     </div>
   </div>
+  <div class="slide s-week" hidden></div>
   <div class="slide">
     <div class="wrap s-in">
       <div class="s-txt">
@@ -579,7 +605,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
   </div>
   <div class="h-ctl wrap">
     <button type="button" class="h-arr" data-d="-1" aria-label="Anterior">‹</button>
-    <div class="h-dots"><button type="button" aria-label="Destaque 1" class="on"></button><button type="button" aria-label="Destaque 2"></button><button type="button" aria-label="Destaque 3"></button><button type="button" aria-label="Destaque 4"></button></div>
+    <div class="h-dots"></div>
     <button type="button" class="h-arr" data-d="1" aria-label="Próximo">›</button>
   </div>
 </section>
@@ -895,7 +921,7 @@ const P = [
   ["ACE-011","Acessórios","Bico","Compatível","Bico para Bambu Lab A1 / A1 mini","Hotend com bico de aço, troca rápida sem ferramenta. Tamanhos <b>0,2 · 0,4 · 0,6 mm</b>. Imagem ilustrativa.",85,"un.",{pede:"Tamanho do bico: 0,2 / 0,4 / 0,6 mm"}],
   ["ACE-012","Acessórios","Bico","Compatível","Bico para Flashforge AD5X","Bico de aço com encaixe rápido para a AD5X. Tamanhos <b>0,25 · 0,4 · 0,6 mm</b>. Imagem ilustrativa.",105,"un.",{pede:"Tamanho do bico: 0,25 / 0,4 / 0,6 mm"}],
   ["ACE-013","Acessórios","Graxa","High-performance Grease","Graxa para impressora 3D (10 g)","Graxa de alto desempenho para engrenagens da extrusora, fusos e guias lineares. Reduz ruído, atrito e desgaste das peças móveis e deixa os movimentos mais suaves. Tubo de 10 g com bico aplicador, rende várias manutenções.",26,"un."],
-  ["ACE-014","Acessórios","Medidor","Digital","Termo-higrômetro digital (umidade e temperatura)","Mini medidor de umidade e temperatura com visor digital. Coloque na caixa de filamento, no pote com sílica ou na secadora e veja quando o filamento está pegando umidade. Compacto, cabe em qualquer canto.",22,"un."],
+  ["ACE-014","Acessórios","Medidor","Digital","Termo-higrômetro digital (umidade e temperatura)","Mini medidor de umidade e temperatura com visor digital. Coloque na caixa de filamento, no pote com sílica ou na secadora e veja quando o filamento está pegando umidade. Compacto, cabe em qualquer canto. <b>Umidade ideal:</b> PLA abaixo de 40% · PETG abaixo de 30% · TPU abaixo de 20%. Passou disso, seque o rolo antes de imprimir.",22,"un."],
   ["SRV-001","Serviços","Secagem","PLA ou PETG","Secagem de filamento","Seco o seu rolo de PLA ou PETG em secador próprio, com temperatura e tempo certos para cada material. Você traz o rolo e leva ele pronto para imprimir.",10,"rolo",{pede:"Materiais (PLA/PETG): ______",info:[
     "<b>Fim dos fiapos:</b> filamento seco faz bem menos “teia” (stringing) entre as partes da peça",
     "<b>Sem estalos e bolhas:</b> a umidade vira vapor no bico e deixa furinhos e superfície áspera",
@@ -1090,6 +1116,20 @@ $("leadf").addEventListener("submit",e=>{ e.preventDefault(); const f=e.target, 
   window.open(`https://wa.me/5538999811981?text=${encodeURIComponent(txt)}`,"_blank","noopener"); });
 
 // banner rotativo
+// banner: acessório da semana (troca sozinho toda segunda-feira, pela semana do ano)
+(()=>{ const box=document.querySelector(".hero .s-week"); if(!box) return;
+  const foto=id=>{ const a=[].concat(IMG[id]||[]).concat(REAL[id]||[]); return a.find(s=>/\.jpe?g$/i.test(s)); };
+  const lista=P.filter(p=>p.cat==="Acessórios" && p.preco!=null && !ESG.has(p.id) && p.id!=="ACE-014" && foto(p.id)).sort((a,b)=>a.id.localeCompare(b.id));
+  if(!lista.length){ box.remove(); return; }
+  const d=new Date(), seg=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));
+  const sem=Math.floor((seg-new Date(2026,0,5))/6048e5);
+  const p=lista[((sem%lista.length)+lista.length)%lista.length];
+  const txt=p.desc.replace(/<[^>]+>/g,"").replace(/\s*Imagem ilustrativa\.?/,""), curto=txt.length>170?txt.slice(0,txt.lastIndexOf(" ",165))+"…":txt;
+  box.innerHTML=`<div class="wrap s-in"><div class="s-txt"><span class="kick">Acessório da semana</span><h2 class="ht">${p.nome}</h2><p>${curto}</p><a class="cta" href="#produtos" data-item="${p.id}">Ver o acessório</a></div><div class="s-pics"><img class="wk-img" src="${foto(p.id)}" alt="${p.nome}" loading="lazy"><span class="wk-price"><small>R$</small>${num(p.preco)}</span></div></div>`;
+  box.hidden=false; })();
+document.querySelector(".h-dots").innerHTML=[...document.querySelectorAll(".hero .slide")].map((s,i)=>`<button type="button" aria-label="Destaque ${i+1}"${i?"":" class=\"on\""}></button>`).join("");
+document.addEventListener("click",e=>{ const a=e.target.closest("[data-item]"); if(!a) return; e.preventDefault(); const p=ALL.find(x=>x.id===a.dataset.item); if(!p) return;
+  tipo=p.cat; q.value=p.nome; try{localStorage.setItem("tremd-tipo",tipo)}catch(er){} renderChips(); render(); toGrid(); });
 (()=>{ const sl=[...document.querySelectorAll(".hero .slide")], dots=[...document.querySelectorAll(".h-dots button")]; let k=0, tm;
   const go=n=>{ k=(n+sl.length)%sl.length; sl.forEach((s,i)=>s.classList.toggle("on",i===k)); dots.forEach((d,i)=>d.classList.toggle("on",i===k)); };
   const play=()=>{ clearInterval(tm); if(!matchMedia("(prefers-reduced-motion: reduce)").matches) tm=setInterval(()=>go(k+1),6000); };
