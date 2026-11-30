@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora de preço de peça impressa em 3D | TremD Impressões 3D</title>
+<meta name="description" content="Calcule de graça o custo e o preço de venda da sua peça impressa em 3D: filamento, energia, desgaste da impressora, mão de obra, taxas da Shopee e do Mercado Livre e a margem que você quer ganhar.">
+<link rel="canonical" href="https://tremd3d.com.br/calculadora.html">
+<meta name="theme-color" content="#f7931e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="TremD Impressões 3D">
+<meta property="og:title" content="Quanto cobrar pela sua peça 3D? Calculadora grátis | TremD">
+<meta property="og:description" content="Filamento, energia, máquina, mão de obra, taxas de marketplace e margem. Descubra o preço mínimo e o preço certo de venda.">
+<meta property="og:url" content="https://tremd3d.com.br/calculadora.html">
+<meta property="og:image" content="https://tremd3d.com.br/img/PRT-001.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23f7931e'%3ETD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --bg: #fafaf8; --card: #fff; --ink: #111; --muted: #5d5a55; --line: #e7e4df;
+  --orange: #f7931e; --orange-ink: #a85500; --orange-soft: #fff1e0; --wa: #1fa855;
+  --good: #17784a; --bad: #b3261e;
+  --display: "Archivo", "Arial Black", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+header.nav { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 30; box-shadow: 0 6px 12px -10px rgba(0,0,0,.35); }
+header.nav .wrap { padding-block: 12px; display: flex; align-items: center; gap: 12px 22px; flex-wrap: wrap; }
+header.nav .brand svg { width: clamp(120px, 30vw, 170px); height: auto; display: block; }
+.back { font: 700 14px var(--display); color: var(--ink); text-decoration: none; border-bottom: 2.5px solid transparent; padding: 6px 0; }
+.back:hover { border-color: var(--orange); }
+.pill { display: inline-flex; align-items: center; gap: 7px; font: 700 13px var(--body); padding: 8px 13px; border-radius: 999px; text-decoration: none; border: 0; cursor: pointer; }
+.pill.wa { background: var(--wa); color: #fff; margin-left: auto; }
+.pill svg { width: 16px; height: 16px; fill: currentColor; }
+
+.intro { background: var(--ink); color: #fff; }
+.intro .wrap { padding-block: 34px 30px; }
+.intro .kick { font: 800 12px var(--display); letter-spacing: .18em; text-transform: uppercase; color: var(--orange); }
+.intro h1 { font: 900 clamp(26px, 5vw, 40px)/1.08 var(--display); margin: 6px 0 10px; max-width: 760px; text-wrap: balance; }
+.intro p { margin: 0; color: #d6d3ce; max-width: 680px; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 22px; align-items: start; padding-block: 24px 60px; }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+.box h2 { font: 800 17px var(--display); margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+.box h2 .n { flex: none; width: 26px; height: 26px; border-radius: 8px; background: var(--ink); color: var(--orange); display: grid; place-items: center; font-size: 13px; }
+.box .hint { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px 14px; }
+.f { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.f.wide { grid-column: 1 / -1; }
+.f label { font-weight: 600; font-size: 13.5px; }
+.f small { color: var(--muted); font-size: 12px; line-height: 1.35; }
+.in { display: flex; align-items: stretch; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; overflow: hidden; }
+.in:focus-within { border-color: var(--orange); }
+.in span { padding: 0 10px; display: grid; place-items: center; background: #f4f2ee; color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.in input, .in select { flex: 1; min-width: 0; border: 0; padding: 10px 11px; font: 500 15px var(--body); color: var(--ink); background: transparent; outline: none; }
+.in select { cursor: pointer; }
+.two { display: flex; gap: 8px; }
+.two .in { flex: 1; }
+details.more { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 10px; }
+details.more summary { cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--orange-ink); }
+details.more .grid { margin-top: 12px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.tabs button { font: 600 13px var(--body); padding: 8px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.fil-note { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.fil-note a { color: var(--orange-ink); font-weight: 600; }
+
+.res { position: sticky; top: 90px; scroll-margin-top: 80px; }
+.res .box { padding: 0; overflow: hidden; }
+.res .top { background: var(--ink); color: #fff; padding: 18px; }
+.res .lbl { font: 700 12px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--orange); }
+.res .big { font: 900 42px/1.05 var(--display); margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+.res .sub { color: #d6d3ce; font-size: 13.5px; }
+.res .kpis { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+.res .kpi { padding: 12px 18px; }
+.res .kpi + .kpi { border-left: 1px solid var(--line); }
+.res .kpi b { display: block; font: 800 20px var(--display); font-variant-numeric: tabular-nums; }
+.res .kpi small { color: var(--muted); font-size: 12.5px; }
+.bar { display: flex; height: 12px; border-radius: 99px; overflow: hidden; margin: 14px 18px 4px; background: #eee; }
+.bar i { display: block; height: 100%; }
+.rows { padding: 6px 18px 14px; margin: 0; list-style: none; }
+.rows li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; font-size: 14px; border-bottom: 1px solid #f1efeb; font-variant-numeric: tabular-nums; }
+.rows li:last-child { border-bottom: 0; }
+.rows li .k { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.rows li .k i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.rows li.tot { font-weight: 700; color: var(--ink); border-top: 1.5px solid var(--ink); border-bottom: 0; margin-top: 4px; padding-top: 8px; }
+.rows li.tot .k { color: var(--ink); }
+.test { padding: 14px 18px 18px; background: var(--orange-soft); border-top: 1px solid #f3dcc0; }
+.test h3 { font: 800 14px var(--display); margin: 0 0 8px; }
+.verdict { margin-top: 10px; font-size: 14px; font-weight: 600; }
+.verdict.ok { color: var(--good); } .verdict.low { color: var(--orange-ink); } .verdict.bad { color: var(--bad); }
+.cta { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.cta b { font: 800 15px var(--display); display: block; margin-bottom: 4px; }
+.cta p { margin: 0 0 10px; color: var(--muted); font-size: 13.5px; }
+.cta .pill { margin: 0; }
+.cta .pill.dark { background: var(--ink); color: #fff; }
+.cta .row { display: flex; flex-wrap: wrap; gap: 8px; }
+.how { color: var(--muted); font-size: 13px; }
+.how summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.how p { margin: 8px 0 0; }
+footer { border-top: 4px solid var(--orange); background: #fff; padding: 22px 0 40px; color: var(--muted); font-size: 13px; }
+footer a { color: var(--orange-ink); }
+
+.mbar { display: none; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); padding-bottom: 90px; }
+  .res { position: static; }
+  .mbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--ink); color: #fff; padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; box-shadow: 0 -6px 16px -8px rgba(0,0,0,.4); }
+  .mbar small { display: block; font: 700 11px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
+  .mbar b { font: 900 24px var(--display); font-variant-numeric: tabular-nums; }
+  .mbar span.go { font: 700 13px var(--body); background: var(--orange); color: var(--ink); padding: 8px 12px; border-radius: 999px; white-space: nowrap; }
+}
+@media (max-width: 520px) {
+  .pill.wa span { display: none; }
+  .pill.wa { padding: 9px; }
+  .grid { grid-template-columns: 1fr 1fr; }
+  .res .big { font-size: 36px; }
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="TremD Impressões 3D, voltar ao catálogo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="55 200 1160 420" role="img" aria-label="TremD Impressões 3D">
+<defs>
+<clipPath id="md"><rect x="590" y="358" width="640" height="270"/><rect x="986" y="300" width="244" height="70"/></clipPath>
+<clipPath id="nm"><rect x="0" y="0" width="1300" height="300"/><rect x="0" y="300" width="986" height="58"/><rect x="0" y="358" width="590" height="300"/></clipPath>
+<clipPath id="tip"><rect x="899" y="330" width="34" height="132"/></clipPath>
+</defs>
+<g clip-path="url(#nm)"><g transform="translate(0.000000,848.000000) scale(0.100000,-0.100000)" fill="var(--logo-ink,#111)"><path d="M8516 6337 c-10 -7 -21 -29 -25 -47 l-7 -35 -3927 -3 -3927 -2 0 -65
+0 -65 3930 0 3931 0 -3 -87 -3 -88 -3927 -3 -3928 -2 0 -60 0 -60 3927 -2
+3928 -3 3 -31 c4 -45 344 -498 380 -508 10 -2 29 -7 45 -10 l27 -6 0 -104 c0
+-112 8 -131 60 -138 25 -3 25 -4 28 -118 3 -116 14 -150 49 -150 10 0 13 -42
+13 -217 l0 -218 -36 59 c-75 126 -208 270 -317 344 -121 84 -276 143 -437 167
+-441 67 -833 -125 -1015 -496 -23 -48 -45 -96 -48 -108 -6 -24 5 -35 -348 337
+l-164 173 -349 -2 c-192 -1 -358 -4 -368 -7 -17 -4 -18 -49 -18 -1108 l0
+-1104 445 0 445 0 0 428 0 427 258 -263 c141 -145 262 -263 267 -262 10 0 576
+248 584 255 2 2 -7 41 -19 87 -18 64 -23 112 -24 208 -1 144 12 211 56 271 34
+48 79 69 145 69 83 0 143 -54 179 -160 28 -82 26 -327 -5 -470 -31 -146 -93
+-325 -157 -454 -30 -60 -53 -111 -50 -114 10 -9 890 -102 898 -94 4 4 24 37
+43 73 l35 64 0 -98 0 -98 758 4 c652 3 771 6 857 20 399 68 703 213 923 441
+134 139 223 288 286 477 131 392 103 884 -72 1234 -165 331 -465 560 -880 669
+-210 55 -335 68 -729 73 l-363 5 0 -86 0 -86 313 0 c173 0 363 -5 423 -11 796
+-77 1224 -523 1224 -1276 0 -648 -352 -1093 -986 -1244 -205 -49 -253 -52
+-936 -56 l-648 -5 -2 294 -3 293 -95 0 -95 0 -16 -95 c-9 -52 -26 -131 -38
+-175 -22 -80 -76 -224 -89 -237 -7 -7 -539 46 -548 55 -3 2 9 42 26 88 32 86
+80 265 101 379 19 101 17 372 -4 447 -37 138 -113 239 -212 285 -73 33 -217
+33 -293 -1 -94 -43 -170 -147 -203 -281 -13 -55 -18 -235 -9 -344 l5 -58 -165
+-74 c-91 -40 -169 -73 -175 -73 -5 -1 -172 166 -370 371 l-360 371 -3 -552 -2
+-551 -275 0 -275 0 0 935 0 935 249 0 249 0 79 -84 c101 -110 596 -620 604
+-624 3 -1 12 46 19 105 22 187 56 289 133 403 75 109 178 194 301 250 94 43
+170 60 291 67 392 20 725 -193 886 -567 20 -47 47 -124 59 -172 l23 -88 104 0
+103 0 0 425 c0 414 0 425 19 425 39 0 51 36 51 157 l0 113 28 0 c50 0 61 24
+64 140 l3 105 35 3 c19 2 45 13 58 25 46 43 337 448 348 484 l10 37 875 3
+c481 2 956 3 1057 3 l182 0 0 60 0 60 -1060 0 -1060 0 0 90 0 90 1058 2 1057
+3 3 63 3 62 -1061 0 -1060 0 0 28 c0 17 -10 37 -23 50 l-23 22 -645 0 c-513 0
+-649 -3 -663 -13z m1224 -302 l0 -185 -290 0 -290 0 0 185 0 185 290 0 290 0
+0 -185z m-70 -321 c0 -4 -52 -78 -116 -166 l-116 -159 -96 3 -95 3 -118 155
+c-65 85 -118 158 -119 163 0 4 149 7 330 7 182 0 330 -3 330 -6z m-380 -521
+l0 -73 -55 0 -55 0 0 76 0 75 55 -3 55 -3 0 -72z"/></g></g>
+<g clip-path="url(#md)"><g transform="translate(0.000000,848.000000) scale(0.100000,-0.100000)" fill="#F7931E"><path d="M8516 6337 c-10 -7 -21 -29 -25 -47 l-7 -35 -3927 -3 -3927 -2 0 -65
+0 -65 3930 0 3931 0 -3 -87 -3 -88 -3927 -3 -3928 -2 0 -60 0 -60 3927 -2
+3928 -3 3 -31 c4 -45 344 -498 380 -508 10 -2 29 -7 45 -10 l27 -6 0 -104 c0
+-112 8 -131 60 -138 25 -3 25 -4 28 -118 3 -116 14 -150 49 -150 10 0 13 -42
+13 -217 l0 -218 -36 59 c-75 126 -208 270 -317 344 -121 84 -276 143 -437 167
+-441 67 -833 -125 -1015 -496 -23 -48 -45 -96 -48 -108 -6 -24 5 -35 -348 337
+l-164 173 -349 -2 c-192 -1 -358 -4 -368 -7 -17 -4 -18 -49 -18 -1108 l0
+-1104 445 0 445 0 0 428 0 427 258 -263 c141 -145 262 -263 267 -262 10 0 576
+248 584 255 2 2 -7 41 -19 87 -18 64 -23 112 -24 208 -1 144 12 211 56 271 34
+48 79 69 145 69 83 0 143 -54 179 -160 28 -82 26 -327 -5 -470 -31 -146 -93
+-325 -157 -454 -30 -60 -53 -111 -50 -114 10 -9 890 -102 898 -94 4 4 24 37
+43 73 l35 64 0 -98 0 -98 758 4 c652 3 771 6 857 20 399 68 703 213 923 441
+134 139 223 288 286 477 131 392 103 884 -72 1234 -165 331 -465 560 -880 669
+-210 55 -335 68 -729 73 l-363 5 0 -86 0 -86 313 0 c173 0 363 -5 423 -11 796
+-77 1224 -523 1224 -1276 0 -648 -352 -1093 -986 -1244 -205 -49 -253 -52
+-936 -56 l-648 -5 -2 294 -3 293 -95 0 -95 0 -16 -95 c-9 -52 -26 -131 -38
+-175 -22 -80 -76 -224 -89 -237 -7 -7 -539 46 -548 55 -3 2 9 42 26 88 32 86
+80 265 101 379 19 101 17 372 -4 447 -37 138 -113 239 -212 285 -73 33 -217
+33 -293 -1 -94 -43 -170 -147 -203 -281 -13 -55 -18 -235 -9 -344 l5 -58 -165
+-74 c-91 -40 -169 -73 -175 -73 -5 -1 -172 166 -370 371 l-360 371 -3 -552 -2
+-551 -275 0 -275 0 0 935 0 935 249 0 249 0 79 -84 c101 -110 596 -620 604
+-624 3 -1 12 46 19 105 22 187 56 289 133 403 75 109 178 194 301 250 94 43
+170 60 291 67 392 20 725 -193 886 -567 20 -47 47 -124 59 -172 l23 -88 104 0
+103 0 0 425 c0 414 0 425 19 425 39 0 51 36 51 157 l0 113 28 0 c50 0 61 24
+64 140 l3 105 35 3 c19 2 45 13 58 25 46 43 337 448 348 484 l10 37 875 3
+c481 2 956 3 1057 3 l182 0 0 60 0 60 -1060 0 -1060 0 0 90 0 90 1058 2 1057
+3 3 63 3 62 -1061 0 -1060 0 0 28 c0 17 -10 37 -23 50 l-23 22 -645 0 c-513 0
+-649 -3 -663 -13z m1224 -302 l0 -185 -290 0 -290 0 0 185 0 185 290 0 290 0
+0 -185z m-70 -321 c0 -4 -52 -78 -116 -166 l-116 -159 -96 3 -95 3 -118 155
+c-65 85 -118 158 -119 163 0 4 149 7 330 7 182 0 330 -3 330 -6z m-380 -521
+l0 -73 -55 0 -55 0 0 76 0 75 55 -3 55 -3 0 -72z"/><path d="M9967 4663 c-4 -3 -7 -350 -7 -771 l0 -764 258 5 c295 5 363 17 512
+89 159 77 277 228 325 416 34 136 37 358 6 494 -32 138 -83 232 -180 328 -159
+158 -343 210 -752 210 -86 0 -159 -3 -162 -7z m563 -193 c213 -62 331 -186
+376 -400 19 -90 14 -304 -10 -390 -41 -145 -123 -253 -236 -310 -104 -52 -195
+-71 -377 -77 l-163 -6 0 608 0 608 168 -6 c130 -4 183 -10 242 -27z"/></g></g>
+<g clip-path="url(#tip)"><g transform="translate(0.000000,848.000000) scale(0.100000,-0.100000)" fill="var(--logo-ink,#111)"><path d="M8516 6337 c-10 -7 -21 -29 -25 -47 l-7 -35 -3927 -3 -3927 -2 0 -65
+0 -65 3930 0 3931 0 -3 -87 -3 -88 -3927 -3 -3928 -2 0 -60 0 -60 3927 -2
+3928 -3 3 -31 c4 -45 344 -498 380 -508 10 -2 29 -7 45 -10 l27 -6 0 -104 c0
+-112 8 -131 60 -138 25 -3 25 -4 28 -118 3 -116 14 -150 49 -150 10 0 13 -42
+13 -217 l0 -218 -36 59 c-75 126 -208 270 -317 344 -121 84 -276 143 -437 167
+-441 67 -833 -125 -1015 -496 -23 -48 -45 -96 -48 -108 -6 -24 5 -35 -348 337
+l-164 173 -349 -2 c-192 -1 -358 -4 -368 -7 -17 -4 -18 -49 -18 -1108 l0
+-1104 445 0 445 0 0 428 0 427 258 -263 c141 -145 262 -263 267 -262 10 0 576
+248 584 255 2 2 -7 41 -19 87 -18 64 -23 112 -24 208 -1 144 12 211 56 271 34
+48 79 69 145 69 83 0 143 -54 179 -160 28 -82 26 -327 -5 -470 -31 -146 -93
+-325 -157 -454 -30 -60 -53 -111 -50 -114 10 -9 890 -102 898 -94 4 4 24 37
+43 73 l35 64 0 -98 0 -98 758 4 c652 3 771 6 857 20 399 68 703 213 923 441
+134 139 223 288 286 477 131 392 103 884 -72 1234 -165 331 -465 560 -880 669
+-210 55 -335 68 -729 73 l-363 5 0 -86 0 -86 313 0 c173 0 363 -5 423 -11 796
+-77 1224 -523 1224 -1276 0 -648 -352 -1093 -986 -1244 -205 -49 -253 -52
+-936 -56 l-648 -5 -2 294 -3 293 -95 0 -95 0 -16 -95 c-9 -52 -26 -131 -38
+-175 -22 -80 -76 -224 -89 -237 -7 -7 -539 46 -548 55 -3 2 9 42 26 88 32 86
+80 265 101 379 19 101 17 372 -4 447 -37 138 -113 239 -212 285 -73 33 -217
+33 -293 -1 -94 -43 -170 -147 -203 -281 -13 -55 -18 -235 -9 -344 l5 -58 -165
+-74 c-91 -40 -169 -73 -175 -73 -5 -1 -172 166 -370 371 l-360 371 -3 -552 -2
+-551 -275 0 -275 0 0 935 0 935 249 0 249 0 79 -84 c101 -110 596 -620 604
+-624 3 -1 12 46 19 105 22 187 56 289 133 403 75 109 178 194 301 250 94 43
+170 60 291 67 392 20 725 -193 886 -567 20 -47 47 -124 59 -172 l23 -88 104 0
+103 0 0 425 c0 414 0 425 19 425 39 0 51 36 51 157 l0 113 28 0 c50 0 61 24
+64 140 l3 105 35 3 c19 2 45 13 58 25 46 43 337 448 348 484 l10 37 875 3
+c481 2 956 3 1057 3 l182 0 0 60 0 60 -1060 0 -1060 0 0 90 0 90 1058 2 1057
+3 3 63 3 62 -1061 0 -1060 0 0 28 c0 17 -10 37 -23 50 l-23 22 -645 0 c-513 0
+-649 -3 -663 -13z m1224 -302 l0 -185 -290 0 -290 0 0 185 0 185 290 0 290 0
+0 -185z m-70 -321 c0 -4 -52 -78 -116 -166 l-116 -159 -96 3 -95 3 -118 155
+c-65 85 -118 158 -119 163 0 4 149 7 330 7 182 0 330 -3 330 -6z m-380 -521
+l0 -73 -55 0 -55 0 0 76 0 75 55 -3 55 -3 0 -72z"/></g></g>
+<g><g transform="translate(0.000000,848.000000) scale(0.100000,-0.100000)" fill="var(--logo-ink,#111)"><path d="M9622 6084 c-46 -32 -17 -114 40 -114 26 0 58 36 58 65 0 29 -32 65
+-58 65 -10 0 -28 -7 -40 -16z"/><path d="M832 4543 l3 -228 288 -3 287 -2 0 -870 0 -870 295 0 295 0 0 869 0
+869 625 7 c771 9 784 9 855 -32 75 -42 100 -90 100 -192 0 -94 -26 -152 -85
+-194 -52 -35 -125 -47 -307 -47 l-138 0 0 160 0 160 -88 0 c-49 0 -177 3 -285
+7 l-197 6 0 -806 0 -807 285 0 285 0 0 415 0 415 143 0 143 0 52 -122 c49
+-118 179 -422 264 -615 l40 -93 1048 0 1048 0 7 53 c4 28 18 129 31 224 13 94
+24 179 24 187 0 14 -54 16 -510 16 l-510 0 0 205 0 205 458 2 457 3 0 235 0
+235 -457 3 -458 2 0 175 0 175 478 2 477 3 3 238 2 237 -760 0 -760 0 -2 -602
+c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
+-123 247 -183 365 -60 118 -110 221 -112 228 -2 7 32 50 75 95 133 139 200
+297 210 492 11 229 -70 432 -231 582 -83 78 -170 125 -283 153 -74 19 -118 20
+-1450 20 l-1373 0 2 -227z"/></g></g>
+</svg></a>
+    <a class="back" href="./#produtos">← Voltar ao catálogo</a>
+    <a class="pill wa" href="https://wa.me/5538999811981" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg><span>Fale com a gente</span></a>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <div class="kick">Calculadora grátis</div>
+    <h1>Vamos calcular o preço do seu produto?</h1>
+    <p>Coloque o peso e o tempo que o fatiador mostrou. A calculadora soma filamento, energia, desgaste da impressora, seu tempo e as taxas de onde você vende, e mostra o preço mínimo e o preço certo para ter lucro.</p>
+  </div>
+</section>
+
+<main class="wrap layout">
+  <div>
+    <section class="box" aria-labelledby="s1">
+      <h2 id="s1"><span class="n">1</span>Filamento</h2>
+      <p class="hint">Escolha um filamento da TremD ou digite o preço que você pagou.</p>
+      <div class="grid">
+        <div class="f wide">
+          <label for="fil">Filamento</label>
+          <div class="in"><select id="fil"><option value="">Outro (digito o preço)</option></select></div>
+        </div>
+        <div class="f">
+          <label for="kg">Preço do rolo de 1 kg</label>
+          <div class="in"><span>R$</span><input id="kg" type="number" inputmode="decimal" min="0" step="0.01" value="95"></div>
+        </div>
+        <div class="f">
+          <label for="g">Peso da peça</label>
+          <div class="in"><input id="g" type="number" inputmode="decimal" min="0" step="0.1" value="50"><span>g</span></div>
+          <small>Do fatiador, já com suporte.</small>
+        </div>
+        <div class="f">
+          <label for="perda">Perda de material</label>
+          <div class="in"><input id="perda" type="number" inputmode="decimal" min="0" step="1" value="5"><span>%</span></div>
+          <small>Purga, brim, testes.</small>
+        </div>
+      </div>
+      <p class="fil-note" id="filnote">Preços dos filamentos puxados do <a href="./#produtos">catálogo da TremD</a>.</p>
+    </section>
+
+    <section class="box" aria-labelledby="s2">
+      <h2 id="s2"><span class="n">2</span>Impressão e máquina</h2>
+      <p class="hint">Tempo de impressão e quanto a impressora custa por hora (luz e desgaste).</p>
+      <div class="grid">
+        <div class="f">
+          <label for="h">Tempo de impressão</label>
+          <div class="two">
+            <div class="in"><input id="h" type="number" inputmode="numeric" min="0" step="1" value="3" aria-label="Horas"><span>h</span></div>
+            <div class="in"><input id="min" type="number" inputmode="numeric" min="0" max="59" step="1" value="0" aria-label="Minutos"><span>min</span></div>
+          </div>
+        </div>
+        <div class="f">
+          <label for="w">Consumo da impressora</label>
+          <div class="in"><input id="w" type="number" inputmode="numeric" min="0" step="10" value="150"><span>W</span></div>
+          <small>Média imprimindo. Bambu A1 ≈ 95 W, AD5X ≈ 150 W.</small>
+        </div>
+        <div class="f">
+          <label for="kwh">Preço da energia</label>
+          <div class="in"><span>R$</span><input id="kwh" type="number" inputmode="decimal" min="0" step="0.01" value="1.05"><span>/kWh</span></div>
+          <small>Veja na sua conta de luz.</small>
+        </div>
+      </div>
+      <details class="more">
+        <summary>Desgaste da impressora</summary>
+        <div class="grid">
+          <div class="f">
+            <label for="maq">Quanto pagou na impressora</label>
+            <div class="in"><span>R$</span><input id="maq" type="number" inputmode="decimal" min="0" step="50" value="3500"></div>
+          </div>
+          <div class="f">
+            <label for="vida">Vida útil</label>
+            <div class="in"><input id="vida" type="number" inputmode="numeric" min="1" step="500" value="5000"><span>h</span></div>
+            <small>5.000 h é o padrão para impressora de uso doméstico.</small>
+          </div>
+          <div class="f">
+            <label for="manut">Manutenção</label>
+            <div class="in"><span>R$</span><input id="manut" type="number" inputmode="decimal" min="0" step="0.05" value="0.30"><span>/h</span></div>
+            <small>Bico, PTFE, placa, correias.</small>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="box" aria-labelledby="s3">
+      <h2 id="s3"><span class="n">3</span>Seu tempo e outros custos</h2>
+      <p class="hint">O tempo que você gasta preparando, tirando suporte e embalando também é custo.</p>
+      <div class="grid">
+        <div class="f">
+          <label for="mo">Seu tempo na peça</label>
+          <div class="in"><input id="mo" type="number" inputmode="numeric" min="0" step="1" value="15"><span>min</span></div>
+          <small>Preparar, acabamento, embalar.</small>
+        </div>
+        <div class="f">
+          <label for="hora">Valor da sua hora</label>
+          <div class="in"><span>R$</span><input id="hora" type="number" inputmode="decimal" min="0" step="1" value="25"><span>/h</span></div>
+        </div>
+        <div class="f">
+          <label for="emb">Embalagem e extras</label>
+          <div class="in"><span>R$</span><input id="emb" type="number" inputmode="decimal" min="0" step="0.5" value="2"></div>
+          <small>Caixa, saquinho, ímã, parafuso, etiqueta.</small>
+        </div>
+        <div class="f">
+          <label for="falha">Reserva para falhas</label>
+          <div class="in"><input id="falha" type="number" inputmode="decimal" min="0" step="1" value="5"><span>%</span></div>
+          <small>Peça que dá errado e precisa reimprimir.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="box" aria-labelledby="s4">
+      <h2 id="s4"><span class="n">4</span>Onde você vai vender</h2>
+      <p class="hint">Cada canal cobra uma taxa diferente. Os valores são uma referência, confira as taxas atuais da sua conta.</p>
+      <div class="tabs" role="group" aria-label="Canal de venda" id="canais"></div>
+      <div class="grid">
+        <div class="f">
+          <label for="com">Comissão / taxa do canal</label>
+          <div class="in"><input id="com" type="number" inputmode="decimal" min="0" step="0.5"><span>%</span></div>
+        </div>
+        <div class="f">
+          <label for="fixa">Tarifa fixa por venda</label>
+          <div class="in"><span>R$</span><input id="fixa" type="number" inputmode="decimal" min="0" step="0.5"></div>
+        </div>
+        <div class="f">
+          <label for="imp">Imposto</label>
+          <div class="in"><input id="imp" type="number" inputmode="decimal" min="0" step="0.5" value="0"><span>%</span></div>
+          <small>MEI paga fixo no DAS: deixe 0.</small>
+        </div>
+        <div class="f">
+          <label for="margem">Lucro que você quer</label>
+          <div class="in"><input id="margem" type="number" inputmode="decimal" min="0" max="90" step="1" value="40"><span>%</span></div>
+          <small>Sobre o preço de venda. Encomenda 30–40%, varejo 50–60%.</small>
+        </div>
+      </div>
+    </section>
+
+    <details class="box how">
+      <summary>Como a conta é feita</summary>
+      <p><b>Custo da peça</b> = filamento (peso × (1 + perda) × preço por grama) + energia (horas × W ÷ 1000 × R$/kWh) + máquina (horas × (preço ÷ vida útil + manutenção)) + seu tempo + embalagem + reserva para falhas.</p>
+      <p><b>Preço mínimo</b> = (custo + tarifa fixa) ÷ (1 − comissão − imposto). Abaixo disso você paga para vender.</p>
+      <p><b>Preço sugerido</b> = (custo + tarifa fixa) ÷ (1 − comissão − imposto − lucro desejado). Assim o lucro que você escolheu sobra depois de pagar tudo.</p>
+    </details>
+  </div>
+
+  <aside class="res" id="resultado" aria-live="polite">
+    <div class="box">
+      <div class="top">
+        <div class="lbl">Preço sugerido</div>
+        <div class="big" id="r-preco">R$ 0,00</div>
+        <div class="sub" id="r-sub">por peça</div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><small>Custo da peça</small><b id="r-custo">R$ 0,00</b></div>
+        <div class="kpi"><small>Preço mínimo</small><b id="r-min">R$ 0,00</b></div>
+      </div>
+      <div class="bar" id="r-bar" aria-hidden="true"></div>
+      <ul class="rows" id="r-rows"></ul>
+      <div class="test">
+        <h3>Já tem um preço? Teste aqui</h3>
+        <div class="in"><span>R$</span><input id="teste" type="number" inputmode="decimal" min="0" step="0.5" placeholder="Ex.: 39,90" aria-label="Preço que você pensa em cobrar"></div>
+        <div class="verdict" id="r-teste"></div>
+      </div>
+    </div>
+    <div class="cta">
+      <b>Filamento para a sua produção</b>
+      <p>PLA, PETG, ABS e TPU a pronta entrega em Montes Claros. Também imprimimos sua peça sob encomenda.</p>
+      <div class="row">
+        <a class="pill dark" href="./#produtos">Ver filamentos</a>
+        <a class="pill wa" style="margin:0" id="wa-calc" href="https://wa.me/5538999811981" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Pedir orçamento</a>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<a class="mbar" href="#resultado"><div><small>Preço sugerido</small><b id="m-preco">R$ 0,00</b></div><span class="go">Ver a conta ↓</span></a>
+
+<footer>
+  <div class="wrap">TremD Impressões 3D · Montes Claros – MG · <a href="./">Catálogo</a> · <a href="https://www.instagram.com/tremd_impressoes3d/" target="_blank" rel="noopener">@tremd_impressoes3d</a><br>A calculadora dá uma estimativa. Confira as taxas atuais do marketplace e os custos da sua operação.</div>
+</footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const brl = v => (isFinite(v) ? v : 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const pct = v => (isFinite(v) ? v : 0).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%";
+  const n = id => { const v = parseFloat(String($(id).value).replace(",", ".")); return isFinite(v) && v > 0 ? v : 0; };
+
+  // Canais: comissão %, tarifa fixa R$ (referência, editável)
+  const CANAIS = [
+    ["Venda direta / WhatsApp", 0, 0],
+    ["Instagram", 0, 0],
+    ["Maquininha / link", 4.9, 0],
+    ["Shopee", 14, 4],
+    ["Mercado Livre", 14, 6],
+    ["Elo7", 18, 0],
+  ];
+  const tabs = $("canais");
+  CANAIS.forEach(([nome, c, f], i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = nome; b.setAttribute("aria-pressed", i === 0);
+    b.onclick = () => {
+      tabs.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+      $("com").value = c; $("fixa").value = f; calc();
+    };
+    tabs.appendChild(b);
+  });
+  $("com").value = 0; $("fixa").value = 0;
+
+  // Filamentos: lidos do catálogo (index.html), para os preços ficarem sempre iguais aos da loja
+  const sel = $("fil");
+  fetch("./", { cache: "no-cache" }).then(r => r.text()).then(html => {
+    const re = /\["(FIL-\d+)","([^"]+)","([^"]+)","([^"]+)","#[0-9A-Fa-f]{3,6}","[^"]*",(\d+(?:\.\d+)?)/g;
+    const grupos = {};
+    let m;
+    while ((m = re.exec(html))) {
+      const [, id, tipo, marca, nome, preco] = m;
+      (grupos[tipo] = grupos[tipo] || []).push({ id, tipo, marca, nome, preco: +preco });
+    }
+    const ordem = ["PLA", "PETG", "ABS", "TPU"];
+    Object.keys(grupos).sort((a, b) => (ordem.indexOf(a) + 99) % 99 - (ordem.indexOf(b) + 99) % 99 || a.localeCompare(b)).forEach(t => {
+      const og = document.createElement("optgroup"); og.label = t;
+      grupos[t].sort((a, b) => a.preco - b.preco || a.nome.localeCompare(b.nome, "pt-BR")).forEach(f => {
+        const o = document.createElement("option");
+        o.value = f.preco; o.dataset.nome = `${f.tipo} ${f.nome} (${f.marca})`;
+        o.textContent = `${f.tipo} ${f.nome} · ${f.marca} · R$ ${f.preco}`;
+        og.appendChild(o);
+      });
+      sel.appendChild(og);
+    });
+    if (!Object.keys(grupos).length) throw 0;
+    // padrão: PLA preto mais barato
+    const pla = [...sel.querySelectorAll('optgroup[label="PLA"] option')][0];
+    if (pla) { pla.selected = true; $("kg").value = pla.value; calc(); }
+  }).catch(() => { $("filnote").textContent = "Digite o preço que você pagou no rolo de 1 kg."; });
+  sel.onchange = () => { if (sel.value) $("kg").value = sel.value; calc(); };
+  $("kg").addEventListener("input", () => {
+    const o = sel.selectedOptions[0];
+    if (o && o.value && +o.value !== n("kg")) sel.value = "";
+  });
+
+  const CORES = { fil: "#f7931e", ene: "#ffc56b", maq: "#5d5a55", mo: "#111111", emb: "#b8b2a8", fal: "#e2554a" };
+  let last = null;
+
+  function calc() {
+    const horas = n("h") + Math.min(n("min"), 59) / 60;
+    const fil = n("g") * (1 + n("perda") / 100) * n("kg") / 1000;
+    const ene = horas * n("w") / 1000 * n("kwh");
+    const maq = horas * ((n("vida") ? n("maq") / n("vida") : 0) + n("manut"));
+    const mo = n("mo") / 60 * n("hora");
+    const emb = n("emb");
+    const base = fil + ene + maq + mo + emb;
+    const fal = base * n("falha") / 100;
+    const custo = base + fal;
+    const fixa = n("fixa");
+    const taxas = (n("com") + n("imp")) / 100;
+    const margem = Math.min(n("margem"), 90) / 100;
+    const minimo = taxas < 1 ? (custo + fixa) / (1 - taxas) : NaN;
+    const div = 1 - taxas - margem;
+    const preco = div > 0 ? (custo + fixa) / div : NaN;
+    const lucro = preco * (1 - taxas) - custo - fixa;
+    last = { custo, fixa, taxas, preco };
+
+    $("r-preco").textContent = $("m-preco").textContent = isFinite(preco) ? brl(preco) : "—";
+    $("r-sub").textContent = isFinite(preco)
+      ? `por peça · você lucra ${brl(lucro)} (${pct(margem * 100)} do preço)`
+      : "Taxas + lucro passam de 100%. Diminua o lucro desejado.";
+    $("r-custo").textContent = brl(custo);
+    $("r-min").textContent = isFinite(minimo) ? brl(minimo) : "—";
+
+    const taxaR = isFinite(preco) ? preco * taxas + fixa : 0;
+    const partes = [
+      ["fil", "Filamento", fil], ["ene", "Energia", ene], ["maq", "Desgaste da máquina", maq],
+      ["mo", "Seu tempo", mo], ["emb", "Embalagem e extras", emb], ["fal", "Reserva para falhas", fal],
+    ];
+    const total = isFinite(preco) && preco > 0 ? preco : custo || 1;
+    $("r-bar").innerHTML = partes.map(([k, , v]) => `<i style="width:${v / total * 100}%;background:${CORES[k]}"></i>`).join("")
+      + (isFinite(preco) ? `<i style="width:${taxaR / total * 100}%;background:#8fb3e8"></i><i style="width:${Math.max(lucro, 0) / total * 100}%;background:#2fa36b"></i>` : "");
+    $("r-rows").innerHTML = partes.map(([k, nome, v]) => `<li><span class="k"><i style="background:${CORES[k]}"></i>${nome}</span><span>${brl(v)}</span></li>`).join("")
+      + `<li class="tot"><span class="k">Custo da peça</span><span>${brl(custo)}</span></li>`
+      + (isFinite(preco) ? `<li><span class="k"><i style="background:#8fb3e8"></i>Taxas e impostos</span><span>${brl(taxaR)}</span></li>
+         <li><span class="k"><i style="background:#2fa36b"></i>Seu lucro</span><span>${brl(lucro)}</span></li>` : "");
+    teste();
+  }
+
+  function teste() {
+    const p = n("teste"), out = $("r-teste");
+    if (!p || !last) { out.textContent = ""; out.className = "verdict"; return; }
+    const l = p * (1 - last.taxas) - last.custo - last.fixa;
+    const mg = l / p * 100;
+    out.className = "verdict " + (l < 0 ? "bad" : mg < n("margem") ? "low" : "ok");
+    out.textContent = l < 0
+      ? `Prejuízo de ${brl(-l)} por peça. Esse preço não paga os custos.`
+      : `Lucro de ${brl(l)} por peça (${pct(mg)} do preço)` + (mg < n("margem") ? ", abaixo do que você queria." : ". Bom preço!");
+  }
+
+  document.querySelectorAll("main input").forEach(i => i.addEventListener("input", i.id === "teste" ? teste : calc));
+  calc();
+})();
+</script>
+</body>
+</html>
