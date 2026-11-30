@@ -165,6 +165,7 @@ main .wrap { padding-block: 24px 140px; }
 .qty button { width: 32px; height: 30px; border: 0; background: transparent; font: 800 18px var(--body); color: var(--ink); cursor: pointer; line-height: 1; }
 .qty button:disabled { opacity: .35; cursor: not-allowed; }
 .qty b { min-width: 22px; text-align: center; font: 800 14px var(--body); }
+.bar [hidden] { display: none !important; }
 .bar button.pill.edit { background: var(--orange); border-color: var(--orange); color: var(--ink); }
 .cart-bg { position: fixed; inset: 0; z-index: 40; background: rgba(17,17,17,.55); display: flex; align-items: flex-end; justify-content: center; }
 .cart-bg[hidden] { display: none; }
@@ -294,6 +295,8 @@ header.nav .brand svg { width: clamp(120px, 30vw, 170px); height: auto; display:
 .s-pics .p1 { left: 2%; top: 30px; transform: rotate(-7deg); }
 .s-pics .p2 { left: 30%; top: 0; z-index: 2; transform: rotate(2deg); }
 .s-pics .p3 { right: 0; top: 40px; transform: rotate(8deg); }
+.s-pics img.solo { left: 50%; top: 10px; width: 62%; aspect-ratio: 1; object-fit: contain; background: #fff; transform: translateX(-50%) rotate(-3deg); }
+.s-wk .price-tag { display: inline-block; font: 900 22px var(--display); color: var(--orange); margin: 0 0 16px; }
 .h-ctl { position: absolute; left: 0; right: 0; bottom: 16px; display: flex; align-items: center; gap: 12px; }
 .h-arr { background: rgba(255,255,255,.12); color: #fff; border: 0; width: 34px; height: 34px; border-radius: 50%; font: 700 20px/1 var(--body); cursor: pointer; }
 .h-dots { display: flex; gap: 6px; }
@@ -1114,6 +1117,23 @@ renderChips(); render(); updateBar();
 $("leadf").addEventListener("submit",e=>{ e.preventDefault(); const f=e.target, nome=f.nome.value.trim(), int=f.interesse.value.trim();
   const txt=`Olá! Quero receber novidades e promoções da TremD no WhatsApp.\nNome: ${nome}${int?`\nInteresse: ${int}`:""}`;
   window.open(`https://wa.me/5538999811981?text=${encodeURIComponent(txt)}`,"_blank","noopener"); });
+
+// banner: novidade (até a data) ou um acessório diferente a cada semana, sem precisar publicar de novo
+const NOVIDADE = {id:"ACE-014", ate:"2026-12-14"};
+(()=>{ const hero=document.querySelector(".hero"), dots=document.querySelector(".h-dots"); if(!hero||!dots) return;
+  const acc=P.filter(f=>f.cat==="Acessórios"&&!ESG.has(f.id)&&f.preco!=null&&IMG[f.id]);
+  const nov=new Date()<new Date(NOVIDADE.ate+"T23:59:59-03:00")&&BYID[NOVIDADE.id];
+  const wk=Math.floor((Date.now()-Date.UTC(2026,0,5,3))/6048e5), f=nov||acc[((wk%acc.length)+acc.length)%acc.length]; if(!f) return;
+  const el=document.createElement("div"); el.className="slide s-wk";
+  el.innerHTML=`<div class="wrap s-in"><div class="s-txt"><span class="kick">${nov?"Novidade na TremD":"Acessório da semana"}</span>
+    <h2 class="ht">${f.nome.replace(/\s*\(.*\)$/,"")}</h2><p>${(f.desc||"").replace(/<[^>]+>/g,"").split(". ").slice(0,2).join(". ").replace(/\.?$/,".")}</p>
+    <span class="price-tag">${brl(f.preco)}${f.un==="un."?" a unidade":""}</span><br><a class="cta" href="#produtos" data-wk="${f.id}">Quero o meu</a></div>
+    <div class="s-pics"><img class="solo" src="${IMG[f.id]}" alt="${f.nome}" loading="lazy"></div></div>`;
+  const sl=hero.querySelectorAll(".slide"); sl[0].after(el);
+  const b=document.createElement("button"); b.type="button"; dots.appendChild(b);
+  dots.querySelectorAll("button").forEach((d,i)=>d.setAttribute("aria-label","Destaque "+(i+1)));
+  el.querySelector("[data-wk]").addEventListener("click",e=>{ e.preventDefault(); if(!cart[f.id]) setQ(f.id,1); tipo="Acessórios"; try{localStorage.setItem("tremd-tipo",tipo)}catch(er){} renderChips(); render(); toGrid(); });
+})();
 
 // banner rotativo
 // banner: acessório da semana (troca sozinho toda segunda-feira, pela semana do ano)
