@@ -257,6 +257,21 @@ header.nav .brand svg { width: clamp(120px, 30vw, 170px); height: auto; display:
 .slide { display: none; position: relative; }
 .slide.on { display: block; animation: fadeIn .6s ease; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hero p b { color: #fff; }
+.bf-tag { position: absolute; z-index: 3; right: 4%; bottom: 0; background: var(--orange); color: var(--ink); font: 900 34px/1 var(--display); padding: 12px 16px 10px; border-radius: 14px; transform: rotate(-4deg); box-shadow: 0 10px 20px rgba(0,0,0,.4); text-align: center; }
+.bf-tag small { display: block; font: 700 11px var(--body); margin-top: 4px; }
+.s-pics img.big { width: 56%; }
+.s-pics img.big.p3 { right: 0; top: 50px; }
+.calc-mock { position: absolute; inset: 10px 4% auto auto; width: min(360px, 92%); background: #fff; color: var(--ink); border-radius: 16px; padding: 16px 18px; box-shadow: 0 18px 30px rgba(0,0,0,.45); transform: rotate(2deg); }
+.cm-row { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; padding: 6px 0; border-bottom: 1px solid #eee; color: var(--muted); }
+.cm-row b { color: var(--ink); }
+.cm-bar { display: flex; height: 10px; border-radius: 99px; overflow: hidden; margin: 12px 0; }
+.cm-bar i { display: block; }
+.cm-tot { background: var(--ink); color: #fff; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; }
+.cm-tot small { font: 700 11px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
+.cm-tot b { font: 900 26px var(--display); }
+@media (max-width: 760px) { .bf-tag { font-size: 24px; padding: 8px 12px 7px; right: 0; } .s-pics img.big { width: 36%; } .s-pics img.big.p1 { left: 10%; top: 10px; } .s-pics img.big.p3 { right: 10%; top: 24px; } .calc-mock { inset: 0 0 auto 0; margin: 0 auto; transform: none; padding: 10px 14px; } .cm-row { font-size: 12.5px; padding: 3px 0; } .cm-tot b { font-size: 20px; } }
 .s-in { display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; align-items: center; min-height: 380px; padding-block: 36px 64px; }
 .kick { display: inline-block; margin-top: 0; font: 800 11.5px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--orange); margin-bottom: 10px; }
 .hero .ht { font: 900 clamp(28px, 4.4vw, 46px)/1.05 var(--display); margin: 0 0 14px; letter-spacing: -.015em; text-wrap: balance; }
@@ -498,10 +513,59 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
 </header>
 
 <section class="hero" id="inicio" aria-roledescription="carrossel" aria-label="Destaques">
-  <div class="slide on" data-k="0">
+  <h1 class="sr">Filamento PLA e PETG em Montes Claros – MG | TremD Impressões 3D</h1>
+  <div class="slide on s-bf">
     <div class="wrap s-in">
       <div class="s-txt">
-        <h1 class="kick">Filamento PLA e PETG em Montes Claros&nbsp;–&nbsp;MG</h1>
+        <span class="kick">Ressaca Black Friday</span>
+        <h2 class="ht">Levando 2 rolos, cada um sai R$&nbsp;5 mais barato.</h2>
+        <p>PETG Preto Masterprint de R$&nbsp;90 por <b>R$&nbsp;85</b> e PETG Branco Hexa de R$&nbsp;85 por <b>R$&nbsp;80</b> cada, a partir de 2 unidades. Enquanto durar o estoque.</p>
+        <a class="cta" href="#produtos" data-go="PETG">Aproveitar a promoção</a>
+      </div>
+      <div class="s-pics">
+        <img src="img/FIL-016.jpg" alt="PETG Preto Masterprint" class="p1">
+        <img src="img/FIL-014-real.jpg" alt="PETG Branco Hexa" class="p2">
+        <img src="img/FIL-014-real2.jpg" alt="Rolo de PETG Branco Hexa" class="p3">
+        <span class="bf-tag">−R$&nbsp;5<small>cada, a partir de 2</small></span>
+      </div>
+    </div>
+  </div>
+  <div class="slide s-calc">
+    <div class="wrap s-in">
+      <div class="s-txt">
+        <span class="kick">Novidade · calculadora grátis</span>
+        <h2 class="ht">Vamos calcular o preço do seu produto?</h2>
+        <p>Coloque o peso e o tempo de impressão e veja o custo da peça, o preço mínimo e o preço certo para vender no WhatsApp, na Shopee ou no Mercado Livre.</p>
+        <a class="cta" href="calculadora.html">Calcular agora</a>
+      </div>
+      <div class="s-pics"><div class="calc-mock" aria-hidden="true">
+        <div class="cm-row"><span>Filamento · 50 g</span><b>R$ 4,99</b></div>
+        <div class="cm-row"><span>Energia e máquina · 3 h</span><b>R$ 3,47</b></div>
+        <div class="cm-row"><span>Seu tempo · 15 min</span><b>R$ 6,25</b></div>
+        <div class="cm-row"><span>Embalagem e falhas</span><b>R$ 2,84</b></div>
+        <div class="cm-bar"><i style="width:17%;background:#f7931e"></i><i style="width:12%;background:#5d5a55"></i><i style="width:21%;background:#111"></i><i style="width:10%;background:#b8b2a8"></i><i style="width:40%;background:#2fa36b"></i></div>
+        <div class="cm-tot"><small>Preço sugerido</small><b>R$ 29,24</b></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="wrap s-in">
+      <div class="s-txt">
+        <span class="kick">Oportunidade · impressora à venda</span>
+        <h2 class="ht">Flashforge AD5X multicolor por R$&nbsp;4.000.</h2>
+        <p>Só 2 meses de uso, funcionando 100%, com kit de fechamento e mais de R$&nbsp;500 em acessórios.</p>
+        <a class="cta" href="#promo-t">Ver a impressora</a>
+      </div>
+      <div class="s-pics">
+        <img src="img/PRT-001.jpg" alt="Flashforge AD5X com kit de fechamento" class="p1 big">
+        <img src="img/PRT-002.jpg" alt="Flashforge AD5X imprimindo" class="p3 big">
+      </div>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="wrap s-in">
+      <div class="s-txt">
+        <span class="kick">Filamento PLA e PETG em Montes Claros&nbsp;–&nbsp;MG</span>
         <h2 class="ht">Filamento bom, cor que você quer e preço justo.</h2>
         <p>PLA, PETG, ABS e TPU das marcas que a gente usa todo dia: silk, translúcido, matte, metálico e as cores básicas.</p>
         <a class="cta" href="#produtos" data-go="Filamentos">Ver filamentos</a>
@@ -513,39 +577,9 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
       </div>
     </div>
   </div>
-  <div class="slide" data-k="1">
-    <div class="wrap s-in">
-      <div class="s-txt">
-        <span class="kick">Feito aqui na TremD</span>
-        <h2 class="ht">Sua ideia impressa em 3D, do jeito que você imaginou.</h2>
-        <p>Chaveiros, canecas, suportes, presentes e peças sob medida. Manda a ideia que a gente tira do papel.</p>
-        <a class="cta" href="#produtos" data-go="Impressos 3D">Ver peças impressas</a>
-      </div>
-      <div class="s-pics">
-        <img src="img/PORT-1.jpg" alt="Peça impressa em 3D amarela" class="p1">
-        <img src="img/PORT-6.jpg" alt="Suporte de óculos impresso em 3D" class="p2">
-        <img src="img/PORT-7.jpg" alt="Peças impressas em 3D" class="p3">
-      </div>
-    </div>
-  </div>
-  <div class="slide" data-k="2">
-    <div class="wrap s-in">
-      <div class="s-txt">
-        <span class="kick">Serviços</span>
-        <h2 class="ht">Impressora parada? Projeto travado? A gente resolve.</h2>
-        <p>Secagem de filamento, ajuste e configuração do seu projeto, criação de peças e maquetes.</p>
-        <a class="cta" href="#produtos" data-go="Serviços">Ver serviços</a>
-      </div>
-      <div class="s-pics s-anim"><div class="printer" aria-hidden="true">
-  <div class="pr-frame"><div class="pr-top"></div><div class="pr-colL"></div><div class="pr-colR"></div><div class="pr-bed"></div></div>
-  <div class="pr-gantry"><div class="pr-head"><i></i></div></div>
-  <div class="pr-obj"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
-</div></div>
-    </div>
-  </div>
   <div class="h-ctl wrap">
     <button type="button" class="h-arr" data-d="-1" aria-label="Anterior">‹</button>
-    <div class="h-dots"><button type="button" aria-label="Destaque 1" class="on"></button><button type="button" aria-label="Destaque 2"></button><button type="button" aria-label="Destaque 3"></button></div>
+    <div class="h-dots"><button type="button" aria-label="Destaque 1" class="on"></button><button type="button" aria-label="Destaque 2"></button><button type="button" aria-label="Destaque 3"></button><button type="button" aria-label="Destaque 4"></button></div>
     <button type="button" class="h-arr" data-d="1" aria-label="Próximo">›</button>
   </div>
 </section>
