@@ -196,6 +196,11 @@ main .wrap { padding-block: 24px 140px; }
 .cart-f .alt > * { flex: 1 1 140px; }
 .cart-f button.pill { border: 1.5px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
 .cart-f button.pill.clr { border-color: #c62828; color: #c62828; }
+.pix { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; border: 1.5px dashed #32bcad; background: #effaf8; border-radius: 12px; padding: 10px 12px; }
+.pix b { font-size: 14px; }
+.pix .k { font: 800 16px var(--body); letter-spacing: .3px; }
+.pix small { grid-column: 1 / -1; }
+.cart-f .pix button.pill { border-color: #32bcad; background: #32bcad; color: #fff; padding: 9px 14px; }
 .card { position: relative; }
 .card.esg { opacity: .72; }
 .card.esg .stage img, .card.esg .stage .spool { filter: grayscale(1); }
@@ -799,6 +804,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
     </div>
     <div><h4>Pagamento e entrega</h4>
       <span>Pix com 5% off a partir de R$ 200</span>
+      <span>Chave Pix (CNPJ): 65.095.373/0001-39 · Banco Inter</span>
       <span>Cartão: condições a combinar</span>
       <span>Entrega em Montes Claros – MG: R$ 10, grátis acima de R$ 300</span>
     </div>
@@ -822,6 +828,11 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
     <div class="cart-list" id="cart-list"></div>
     <div class="cart-f" id="cart-f">
       <div id="cart-tot"></div>
+      <div class="pix">
+        <div><b>Pagar com Pix</b><br><span class="k">65.095.373/0001-39</span><br><small style="grid-column:auto">Chave CNPJ · Banco Inter · Thiago Cruz</small></div>
+        <button class="pill" type="button" id="pix-copy">Copiar chave</button>
+        <small>Confirme o valor final (entrega e desconto) no WhatsApp e mande o comprovante por lá.</small>
+      </div>
       <div class="acts">
         <a class="pill wa" id="wa1b" href="https://wa.me/5538999811981" target="_blank" rel="noopener">Enviar pedido no WhatsApp (38) 99981-1981</a>
         <div class="alt">
@@ -1114,8 +1125,10 @@ grid.addEventListener("click",e=>{ const q=e.target.closest(".qty button"); if(q
   const b=e.target.closest(".pick"); if(!b) return; const id=b.closest(".card").dataset.id; setQ(id,1); });
 q.addEventListener("input",()=>{ render(); if($("grid").getBoundingClientRect().top>window.innerHeight*.6) toGrid(); });
 grid.addEventListener("scroll",e=>{ const sl=e.target; if(!sl.classList||!sl.classList.contains("slides")) return; const k=Math.round(sl.scrollLeft/sl.clientWidth); sl.parentElement.querySelectorAll(".dots i").forEach((d,n)=>d.classList.toggle("on",n===k)); }, true);
-$("copy").addEventListener("click",()=>{ const txt=message(), t=$("toast"); const show=m=>{t.textContent=m;t.hidden=false;setTimeout(()=>t.hidden=true,1800)};
-  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>show("Lista copiada. Cole no WhatsApp ou no direct.")).catch(()=>{ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");show("Lista copiada")}catch(e){show("Não deu para copiar")} ta.remove(); }); });
+function copyTxt(txt,ok,ok2){ const t=$("toast"); const show=m=>{t.textContent=m;t.hidden=false;setTimeout(()=>t.hidden=true,1800)};
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>show(ok)).catch(()=>{ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");show(ok2)}catch(e){show("Não deu para copiar")} ta.remove(); }); }
+$("copy").addEventListener("click",()=>copyTxt(message(),"Lista copiada. Cole no WhatsApp ou no direct.","Lista copiada"));
+$("pix-copy").addEventListener("click",()=>copyTxt("65095373000139","Chave Pix copiada. Cole no app do banco.","Chave Pix copiada"));
 function toGrid(){ const h=document.querySelector("header.nav").offsetHeight; window.scrollTo({top: $("grid").getBoundingClientRect().top+window.scrollY-h-8, behavior:"smooth"}); }
 renderChips(); render(); updateBar();
 $("leadf").addEventListener("submit",e=>{ e.preventDefault(); const f=e.target, nome=f.nome.value.trim(), int=f.interesse.value.trim();
