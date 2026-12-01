@@ -984,7 +984,9 @@ const REAL = {"FIL-054":["img/FIL-054-real.jpg","img/FIL-054-real2.jpg"],"FIL-05
 const IMG = {"FIL-054":"img/FIL-054.jpg","FIL-055":"img/FIL-055.jpg","FIL-049":"img/FIL-049.jpg","FRA-001":"img/FRA-001.jpg","FRA-002":"img/FRA-002.jpg","FRA-003":"img/FRA-003.jpg","FRA-004":"img/FRA-004.jpg","FRA-006":"img/FRA-006.jpg","FRA-007":"img/FRA-007.jpg","FRA-008":"img/FRA-008.jpg","FRA-009":"img/FRA-009.jpg","FRA-010":"img/FRA-010.jpg","FRA-012":"img/FRA-012.jpg","FRA-013":"img/FRA-013.jpg","FRA-014":"img/FRA-014.jpg","FRA-015":"img/FRA-015.jpg","FRA-017":"img/FRA-017.jpg","FRA-018":"img/FRA-018.jpg","FRA-021":"img/FRA-021.jpg","FRA-023":"img/FRA-023.jpg","FRA-024":"img/FRA-024.jpg","FRA-005":"img/FIL-026.jpg","FRA-016":"img/FIL-005.jpg","FRA-020":"img/FIL-012.jpg","FRA-022":"img/FIL-008.jpg","FIL-052":"img/FIL-052.jpg","FIL-053":"img/FIL-053.jpg","FIL-050":"img/FIL-050.jpg","FIL-051":"img/FIL-051.jpg","ACE-013":"img/ACE-013.jpg","ACE-014":"img/ACE-014.jpg","ACE-011":"img/ACE-011.svg","ACE-012":"img/ACE-012.svg","SRV-003": "img/SRV-003.svg", "SRV-004": "img/SRV-004.svg", "SRV-002": ["img/PORT-5.jpg","img/PORT-4.jpg","img/PORT-6.jpg","img/PORT-3.jpg"], "SRV-001": "img/SRV-001.svg", "ACE-009": ["img/ACE-009.jpg","img/ACE-009b.jpg","img/ACE-009c.jpg"], "ACE-008": ["img/ACE-008.jpg","img/ACE-008b.jpg"], "ACE-007": ["img/ACE-007.jpg","img/ACE-007b.jpg"], "ACE-006": ["img/ACE-006.jpg","img/ACE-006b.jpg","img/ACE-006c.jpg"], "ACE-005": ["img/ACE-005.jpg","img/ACE-005b.jpg"], "ACE-004": "img/ACE-004.jpg", "ACE-001": "img/ACE-001.jpg", "FIL-001": "img/FIL-001.jpg", "FIL-002": "img/FIL-002.jpg", "FIL-003": "img/FIL-003.jpg", "FIL-004": "img/FIL-004.jpg", "FIL-005": "img/FIL-005.jpg", "FIL-006": "img/FIL-006.jpg", "FIL-007": "img/FIL-007.jpg", "FIL-008": "img/FIL-008.jpg", "FIL-010": "img/FIL-010.jpg", "FIL-011": "img/FIL-011.jpg", "FIL-012": "img/FIL-012.jpg", "FIL-013": "img/FIL-013.jpg", "FIL-015": "img/FIL-015.jpg", "FIL-016": "img/FIL-016.jpg", "FIL-018": "img/FIL-018.jpg", "FIL-020": "img/FIL-020.jpg", "FIL-022": "img/FIL-022.jpg", "FIL-023": "img/FIL-023.jpg", "FIL-024": "img/FIL-024.jpg", "FIL-025": "img/FIL-025.jpg", "FIL-026": "img/FIL-026.jpg", "FIL-027": "img/FIL-027.jpg", "FIL-028": "img/FIL-028.jpg", "FIL-029": "img/FIL-029.jpg", "FIL-030": "img/FIL-030.jpg", "FIL-031": "img/FIL-031.jpg", "FIL-033": "img/FIL-033.jpg", "FIL-034": "img/FIL-034.jpg", "FIL-035": "img/FIL-035.jpg", "FIL-036": "img/FIL-036.jpg", "FIL-037": "img/FIL-037.jpg", "FIL-038": "img/FIL-038.jpg", "FIL-039": "img/FIL-039.jpg", "FIL-040": "img/FIL-040.jpg", "FIL-042": "img/FIL-042.jpg", "FIL-044": "img/FIL-044.jpg", "FIL-045": "img/FIL-045.jpg", "FIL-046": "img/FIL-046.jpg"};
 
 // esgotados: faixa sobre a foto, vão para o fim da seção e não entram na lista
-const ESG = new Set(["FIL-006"]);
+const ESG = new Set(["FIL-006","FRA-017"]);
+// fracionados são peça única: aparecem como "Vendido" em vez de "Esgotado"
+const esgTxt = f => f.cat==="Fracionados" ? "Vendido" : "Esgotado";
 // chegando: faixa laranja, dá para reservar pelo WhatsApp
 const CHEG = new Set(["FIL-048"]);
 const NOVO = new Set(["FRA-004","FRA-011","FRA-018"]);
@@ -1047,7 +1049,7 @@ function render(){
   const list=ALL.filter(f=>(tipo==="Todos"||f.tipo===tipo||f.cat===tipo) && (!terms.length || (h=>terms.every(w=>h.includes(w)))(norm(`${f.nome} ${f.marca} ${LABEL[f.acab]||""} ${f.tipo} ${f.cat} ${f.desc||""}`))))
     .sort((a,b)=>ESG.has(a.id)-ESG.has(b.id)||a.tipo.localeCompare(b.tipo)||a.preco-b.preco||a.nome.localeCompare(b.nome,"pt-BR"));
   const card=f=>`<article class="card${picked.has(f.id)?" sel":""}${ESG.has(f.id)?" esg":""}" data-id="${f.id}">
-      ${stage(f)}${ESG.has(f.id)?'<span class="esg-tag">Esgotado</span>':CHEG.has(f.id)?'<span class="cheg-tag">Chegando</span>':NOVO.has(f.id)?'<span class="cheg-tag novo-tag">Praticamente novo</span>':""}
+      ${stage(f)}${ESG.has(f.id)?`<span class="esg-tag">${esgTxt(f)}</span>`:CHEG.has(f.id)?'<span class="cheg-tag">Chegando</span>':NOVO.has(f.id)?'<span class="cheg-tag novo-tag">Praticamente novo</span>':""}
       <div class="info">
         <div class="nm">${f.nome}</div>
         <div class="meta">${f.tipo} · ${f.marca}</div>
@@ -1055,7 +1057,7 @@ function render(){
         ${f.info?`<details class="det"><summary>Ver especificações e vantagens</summary><ul>${f.info.map(t=>`<li>${t}</li>`).join("")}</ul></details>`:""}
       </div>
       <div class="foot"><div class="price">${f.preco==null?`<span class="comb">A combinar</span>`:`<small>R$</small>${num(f.preco)}`}${f.parc?`<span class="parc">${f.parc}</span>`:""}</div>
-        ${ESG.has(f.id)?`<button class="pick" type="button" disabled>Esgotado</button>`:picked.has(f.id)?stepper(f):`<button class="pick" type="button">${CHEG.has(f.id)?"Reservar":"Quero"}</button>`}</div>
+        ${ESG.has(f.id)?`<button class="pick" type="button" disabled>${esgTxt(f)}</button>`:picked.has(f.id)?stepper(f):`<button class="pick" type="button">${CHEG.has(f.id)?"Reservar":"Quero"}</button>`}</div>
     </article>`;
   grid.innerHTML=CATS.map(([c,h])=>{ const it=list.filter(f=>f.cat===c); return it.length?`<h2 class="sec">${c}</h2><p class="hint">${h} Toque em <b>Quero</b> para montar seu pedido.</p>${c==="Fracionados"&&!terms.length?CARR:""}<div class="grid">${it.map(card).join("")}</div>${c==="Serviços"&&!terms.length?PORTF:""}`:""; }).join("");
   empty.hidden=list.length>0;
