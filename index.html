@@ -1037,6 +1037,9 @@ const IMG = {"ACE-015":"img/ACE-015.jpg","FIL-056":"img/FRA-017.jpg","FIL-054":"
 
 // esgotados: faixa sobre a foto, vão para o fim da seção e não entram na lista
 const ESG = new Set(["FIL-006","FIL-019","FRA-017"]);
+// estoque limitado por item (unidades); ao chegar a 0 o item vira "Esgotado"
+const ESTOQUE = {"ACE-015":8};
+for (const [id,q] of Object.entries(ESTOQUE)) if (q<=0) ESG.add(id);
 // fracionados são peça única: aparecem como "Vendido" em vez de "Esgotado"
 const esgTxt = f => f.cat==="Fracionados" ? "Vendido" : "Esgotado";
 // chegando: faixa laranja, dá para reservar pelo WhatsApp
@@ -1076,7 +1079,7 @@ try { tipo = localStorage.getItem("tremd-tipo") || "Todos";
 const BYID=Object.fromEntries(ALL.map(f=>[f.id,f]));
 for (const id of Object.keys(cart)) { const n=Math.floor(+cart[id]); if (!BYID[id]||ESG.has(id)||!(n>0)) delete cart[id]; else cart[id]=Math.min(n,maxq(BYID[id])); }
 // rolo fracionado é peça única
-function maxq(f){ return f.cat==="Fracionados"?1:99; }
+function maxq(f){ return f.id in ESTOQUE ? Math.max(0,ESTOQUE[f.id]) : f.cat==="Fracionados"?1:99; }
 function unit(f,n){ return f.promo&&n>=f.promo.min?f.promo.preco:f.preco; }
 function setQ(id,n){ const f=BYID[id]; if(!f||ESG.has(id)) return; n=Math.max(0,Math.min(n,maxq(f))); if(n) cart[id]=n; else delete cart[id]; refresh(); }
 const picked={ has:id=>id in cart };
@@ -1108,7 +1111,7 @@ function render(){
         ${f.hex?`<div class="hexrow"><span class="sw" style="background:${f.hex}"></span>${f.hex}<span class="tag">${LABEL[f.acab]}</span></div>`:`<div class="desc">${f.desc||""}</div>`}
         ${f.info?`<details class="det"><summary>Ver especificações e vantagens</summary><ul>${f.info.map(t=>`<li>${t}</li>`).join("")}</ul></details>`:""}
       </div>
-      <div class="foot"><div class="price">${f.preco==null?`<span class="comb">A combinar</span>`:`<small>R$</small>${num(f.preco)}`}${f.parc?`<span class="parc">${f.parc}</span>`:""}</div>
+      <div class="foot"><div class="price">${f.preco==null?`<span class="comb">A combinar</span>`:`<small>R$</small>${num(f.preco)}`}${f.parc?`<span class="parc">${f.parc}</span>`:""}${ESTOQUE[f.id]>0?`<span class="parc">${ESTOQUE[f.id]} em estoque</span>`:""}</div>
         ${ESG.has(f.id)?`<button class="pick" type="button" disabled>${esgTxt(f)}</button>`:picked.has(f.id)?stepper(f):`<button class="pick" type="button">${CHEG.has(f.id)?"Reservar":"Quero"}</button>`}</div>
     </article>`;
   grid.innerHTML=CATS.map(([c,h])=>{ const it=list.filter(f=>f.cat===c); return it.length?`<h2 class="sec">${c}</h2><p class="hint">${h} Toque em <b>Quero</b> para montar seu pedido.</p>${c==="Fracionados"&&!terms.length?CARR:""}<div class="grid">${it.map(card).join("")}</div>${c==="Serviços"&&!terms.length?PORTF:""}`:""; }).join("");
