@@ -240,6 +240,12 @@ main .wrap { padding-block: 24px 140px; }
 .cc table { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 12.5px; }
 .cc td { padding: 3px 0; border-bottom: 1px solid var(--line); }
 .cc td + td { text-align: right; }
+#pay-box { display: grid; gap: 6px; }
+.cc .pill.pay { background: var(--ink); color: #fff; border-color: var(--ink); justify-content: center; font-weight: 800; width: 100%; }
+.cc .pay[disabled] { opacity: .6; cursor: wait; }
+.cc .pay-ok { display: grid; gap: 4px; background: #effaf8; border: 1.5px solid #32bcad; border-radius: 10px; padding: 8px 10px; font-size: 13px; }
+.cc .pay-ok a { font-weight: 800; }
+.cc .pay-err { color: #b3261e; font-size: 12.5px; }
 .card { position: relative; }
 .card.esg { opacity: .72; }
 .card.esg .stage img, .card.esg .stage .spool { filter: grayscale(1); }
@@ -908,7 +914,8 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
         <select id="pg"></select>
         <div class="res" id="pg-res"></div>
         <details><summary>Ver todas as parcelas</summary><table id="pg-tab"></table></details>
-        <small>Simulação com as taxas do cartão já incluídas. Após confirmar o pedido, enviamos o link de pagamento pelo WhatsApp com o valor final (entrega incluída, se houver).</small>
+        <div id="pay-box" hidden></div>
+        <small id="cc-nota">Simulação com as taxas do cartão já incluídas. Após confirmar o pedido, enviamos o link de pagamento pelo WhatsApp com o valor final (entrega incluída, se houver).</small>
       </div>
       <div class="acts">
         <a class="pill wa" id="wa1b" href="https://wa.me/5538999811981" target="_blank" rel="noopener">Enviar pedido no WhatsApp (38) 99981-1981</a>
@@ -1124,6 +1131,11 @@ function maxq(f){ return f.id in ESTOQUE ? Math.max(0,ESTOQUE[f.id]) : f.cat==="
 const CARTAO = { max: 12, fixa: 0.49, antecip: n => n===1 ? 1.25 : 1.70, taxa: n => n===1 ? 2.99 : n<=6 ? 3.49 : 3.99 };
 function cartao(base,n){ const ant=CARTAO.antecip(n)*(n+1)/2/100, liq=base/(1-ant);
   const tot=Math.ceil((liq+CARTAO.fixa)/(1-CARTAO.taxa(n)/100)*100)/100, par=Math.ceil(tot/n*100)/100; return {n,par,tot:Math.round(par*n*100)/100}; }
+// Link de pagamento automático (servidor na Cloudflare, pasta worker/ do repositório). Vazio = desligado.
+const PAGAMENTO_URL = "";
+const entregaMOC = t => t>=300 ? 0 : 10;
+let payLink=null; // {key,url,ref,teste}
+const payKey=()=>JSON.stringify([cart,pg]);
 let pg=(()=>{ try{ return localStorage.getItem("tremd-pg")||"pix"; }catch(e){ return "pix"; } })();
 const pgTxt=(base)=>{ if(pg==="pix"||!base) return ""; const c=cartao(base,+pg); return `Cartão de crédito ${c.n}x de ${brl(c.par)} (total ${brl(c.tot)}, simulação)`; };
 function unit(f,n){ return f.promo&&n>=f.promo.min?f.promo.preco:f.preco; }
@@ -1173,7 +1185,7 @@ function message(){
   const t=totals(it);
   return "Olá! Vi o catálogo da TremD e quero:\n"+it.map(({f,n,u,sub,off})=>`• ${n}x ${label(f)} - ${u==null?"valor a combinar":n>1?`${brl(u)} cada = ${brl(sub)}`:brl(u)}${off?" (promoção)":""}${CHEG.has(f.id)?" [reserva, chegando]":""}${f.pede?"\n   "+f.pede:""}`).join("\n")
     +`\n\nTotal: ${brl(t.total)}${t.comb?" + itens a combinar":""} (${qtd(it)})`+(t.off?`\nDesconto por quantidade: ${brl(t.off)}`:"")
-    +`\nPagamento: ${pg==="pix"||!t.total?"Pix":pgTxt(t.total)+". Pode mandar o link de pagamento?"}`;
+    +`\nPagamento: ${pg==="pix"||!t.total?"Pix":payLink&&payLink.key===payKey()?`Cartão de crédito ${pg}x, link gerado no site (pedido ${payLink.ref}): ${payLink.url}`:pgTxt(t.total)+". Pode mandar o link de pagamento?"}`;
 }
 function cond(total){ return `${total>=300?"Frete grátis em Montes Claros – MG! ":"Entrega em Montes Claros – MG: R$ 10, grátis acima de R$ 300. "}${total>=200?"Pix com 5% off.":""}`; }
 function updateBar(){
@@ -1210,6 +1222,26 @@ function renderPg(base){
   if(pg!=="pix"&&!(+pg>=1&&+pg<=CARTAO.max)) pg="pix"; $("pg").value=pg;
   $("pg-res").textContent = pg==="pix" ? "Pagamento no Pix, sem taxa." : pgTxt(base).replace(", simulação","");
   $("pg-tab").innerHTML=op.map(c=>`<tr><td>${c.n}x de ${brl(c.par)}</td><td>${brl(c.tot)}</td></tr>`).join("");
+  renderPay(base);
+}
+// botão "Pagar agora": gera o link do Asaas com produtos + entrega em Montes Claros
+function renderPay(base){
+  const box=$("pay-box"), it=items(), auto=PAGAMENTO_URL&&pg!=="pix"&&base&&!it.some(x=>x.u==null);
+  box.hidden=!auto; $("cc-nota").hidden=!!auto; if(!auto) return;
+  const ent=entregaMOC(base), c=cartao(base+ent,+pg);
+  if(payLink&&payLink.key===payKey()){ box.innerHTML=`<div class="pay-ok"><span>Link pronto${payLink.teste?" (ambiente de teste)":""}: ${c.n}x de ${brl(c.par)}, total ${brl(c.tot)}.</span><a class="pill pay" href="${payLink.url}" target="_blank" rel="noopener">Abrir página de pagamento</a><small>Depois de pagar, toque em <b>Enviar pedido no WhatsApp</b>: o link já vai na mensagem.</small></div>`; return; }
+  box.innerHTML=`<button class="pill pay" type="button" id="pay-go">Pagar agora: ${c.n}x de ${brl(c.par)} com entrega</button>
+    <small>Total ${brl(c.tot)}, com ${ent?`entrega em Montes Claros (${brl(ent)})`:"entrega grátis em Montes Claros"} e taxas do cartão. Pagamento seguro pelo Asaas. Fora de Montes Claros? Combine o frete no WhatsApp antes.</small><span class="pay-err" id="pay-err"></span>`;
+}
+async function gerarLink(){
+  const b=$("pay-go"), base=totals(items()).total, ent=entregaMOC(base), c=cartao(base+ent,+pg), key=payKey();
+  b.disabled=true; b.textContent="Gerando link…"; $("pay-err").textContent="";
+  try{
+    const r=await fetch(PAGAMENTO_URL.replace(/\/$/,"")+"/link",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({itens:Object.entries(cart).map(([id,q])=>({id,q})),parcelas:+pg,total:c.tot})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!/^https:\/\/[^"<>\s]+$/.test(d.url||"")) throw new Error(d.erro||"Não consegui gerar o link agora.");
+    payLink={key,url:d.url,ref:d.ref,teste:d.teste}; renderCart(); updateBar();
+  }catch(e){ b.disabled=false; b.textContent=`Pagar agora: ${c.n}x de ${brl(c.par)} com entrega`; $("pay-err").textContent=(e.message||"Erro")+" Se preferir, mande o pedido no WhatsApp."; }
 }
 function refresh(){ render(); updateBar(); if(!$("cart-bg").hidden) renderCart(); }
 function openCart(){ renderCart(); $("cart-bg").hidden=false; document.body.style.overflow="hidden"; $("cart-x").focus(); }
@@ -1231,6 +1263,7 @@ grid.addEventListener("scroll",e=>{ const sl=e.target; if(!sl.classList||!sl.cla
 function copyTxt(txt,ok,ok2){ const t=$("toast"); const show=m=>{t.textContent=m;t.hidden=false;setTimeout(()=>t.hidden=true,1800)};
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>show(ok)).catch(()=>{ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");show(ok2)}catch(e){show("Não deu para copiar")} ta.remove(); }); }
 $("copy").addEventListener("click",()=>copyTxt(message(),"Lista copiada. Cole no WhatsApp ou no direct.","Lista copiada"));
+$("cc").addEventListener("click",e=>{ if(e.target.closest("#pay-go")) gerarLink(); });
 $("pg").addEventListener("change",e=>{ pg=e.target.value; try{localStorage.setItem("tremd-pg",pg)}catch(er){} renderCart(); updateBar(); });
 $("pix-copy").addEventListener("click",()=>copyTxt("65095373000139","Chave Pix copiada. Cole no app do banco.","Chave Pix copiada"));
 function toGrid(){ const h=document.querySelector("header.nav").offsetHeight; window.scrollTo({top: $("grid").getBoundingClientRect().top+window.scrollY-h-8, behavior:"smooth"}); }

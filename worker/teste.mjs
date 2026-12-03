@@ -1,0 +1,27 @@
+// node worker/teste.mjs  → confere a leitura dos preços e o cálculo contra o index.html local
+import fs from "node:fs"; import vm from "node:vm";
+import { lerCatalogo, calcular, cartao } from "./src/index.js";
+const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const cat = lerCatalogo(html);
+// referência: executa os arrays do próprio site
+const js = html.slice(html.indexOf("const F = ["), html.indexOf("const CARR"));
+const ctx = {}; vm.runInNewContext(js.replace(/const (F|P|ALL|PROMO|PROMO_ATE) =/g, "this.$1 =").replace(/document\.[^;]*;/g, ";").replace(/if \(new Date\(\) > PROMO_ATE\)[^\n]*/, ""), ctx);
+const site = Object.fromEntries(ctx.ALL.map(f => [f.id, f.preco]));
+let falhas = 0; const ok = (c, m) => { if (!c) { falhas++; console.log("FALHOU:", m); } };
+ok(Object.keys(site).length === Object.keys(cat.preco).length, `qtd produtos ${Object.keys(site).length} vs ${Object.keys(cat.preco).length}`);
+for (const [id, p] of Object.entries(site)) ok(cat.preco[id] === p, `${id}: site ${p}, lido ${cat.preco[id]}`);
+ok(JSON.stringify(cat.promo) === JSON.stringify(ctx.PROMO), "promo " + JSON.stringify(cat.promo));
+ok(cat.esg.has("FIL-006"), "esgotado lido");
+// cálculo
+const r = calcular(cat, [{ id: "FIL-054", q: 2 }], 3);
+ok(r.produtos === 170 && r.entrega === 10 && r.tot === cartao(180, 3).tot, "pedido simples " + JSON.stringify(r));
+const t = (f, m) => { try { f(); ok(false, m); } catch (e) { ok(e.publico, m + ": " + e.message); } };
+t(() => calcular(cat, [{ id: "FIL-006", q: 1 }], 1), "esgotado recusado");
+t(() => calcular(cat, [{ id: "SRV-002", q: 1 }], 1), "a combinar recusado");
+t(() => calcular(cat, [{ id: "FRA-001", q: 2 }], 1), "fracionado só 1");
+t(() => calcular(cat, [{ id: "ACE-015", q: 9 }], 1), "estoque limitado");
+t(() => calcular(cat, [{ id: "FIL-054", q: 1 }], 13), "13 parcelas recusado");
+t(() => calcular(cat, [{ id: "XXX-001", q: 1 }], 1), "produto inexistente");
+t(() => calcular(cat, [{ id: "FIL-054", q: 1.5 }], 1), "quantidade fracionada");
+console.log(Object.keys(cat.preco).length, "produtos lidos;", falhas ? falhas + " falha(s)" : "tudo certo");
+process.exit(falhas ? 1 : 0);
