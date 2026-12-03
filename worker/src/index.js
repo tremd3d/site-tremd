@@ -94,6 +94,9 @@ function hojeMais(dias) { const d = new Date(Date.now() - 3 * 3600e3 + dias * 86
 
 export default {
   async fetch(req, env) {
+    // GET / responde "ok" para conferir se o servidor está no ar
+    if (req.method === "GET" && new URL(req.url).pathname === "/")
+      return new Response(`TremD pagamento ok (${(env.ASAAS_AMBIENTE || "sandbox")}${env.ASAAS_API_KEY ? ", chave configurada" : ", SEM chave"})`);
     const origin = req.headers.get("Origin") || "";
     const extras = (env.ORIGENS_EXTRAS || "").split(",").map(s => s.trim()).filter(Boolean);
     const ok = ORIGENS.concat(extras).includes(origin);
