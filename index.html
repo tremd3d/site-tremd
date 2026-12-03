@@ -417,6 +417,16 @@ header.nav .toolbar .chips::-webkit-scrollbar { display: none; }
 header.nav .toolbar .chip { white-space: nowrap; flex: none; font-size: 13.5px; padding: 6px 12px; }
 header.nav .toolbar .search { flex: 0 1 280px; max-width: 280px; }
 header.nav .toolbar .search input { padding-top: 8px; padding-bottom: 8px; }
+/* computador: as abas não podem ficar cortadas pela busca */
+@media (min-width: 761px) {
+  header.nav .toolbar .chips { flex: 0 0 auto; }
+  header.nav .toolbar .search { flex: 1 1 200px; min-width: 200px; max-width: 320px; }
+}
+@media (min-width: 761px) and (max-width: 1150px) {
+  header.nav .toolbar { flex-wrap: wrap; gap: 8px; }
+  header.nav .toolbar .chips { flex: 1 0 100%; flex-wrap: wrap; }
+  header.nav .toolbar .search { flex: 1 0 100%; max-width: none; }
+}
 @media (max-width: 760px) {
   header.nav .menu { display: none; }
   header.nav .wrap:first-child { padding-block: 8px; }
@@ -562,7 +572,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
   </div>
   <div class="wrap toolbar">
     <div class="chips" role="group" aria-label="Filtrar por categoria" id="chips"></div>
-    <label class="search"><input id="q" type="search" placeholder="Buscar produto, cor ou marca…" aria-label="Buscar produto, cor ou marca"></label>
+    <label class="search"><input id="q" type="search" placeholder="Buscar cor, marca…" aria-label="Buscar produto, cor ou marca"></label>
   </div>
 </header>
 
