@@ -50,7 +50,7 @@ export function lerCatalogo(html, agora = new Date()) {
 }
 
 // ---------- cálculo do pedido ----------
-export function calcular(cat, itens, n) {
+export function calcular(cat, itens, n, receberEmCasa = true) {
   if (!Array.isArray(itens) || !itens.length || itens.length > 60) throw erro("Pedido vazio ou grande demais.");
   if (!(Number.isInteger(n) && n >= 1 && n <= CARTAO.max)) throw erro("Número de parcelas inválido.");
   let total = 0; const linhas = []; const vistos = new Set();
@@ -68,8 +68,8 @@ export function calcular(cat, itens, n) {
   }
   total = Math.round(total * 100) / 100;
   if (total <= 0 || total > MAX_TOTAL) throw erro("Valor fora do limite para pagamento automático. Fale com a gente no WhatsApp.");
-  const ent = entrega(total), c = cartao(total + ent, n);
-  return { produtos: total, entrega: ent, ...c, linhas };
+  const ent = receberEmCasa ? entrega(total) : 0, c = cartao(total + ent, n);
+  return { produtos: total, entrega: ent, retirada: !receberEmCasa, ...c, linhas };
 }
 
 function erro(msg, status = 400) { const e = new Error(msg); e.status = status; e.publico = true; return e; }
@@ -113,7 +113,7 @@ export default {
 
     try {
       const body = await req.json().catch(() => { throw erro("Pedido inválido."); });
-      const r = calcular(await catalogo(env), body.itens, body.parcelas);
+      const r = calcular(await catalogo(env), body.itens, body.parcelas, body.entrega !== false);
       // o site mostra um total; se não bater com o daqui, algo mudou (preço, promoção, taxa): não cobra errado
       if (typeof body.total === "number" && Math.abs(body.total - r.tot) > 0.01)
         throw erro("Os valores mudaram. Recarregue a página e confira o pedido.", 409);
@@ -121,7 +121,7 @@ export default {
       const sandbox = (env.ASAAS_AMBIENTE || "sandbox") !== "producao";
       const api = env.ASAAS_URL || (sandbox ? "https://api-sandbox.asaas.com/v3" : "https://api.asaas.com/v3");
       const ref = "TD" + Date.now().toString(36).toUpperCase();
-      const desc = (r.linhas.join(" · ") + (r.entrega ? ` · Entrega R$ ${r.entrega}` : " · Entrega grátis")).slice(0, 480);
+      const desc = (r.linhas.join(" · ") + (r.retirada ? " · Retirada na TremD" : r.entrega ? ` · Entrega R$ ${r.entrega}` : " · Entrega grátis")).slice(0, 480);
       const payload = {
         name: `Pedido TremD ${ref}`,
         description: desc,

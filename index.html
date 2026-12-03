@@ -1135,7 +1135,9 @@ function cartao(base,n){ const ant=CARTAO.antecip(n)*(n+1)/2/100, liq=base/(1-an
 const PAGAMENTO_URL = "https://tremd-pagamento.tremd-impressoes3d.workers.dev";
 const entregaMOC = t => t>=300 ? 0 : 10;
 let payLink=null; // {key,url,ref,teste}
-const payKey=()=>JSON.stringify([cart,pg]);
+let rec=(()=>{ try{ return localStorage.getItem("tremd-rec")||"entrega"; }catch(e){ return "entrega"; } })(); // entrega | retirar
+const taxaEnt=base=>rec==="retirar"?0:entregaMOC(base);
+const payKey=()=>JSON.stringify([cart,pg,rec]);
 let pg=(()=>{ try{ return localStorage.getItem("tremd-pg")||"pix"; }catch(e){ return "pix"; } })();
 const pgTxt=(base)=>{ if(pg==="pix"||!base) return ""; const c=cartao(base,+pg); return `Cartão de crédito ${c.n}x de ${brl(c.par)} (total ${brl(c.tot)}, simulação)`; };
 function unit(f,n){ return f.promo&&n>=f.promo.min?f.promo.preco:f.preco; }
@@ -1185,7 +1187,7 @@ function message(){
   const t=totals(it);
   return "Olá! Vi o catálogo da TremD e quero:\n"+it.map(({f,n,u,sub,off})=>`• ${n}x ${label(f)} - ${u==null?"valor a combinar":n>1?`${brl(u)} cada = ${brl(sub)}`:brl(u)}${off?" (promoção)":""}${CHEG.has(f.id)?" [reserva, chegando]":""}${f.pede?"\n   "+f.pede:""}`).join("\n")
     +`\n\nTotal: ${brl(t.total)}${t.comb?" + itens a combinar":""} (${qtd(it)})`+(t.off?`\nDesconto por quantidade: ${brl(t.off)}`:"")
-    +`\nPagamento: ${pg==="pix"||!t.total?"Pix":payLink&&payLink.key===payKey()?`Cartão de crédito ${pg}x, link gerado no site (pedido ${payLink.ref}): ${payLink.url}`:pgTxt(t.total)+". Pode mandar o link de pagamento?"}`;
+    +`\nPagamento: ${pg==="pix"||!t.total?"Pix":payLink&&payLink.key===payKey()?`Cartão de crédito ${pg}x, link gerado no site (pedido ${payLink.ref}): ${payLink.url}\nRecebimento: ${rec==="retirar"?"vou retirar na TremD":"entrega em Montes Claros"}`:pgTxt(t.total)+". Pode mandar o link de pagamento?"}`;
 }
 function cond(total){ return `${total>=300?"Frete grátis em Montes Claros – MG! ":"Entrega em Montes Claros – MG: R$ 10, grátis acima de R$ 300. "}${total>=200?"Pix com 5% off.":""}`; }
 function updateBar(){
@@ -1228,20 +1230,24 @@ function renderPg(base){
 function renderPay(base){
   const box=$("pay-box"), it=items(), auto=PAGAMENTO_URL&&pg!=="pix"&&base&&!it.some(x=>x.u==null);
   box.hidden=!auto; $("cc-nota").hidden=!!auto; if(!auto) return;
-  const ent=entregaMOC(base), c=cartao(base+ent,+pg);
+  const ent=taxaEnt(base), c=cartao(base+ent,+pg);
   if(payLink&&payLink.key===payKey()){ box.innerHTML=`<div class="pay-ok"><span>Link pronto${payLink.teste?" (ambiente de teste)":""}: ${c.n}x de ${brl(c.par)}, total ${brl(c.tot)}.</span><a class="pill pay" href="${payLink.url}" target="_blank" rel="noopener">Abrir página de pagamento</a><small>Depois de pagar, toque em <b>Enviar pedido no WhatsApp</b>: o link já vai na mensagem.</small></div>`; return; }
-  box.innerHTML=`<button class="pill pay" type="button" id="pay-go">Pagar agora: ${c.n}x de ${brl(c.par)} com entrega</button>
-    <small>Total ${brl(c.tot)}, com ${ent?`entrega em Montes Claros (${brl(ent)})`:"entrega grátis em Montes Claros"} e taxas do cartão. Pagamento seguro pelo Asaas. Fora de Montes Claros? Combine o frete no WhatsApp antes.</small><span class="pay-err" id="pay-err"></span>`;
+  const op=(v,t)=>`<option value="${v}"${rec===v?" selected":""}>${t}</option>`;
+  box.innerHTML=`<label for="rec" style="font-size:12.5px;color:var(--muted)">Como você vai receber?</label>
+    <select id="rec">${op("entrega",`Entrega em Montes Claros (${entregaMOC(base)?brl(entregaMOC(base)):"grátis"})`)}${op("retirar","Vou retirar na TremD (sem taxa)")}</select>
+    <button class="pill pay" type="button" id="pay-go">${payTxt(c)}</button>
+    <small>Total ${brl(c.tot)}, com ${rec==="retirar"?"retirada na TremD (sem entrega)":ent?`entrega em Montes Claros (${brl(ent)})`:"entrega grátis em Montes Claros"} e taxas do cartão. Pagamento seguro pelo Asaas. Fora de Montes Claros? Combine o frete no WhatsApp antes.</small><span class="pay-err" id="pay-err"></span>`;
 }
+const payTxt=c=>`Pagar agora: ${c.n}x de ${brl(c.par)}${rec==="retirar"?"":" com entrega"}`;
 async function gerarLink(){
-  const b=$("pay-go"), base=totals(items()).total, ent=entregaMOC(base), c=cartao(base+ent,+pg), key=payKey();
+  const b=$("pay-go"), base=totals(items()).total, ent=taxaEnt(base), c=cartao(base+ent,+pg), key=payKey();
   b.disabled=true; b.textContent="Gerando link…"; $("pay-err").textContent="";
   try{
-    const r=await fetch(PAGAMENTO_URL.replace(/\/$/,"")+"/link",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({itens:Object.entries(cart).map(([id,q])=>({id,q})),parcelas:+pg,total:c.tot})});
+    const r=await fetch(PAGAMENTO_URL.replace(/\/$/,"")+"/link",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({itens:Object.entries(cart).map(([id,q])=>({id,q})),parcelas:+pg,entrega:rec!=="retirar",total:c.tot})});
     const d=await r.json().catch(()=>({}));
     if(!r.ok||!/^https:\/\/[^"<>\s]+$/.test(d.url||"")) throw new Error(d.erro||"Não consegui gerar o link agora.");
     payLink={key,url:d.url,ref:d.ref,teste:d.teste}; renderCart(); updateBar();
-  }catch(e){ b.disabled=false; b.textContent=`Pagar agora: ${c.n}x de ${brl(c.par)} com entrega`; $("pay-err").textContent=(e.message||"Erro")+" Se preferir, mande o pedido no WhatsApp."; }
+  }catch(e){ b.disabled=false; b.textContent=payTxt(c); $("pay-err").textContent=(e.message||"Erro")+" Se preferir, mande o pedido no WhatsApp."; }
 }
 function refresh(){ render(); updateBar(); if(!$("cart-bg").hidden) renderCart(); }
 function openCart(){ renderCart(); $("cart-bg").hidden=false; document.body.style.overflow="hidden"; $("cart-x").focus(); }
@@ -1264,6 +1270,7 @@ function copyTxt(txt,ok,ok2){ const t=$("toast"); const show=m=>{t.textContent=m
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>show(ok)).catch(()=>{ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");show(ok2)}catch(e){show("Não deu para copiar")} ta.remove(); }); }
 $("copy").addEventListener("click",()=>copyTxt(message(),"Lista copiada. Cole no WhatsApp ou no direct.","Lista copiada"));
 $("cc").addEventListener("click",e=>{ if(e.target.closest("#pay-go")) gerarLink(); });
+$("cc").addEventListener("change",e=>{ if(e.target.id!=="rec") return; rec=e.target.value; try{localStorage.setItem("tremd-rec",rec)}catch(er){} renderCart(); updateBar(); });
 $("pg").addEventListener("change",e=>{ pg=e.target.value; try{localStorage.setItem("tremd-pg",pg)}catch(er){} renderCart(); updateBar(); });
 $("pix-copy").addEventListener("click",()=>copyTxt("65095373000139","Chave Pix copiada. Cole no app do banco.","Chave Pix copiada"));
 function toGrid(){ const h=document.querySelector("header.nav").offsetHeight; window.scrollTo({top: $("grid").getBoundingClientRect().top+window.scrollY-h-8, behavior:"smooth"}); }

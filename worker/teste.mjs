@@ -15,6 +15,8 @@ ok(cat.esg.has("FIL-006"), "esgotado lido");
 // cálculo
 const r = calcular(cat, [{ id: "FIL-054", q: 2 }], 3);
 ok(r.produtos === 170 && r.entrega === 10 && r.tot === cartao(180, 3).tot, "pedido simples " + JSON.stringify(r));
+const rr = calcular(cat, [{ id: "FIL-054", q: 2 }], 3, false);
+ok(rr.entrega === 0 && rr.tot === cartao(170, 3).tot && rr.retirada, "retirada sem entrega");
 const t = (f, m) => { try { f(); ok(false, m); } catch (e) { ok(e.publico, m + ": " + e.message); } };
 t(() => calcular(cat, [{ id: "FIL-006", q: 1 }], 1), "esgotado recusado");
 t(() => calcular(cat, [{ id: "SRV-002", q: 1 }], 1), "a combinar recusado");
