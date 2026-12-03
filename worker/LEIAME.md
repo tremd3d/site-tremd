@@ -19,7 +19,8 @@ O cliente paga na página do Asaas e manda o pedido no WhatsApp com o link junto
 1. **Asaas sandbox (teste):** crie a conta em https://sandbox.asaas.com (é separada da conta real).
    Em *Integrações > Chaves de API*, gere uma chave e copie (ela aparece uma vez só).
 2. **Cloudflare:** crie a conta em https://dash.cloudflare.com com o Gmail da TremD.
-3. *Workers & Pages > Create > Import a repository*, escolha `tremd3d/site-tremd`, **Root directory: `worker`**, e faça o deploy.
+3. *Workers & Pages > Create > Connect GitHub*, escolha `tremd3d/site-tremd`, nome `tremd-pagamento`, **Path: `/worker`**, e faça o deploy.
+   Enquanto este código não estiver na `main`, em *Settings > Builds > Production branch* escolha o branch dele; depois da merge, volte para `main`.
 4. No Worker criado: *Settings > Variables and Secrets > Add*, tipo **Secret**, nome `ASAAS_API_KEY`, cole a chave.
 5. Copie o endereço do Worker (algo como `https://tremd-pagamento.<sua-conta>.workers.dev`) e coloque em
    `PAGAMENTO_URL` no `index.html`. Com ele vazio, o botão "Pagar agora" não aparece.
