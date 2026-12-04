@@ -1,0 +1,153 @@
+// TremD: cria o link de pagamento no cartão (Asaas) a partir do carrinho do site.
+// A chave do Asaas fica só aqui, como segredo do Cloudflare (ASAAS_API_KEY). Nunca no site nem no repositório.
+//
+// Proteções:
+// - só aceita pedidos vindos de tremd3d.com.br (CORS + Origin);
+// - recalcula o valor aqui, com os preços lidos do próprio site no ar (o cliente não consegue mudar o preço);
+// - limita a quantidade de chamadas por IP (binding RATE, se existir);
+// - recusa itens esgotados, a combinar, fora do estoque ou pedidos grandes demais.
+
+// Taxas do cartão: as MESMAS do objeto CARTAO do index.html. Se mudar lá, mude aqui também.
+// (Se ficarem diferentes, o servidor recusa o pedido com "valores mudaram" em vez de cobrar errado.)
+export const CARTAO = { max: 12, fixa: 0.49, antecip: n => n === 1 ? 1.25 : 1.70, taxa: n => n === 1 ? 2.99 : n <= 6 ? 3.49 : 3.99 };
+export function cartao(base, n) {
+  const ant = CARTAO.antecip(n) * (n + 1) / 2 / 100, liq = base / (1 - ant);
+  const tot = Math.ceil((liq + CARTAO.fixa) / (1 - CARTAO.taxa(n) / 100) * 100) / 100, par = Math.ceil(tot / n * 100) / 100;
+  return { n, par, tot: Math.round(par * n * 100) / 100 };
+}
+// Entrega em Montes Claros: R$ 10, grátis a partir de R$ 300 (igual ao site)
+export const entrega = total => total >= 300 ? 0 : 10;
+
+const SITE = "https://tremd3d.com.br/";
+const ORIGENS = ["https://tremd3d.com.br", "https://www.tremd3d.com.br"];
+const MAX_TOTAL = 5000, MAX_QTD = 99;
+
+// ---------- leitura dos preços do site ----------
+const STR = String.raw`"(?:[^"\\]|\\.)*"`;
+const ROW = new RegExp(String.raw`\[\s*"([A-Z]{3}-\d{3})"\s*,(?:\s*${STR}\s*,){5}\s*(null|\d+(?:\.\d+)?)`, "g");
+
+export function lerCatalogo(html, agora = new Date()) {
+  const ini = html.indexOf("const F = ["), fim = html.indexOf("const ALL");
+  if (ini < 0 || fim < ini) throw new Error("catálogo não encontrado no site");
+  const preco = {};
+  for (const m of html.slice(ini, fim).matchAll(ROW)) preco[m[1]] = m[2] === "null" ? null : +m[2];
+  const nomes = {};
+  for (const m of html.slice(ini, fim).matchAll(new RegExp(String.raw`\[\s*"([A-Z]{3}-\d{3})"\s*,\s*(${STR})\s*,\s*(${STR})\s*,\s*(${STR})\s*,\s*(${STR})`, "g"))) {
+    const v = [m[2], m[3], m[4], m[5]].map(s => JSON.parse(s));
+    // F: tipo, marca, nome, hex · P: cat, tipo, marca, nome
+    nomes[m[1]] = /^#/.test(v[3]) ? `${v[0]} ${v[2]} (${v[1]})` : `${v[3]} (${v[2]})`;
+  }
+  const cat = id => id.startsWith("FIL-") ? "Filamentos" : id.startsWith("FRA-") ? "Fracionados" : "outro";
+  // promoção por quantidade (com data de validade)
+  let promo = {};
+  const pa = html.match(/const PROMO_ATE = new Date\("([^"]+)"\)/), pr = html.match(/const PROMO = [^?]*\?\s*(\{.*?\})\s*:\s*\{\}\s*;/);
+  if (pr && (!pa || agora <= new Date(pa[1]))) promo = JSON.parse(pr[1].replace(/([{,]\s*)([a-z]\w*)\s*:/g, '$1"$2":'));
+  const esg = new Set(JSON.parse((html.match(/const ESG = new Set\((\[.*?\])\)/) || [, "[]"])[1]));
+  const estoque = JSON.parse((html.match(/const ESTOQUE = (\{.*?\});/) || [, "{}"])[1]);
+  for (const [id, q] of Object.entries(estoque)) if (q <= 0) esg.add(id);
+  if (Object.keys(preco).length < 20) throw new Error("poucos produtos lidos do site");
+  return { preco, nomes, promo, esg, estoque, cat };
+}
+
+// ---------- cálculo do pedido ----------
+export function calcular(cat, itens, n, receberEmCasa = true) {
+  if (!Array.isArray(itens) || !itens.length || itens.length > 60) throw erro("Pedido vazio ou grande demais.");
+  if (!(Number.isInteger(n) && n >= 1 && n <= CARTAO.max)) throw erro("Número de parcelas inválido.");
+  let total = 0; const linhas = []; const vistos = new Set();
+  for (const it of itens) {
+    const id = String(it && it.id || ""), q = it && it.q;
+    if (vistos.has(id)) throw erro("Item repetido no pedido."); vistos.add(id);
+    if (!(id in cat.preco)) throw erro(`Produto ${id} não existe mais. Recarregue a página.`);
+    if (cat.esg.has(id)) throw erro(`Produto ${id} esgotado. Recarregue a página.`);
+    const max = id in cat.estoque ? cat.estoque[id] : cat.cat(id) === "Fracionados" ? 1 : MAX_QTD;
+    if (!(Number.isInteger(q) && q >= 1 && q <= max)) throw erro(`Quantidade inválida para ${id}.`);
+    const base = cat.preco[id];
+    if (base == null) throw erro("Há item com valor a combinar: fale com a gente no WhatsApp.");
+    const p = cat.promo[id], u = p && q >= p.min ? p.preco : base;
+    total += u * q; linhas.push(`${q}x ${cat.nomes[id] || id}`);
+  }
+  total = Math.round(total * 100) / 100;
+  if (total <= 0 || total > MAX_TOTAL) throw erro("Valor fora do limite para pagamento automático. Fale com a gente no WhatsApp.");
+  const ent = receberEmCasa ? entrega(total) : 0, c = cartao(total + ent, n);
+  return { produtos: total, entrega: ent, retirada: !receberEmCasa, ...c, linhas };
+}
+
+function erro(msg, status = 400) { const e = new Error(msg); e.status = status; e.publico = true; return e; }
+
+// ---------- servidor ----------
+let cache = { em: 0, cat: null };
+async function catalogo(env) {
+  if (cache.cat && Date.now() - cache.em < 120000) return cache.cat;
+  const r = await fetch(env.SITE_URL || SITE, { headers: { "User-Agent": "TremD-pagamento" }, cf: { cacheTtl: 60 } });
+  if (!r.ok) throw new Error("site fora do ar: " + r.status);
+  cache = { em: Date.now(), cat: lerCatalogo(await r.text()) };
+  return cache.cat;
+}
+
+function cors(origin) {
+  return { "Access-Control-Allow-Origin": origin, "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400", "Vary": "Origin" };
+}
+const json = (obj, status, origin) => new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...cors(origin) } });
+
+function hojeMais(dias) { const d = new Date(Date.now() - 3 * 3600e3 + dias * 86400e3); return d.toISOString().slice(0, 10); }
+
+export default {
+  async fetch(req, env) {
+    // GET / responde "ok" para conferir se o servidor está no ar
+    if (req.method === "GET" && new URL(req.url).pathname === "/")
+      return new Response(`TremD pagamento ok (${(env.ASAAS_AMBIENTE || "sandbox")}${env.ASAAS_API_KEY ? ", chave configurada" : ", SEM chave"})`);
+    const origin = req.headers.get("Origin") || "";
+    const extras = (env.ORIGENS_EXTRAS || "").split(",").map(s => s.trim()).filter(Boolean);
+    const ok = ORIGENS.concat(extras).includes(origin);
+    if (!ok) return new Response("origem não autorizada", { status: 403 });
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
+    if (req.method !== "POST" || new URL(req.url).pathname !== "/link") return json({ erro: "rota inválida" }, 404, origin);
+
+    if (env.RATE) {
+      const ip = req.headers.get("CF-Connecting-IP") || "x";
+      const { success } = await env.RATE.limit({ key: ip });
+      if (!success) return json({ erro: "Muitas tentativas. Espere um minuto e tente de novo." }, 429, origin);
+    }
+    if (!env.ASAAS_API_KEY) return json({ erro: "Pagamento automático ainda não configurado." }, 503, origin);
+
+    try {
+      const body = await req.json().catch(() => { throw erro("Pedido inválido."); });
+      const r = calcular(await catalogo(env), body.itens, body.parcelas, body.entrega !== false);
+      // o site mostra um total; se não bater com o daqui, algo mudou (preço, promoção, taxa): não cobra errado
+      if (typeof body.total === "number" && Math.abs(body.total - r.tot) > 0.01)
+        throw erro("Os valores mudaram. Recarregue a página e confira o pedido.", 409);
+
+      const sandbox = (env.ASAAS_AMBIENTE || "sandbox") !== "producao";
+      const api = env.ASAAS_URL || (sandbox ? "https://api-sandbox.asaas.com/v3" : "https://api.asaas.com/v3");
+      const ref = "TD" + Date.now().toString(36).toUpperCase();
+      const desc = (r.linhas.join(" · ") + (r.retirada ? " · Retirada na TremD" : r.entrega ? ` · Entrega R$ ${r.entrega}` : " · Entrega grátis")).slice(0, 480);
+      const payload = {
+        name: `Pedido TremD ${ref}`,
+        description: desc,
+        value: r.tot,
+        billingType: "CREDIT_CARD",
+        chargeType: r.n > 1 ? "INSTALLMENT" : "DETACHED",
+        maxInstallmentCount: r.n,
+        endDate: hojeMais(2),
+        dueDateLimitDays: 1,
+        notificationEnabled: false,
+        externalReference: ref,
+      };
+      const resp = await fetch(api + "/paymentLinks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "access_token": env.ASAAS_API_KEY, "User-Agent": "TremD-site" },
+        body: JSON.stringify(payload),
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || !data.url) {
+        console.log("asaas erro", resp.status, JSON.stringify(data).slice(0, 500));
+        return json({ erro: "Não consegui gerar o link agora. Mande o pedido no WhatsApp que a gente envia o link." }, 502, origin);
+      }
+      return json({ url: data.url, ref, total: r.tot, parcelas: r.n, parcela: r.par, entrega: r.entrega, teste: sandbox }, 200, origin);
+    } catch (e) {
+      if (!e.publico) console.log("erro", e.stack || e);
+      return json({ erro: e.publico ? e.message : "Erro ao gerar o link. Mande o pedido no WhatsApp." }, e.status || 500, origin);
+    }
+  },
+};
