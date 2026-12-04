@@ -201,7 +201,9 @@ main .wrap { padding-block: 24px 140px; }
 .cart-h { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 10px; border-bottom: 1px solid var(--line); }
 .cart-h h3 { font: 900 20px var(--display); margin: 0; }
 .cart-x { border: 0; background: transparent; font: 400 28px var(--body); line-height: 1; cursor: pointer; color: var(--ink); padding: 0 4px; }
-.cart-list { overflow-y: auto; padding: 6px 18px; flex: 1 1 auto; }
+.cart-list { overflow-y: auto; padding: 6px 18px; flex: 1 0 auto; max-height: 40vh; }
+.cart { overflow-y: auto; }
+.cart-h { position: sticky; top: 0; background: inherit; z-index: 1; }
 .cart-it { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .cart-it:last-child { border-bottom: 0; }
 .cart-it .nm2 { font-weight: 700; font-size: 14px; line-height: 1.3; }
@@ -228,6 +230,22 @@ main .wrap { padding-block: 24px 140px; }
 .pix .k { font: 800 16px var(--body); letter-spacing: .3px; }
 .pix small { grid-column: 1 / -1; }
 .cart-f .pix button.pill { border-color: #32bcad; background: #32bcad; color: #fff; padding: 9px 14px; }
+.bar .sim { display: block; border: 0; background: transparent; color: var(--orange); font: 700 12.5px var(--body); padding: 2px 0 0; cursor: pointer; text-align: left; }
+.cc { border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 10px 12px; display: grid; gap: 6px; }
+.cc b { font-size: 14px; }
+.cc select { font: 600 14px var(--body); padding: 9px 10px; border: 1.5px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); width: 100%; }
+.cc .res { font: 800 15px var(--body); }
+.cc details { font-size: 12.5px; }
+.cc summary { cursor: pointer; color: var(--muted); font-weight: 700; }
+.cc table { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 12.5px; }
+.cc td { padding: 3px 0; border-bottom: 1px solid var(--line); }
+.cc td + td { text-align: right; }
+#pay-box { display: grid; gap: 6px; }
+.cc .pill.pay { background: var(--ink); color: #fff; border-color: var(--ink); justify-content: center; font-weight: 800; width: 100%; }
+.cc .pay[disabled] { opacity: .6; cursor: wait; }
+.cc .pay-ok { display: grid; gap: 4px; background: #effaf8; border: 1.5px solid #32bcad; border-radius: 10px; padding: 8px 10px; font-size: 13px; }
+.cc .pay-ok a { font-weight: 800; }
+.cc .pay-err { color: #b3261e; font-size: 12.5px; }
 .card { position: relative; }
 .card.esg { opacity: .72; }
 .card.esg .stage img, .card.esg .stage .spool { filter: grayscale(1); }
@@ -275,6 +293,13 @@ header.nav .brand svg { width: clamp(120px, 30vw, 170px); height: auto; display:
 .pill.calc-top { background: var(--orange); color: var(--ink); margin-left: auto; }
 .pill.calc-top:hover { background: #ffa940; }
 .pill.calc-top + .nav-wa { margin-left: 0; }
+.cart-top { position: relative; flex: none; width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.cart-top:hover { background: #f4f1ec; }
+.cart-top svg { width: 24px; height: 24px; }
+.cart-top .n { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--orange); color: var(--ink); font: 800 12px/20px var(--body); text-align: center; }
+.cart-top .n[hidden] { display: none; }
+@media (max-width: 640px) { header.nav .wrap:first-child { gap: 8px; flex-wrap: nowrap; } .cart-top { width: 40px; height: 40px; } .pill.calc-top { padding-inline: 12px; white-space: nowrap; } }
+@media (max-width: 380px) { header.nav .brand svg { width: 100px; } .pill.calc-top { padding-inline: 10px; font-size: 13px; } }
 .calc-top .s { display: none; }
 @media (max-width: 640px) { .calc-top .l { display: none; } .calc-top .s { display: inline; } }
 @media (max-width: 760px) {
@@ -408,6 +433,16 @@ header.nav .toolbar .chips::-webkit-scrollbar { display: none; }
 header.nav .toolbar .chip { white-space: nowrap; flex: none; font-size: 13.5px; padding: 6px 12px; }
 header.nav .toolbar .search { flex: 0 1 280px; max-width: 280px; }
 header.nav .toolbar .search input { padding-top: 8px; padding-bottom: 8px; }
+/* computador: as abas não podem ficar cortadas pela busca */
+@media (min-width: 761px) {
+  header.nav .toolbar .chips { flex: 0 0 auto; }
+  header.nav .toolbar .search { flex: 1 1 200px; min-width: 200px; max-width: 320px; }
+}
+@media (min-width: 761px) and (max-width: 1150px) {
+  header.nav .toolbar { flex-wrap: wrap; gap: 8px; }
+  header.nav .toolbar .chips { flex: 1 0 100%; flex-wrap: wrap; }
+  header.nav .toolbar .search { flex: 1 0 100%; max-width: none; }
+}
 @media (max-width: 760px) {
   header.nav .menu { display: none; }
   header.nav .wrap:first-child { padding-block: 8px; }
@@ -422,7 +457,7 @@ header.nav .toolbar .search input { padding-top: 8px; padding-bottom: 8px; }
 <body>
 
 
-<div class="topbar" aria-label="Avisos"><div class="mq"><div class="mq-in"><span>Frete grátis em Montes Claros – MG acima de R$ 300</span><span>5% off no Pix a partir de R$ 200</span><span>Entrega R$ 10 em Montes Claros – MG</span><span>Filamentos PLA e PETG a pronta entrega</span><span>Peças personalizadas sob encomenda</span><span>Frete grátis em Montes Claros – MG acima de R$ 300</span><span>5% off no Pix a partir de R$ 200</span><span>Entrega R$ 10 em Montes Claros – MG</span><span>Filamentos PLA e PETG a pronta entrega</span><span>Peças personalizadas sob encomenda</span></div></div></div>
+<div class="topbar" aria-label="Avisos"><div class="mq"><div class="mq-in"><span>Frete grátis em Montes Claros – MG acima de R$ 300</span><span>5% off no Pix a partir de R$ 200</span><span>Cartão de crédito em até 12x</span><span>Entrega R$ 10 em Montes Claros – MG</span><span>Filamentos PLA e PETG a pronta entrega</span><span>Peças personalizadas sob encomenda</span><span>Frete grátis em Montes Claros – MG acima de R$ 300</span><span>5% off no Pix a partir de R$ 200</span><span>Cartão de crédito em até 12x</span><span>Entrega R$ 10 em Montes Claros – MG</span><span>Filamentos PLA e PETG a pronta entrega</span><span>Peças personalizadas sob encomenda</span></div></div></div>
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="TremD Impressões 3D, início"><svg xmlns="http://www.w3.org/2000/svg" viewBox="55 200 1160 420" role="img" aria-label="TremD Impressões 3D">
@@ -550,10 +585,11 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
     </nav>
     <a class="pill calc-top" href="calculadora.html"><span class="l">Calcule o preço da sua peça</span><span class="s">Calcular preço</span></a>
     <a class="pill wa nav-wa" href="https://wa.me/5538999811981" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.900-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg><span>Fale com a gente</span></a>
+    <button class="cart-top" type="button" id="cart-top" aria-label="Abrir carrinho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.4-1.1L21 8H6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.5" r="1.6" fill="currentColor"/><circle cx="17" cy="19.5" r="1.6" fill="currentColor"/></svg><span class="n" id="cart-n" hidden>0</span></button>
   </div>
   <div class="wrap toolbar">
     <div class="chips" role="group" aria-label="Filtrar por categoria" id="chips"></div>
-    <label class="search"><input id="q" type="search" placeholder="Buscar produto, cor ou marca…" aria-label="Buscar produto, cor ou marca"></label>
+    <label class="search"><input id="q" type="search" placeholder="Buscar cor, marca…" aria-label="Buscar produto, cor ou marca"></label>
   </div>
 </header>
 
@@ -648,7 +684,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
 <section class="conds" aria-label="Condições de pagamento e entrega">
   <div class="wrap">
     <div class="cond"><div class="ic">PIX</div><div><b>5% off no Pix</b><small>Em compras a partir de R$ 200.</small></div></div>
-    <div class="cond"><div class="ic">💳</div><div><b>Cartão de crédito</b><small>Aceito cartão. Condições a combinar.</small></div></div>
+    <div class="cond"><div class="ic">💳</div><div><b>Cartão de crédito em até 12x</b><small>Simule as parcelas no carrinho. Enviamos o link de pagamento seguro.</small></div></div>
     <div class="cond"><div class="ic">R$</div><div><b>Entrega em Montes Claros – MG</b><small>R$ 10. Frete grátis em compras acima de R$ 300.</small></div></div>
   </div>
 </section>
@@ -844,7 +880,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
     <div><h4>Pagamento e entrega</h4>
       <span>Pix com 5% off a partir de R$ 200</span>
       <span>Chave Pix (CNPJ): 65.095.373/0001-39 · Banco Inter</span>
-      <span>Cartão: condições a combinar</span>
+      <span>Cartão de crédito em até 12x (link de pagamento, simule no carrinho)</span>
       <span>Entrega em Montes Claros – MG: R$ 10, grátis acima de R$ 300</span>
     </div>
   </div>
@@ -871,6 +907,15 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
         <div><b>Pagar com Pix</b><br><span class="k">65.095.373/0001-39</span><br><small style="grid-column:auto">Chave CNPJ · Banco Inter · aparece como Thiago Cruz e Santos</small></div>
         <button class="pill" type="button" id="pix-copy">Copiar chave</button>
         <small>Confirme o valor final (entrega e desconto) no WhatsApp e mande o comprovante por lá.</small>
+      </div>
+      <div class="cc" id="cc">
+        <b>Pagar no cartão de crédito</b>
+        <label for="pg" style="font-size:12.5px;color:var(--muted)">Escolha a forma de pagamento para ir junto com o pedido:</label>
+        <select id="pg"></select>
+        <div class="res" id="pg-res"></div>
+        <details><summary>Ver todas as parcelas</summary><table id="pg-tab"></table></details>
+        <div id="pay-box" hidden></div>
+        <small id="cc-nota">Simulação com as taxas do cartão já incluídas. Após confirmar o pedido, enviamos o link de pagamento pelo WhatsApp com o valor final (entrega incluída, se houver).</small>
       </div>
       <div class="acts">
         <a class="pill wa" id="wa1b" href="https://wa.me/5538999811981" target="_blank" rel="noopener">Enviar pedido no WhatsApp (38) 99981-1981</a>
@@ -1080,6 +1125,21 @@ const BYID=Object.fromEntries(ALL.map(f=>[f.id,f]));
 for (const id of Object.keys(cart)) { const n=Math.floor(+cart[id]); if (!BYID[id]||ESG.has(id)||!(n>0)) delete cart[id]; else cart[id]=Math.min(n,maxq(BYID[id])); }
 // rolo fracionado é peça única
 function maxq(f){ return f.id in ESTOQUE ? Math.max(0,ESTOQUE[f.id]) : f.cat==="Fracionados"?1:99; }
+// Cartão (link de pagamento Asaas): o cliente paga as taxas. Edite só aqui.
+// taxa = % por faixa de parcelas; fixa = R$ por cobrança; antecip = % ao mês da antecipação (Thiago sempre antecipa e repassa; 0 = não antecipa).
+// Antecipação: cada parcela k chega em ~k meses, então o custo médio é antecip × (n+1)/2 meses.
+const CARTAO = { max: 12, fixa: 0.49, antecip: n => n===1 ? 1.25 : 1.70, taxa: n => n===1 ? 2.99 : n<=6 ? 3.49 : 3.99 };
+function cartao(base,n){ const ant=CARTAO.antecip(n)*(n+1)/2/100, liq=base/(1-ant);
+  const tot=Math.ceil((liq+CARTAO.fixa)/(1-CARTAO.taxa(n)/100)*100)/100, par=Math.ceil(tot/n*100)/100; return {n,par,tot:Math.round(par*n*100)/100}; }
+// Link de pagamento automático (servidor na Cloudflare, pasta worker/ do repositório). Vazio = desligado.
+const PAGAMENTO_URL = "https://tremd-pagamento.tremd-impressoes3d.workers.dev";
+const entregaMOC = t => t>=300 ? 0 : 10;
+let payLink=null; // {key,url,ref,teste}
+let rec=(()=>{ try{ return localStorage.getItem("tremd-rec")||"entrega"; }catch(e){ return "entrega"; } })(); // entrega | retirar
+const taxaEnt=base=>rec==="retirar"?0:entregaMOC(base);
+const payKey=()=>JSON.stringify([cart,pg,rec]);
+let pg=(()=>{ try{ return localStorage.getItem("tremd-pg")||"pix"; }catch(e){ return "pix"; } })();
+const pgTxt=(base)=>{ if(pg==="pix"||!base) return ""; const c=cartao(base,+pg); return `Cartão de crédito ${c.n}x de ${brl(c.par)} (total ${brl(c.tot)}, simulação)`; };
 function unit(f,n){ return f.promo&&n>=f.promo.min?f.promo.preco:f.preco; }
 function setQ(id,n){ const f=BYID[id]; if(!f||ESG.has(id)) return; n=Math.max(0,Math.min(n,maxq(f))); if(n) cart[id]=n; else delete cart[id]; refresh(); }
 const picked={ has:id=>id in cart };
@@ -1126,15 +1186,17 @@ function message(){
   if(!it.length) return "Olá! Vi o catálogo da TremD e quero saber mais.";
   const t=totals(it);
   return "Olá! Vi o catálogo da TremD e quero:\n"+it.map(({f,n,u,sub,off})=>`• ${n}x ${label(f)} - ${u==null?"valor a combinar":n>1?`${brl(u)} cada = ${brl(sub)}`:brl(u)}${off?" (promoção)":""}${CHEG.has(f.id)?" [reserva, chegando]":""}${f.pede?"\n   "+f.pede:""}`).join("\n")
-    +`\n\nTotal: ${brl(t.total)}${t.comb?" + itens a combinar":""} (${qtd(it)})`+(t.off?`\nDesconto por quantidade: ${brl(t.off)}`:"");
+    +`\n\nTotal: ${brl(t.total)}${t.comb?" + itens a combinar":""} (${qtd(it)})`+(t.off?`\nDesconto por quantidade: ${brl(t.off)}`:"")
+    +`\nPagamento: ${pg==="pix"||!t.total?"Pix":payLink&&payLink.key===payKey()?`Cartão de crédito ${pg}x, link gerado no site (pedido ${payLink.ref}): ${payLink.url}\nRecebimento: ${rec==="retirar"?"vou retirar na TremD":"entrega em Montes Claros"}`:pgTxt(t.total)+". Pode mandar o link de pagamento?"}`;
 }
 function cond(total){ return `${total>=300?"Frete grátis em Montes Claros – MG! ":"Entrega em Montes Claros – MG: R$ 10, grátis acima de R$ 300. "}${total>=200?"Pix com 5% off.":""}`; }
 function updateBar(){
   const it=items(), t=totals(it);
   $("sum").innerHTML = it.length
-    ? `${qtd(it)} · <span>${brl(t.total)}</span>${t.off?` <em style="font-style:normal;color:#8fd19e;font-size:12px">(−${brl(t.off)})</em>`:""}<small>${cond(t.total)}</small>`
+    ? `${qtd(it)} · <span>${brl(t.total)}</span>${t.off?` <em style="font-style:normal;color:#8fd19e;font-size:12px">(−${brl(t.off)})</em>`:""}<small>${cond(t.total)}</small>${t.total?`<button type="button" class="sim" id="sim">💳 ou ${CARTAO.max}x de ${brl(cartao(t.total,CARTAO.max).par)} no cartão · <u>simular parcelas</u></button>`:""}`
     : `Nenhum item escolhido<small>Toque em Quero nos produtos que você quer</small>`;
   $("open-cart").hidden=!it.length;
+  $("cart-n").hidden=!t.un; $("cart-n").textContent=t.un; $("cart-top").setAttribute("aria-label",t.un?`Abrir carrinho, ${t.un} ${t.un>1?"itens":"item"}`:"Abrir carrinho");
   $("open-cart").textContent=`Ver e editar pedido (${t.un})`;
   $("wa1").textContent = it.length ? "Enviar no WhatsApp" : "WhatsApp (38) 99981-1981";
   const msg=encodeURIComponent(message());
@@ -1152,12 +1214,47 @@ function renderCart(){
       <div class="row">${stepper(f)}<button class="cart-rm" type="button" data-rm="${f.id}">Excluir</button></div>
     </div>`).join("") : `<p class="cart-empty">Seu pedido está vazio.<br>Toque em <b>Quero</b> nos produtos.</p>`;
   $("cart-f").hidden=!it.length;
+  renderPg(t.total);
   $("cart-tot").innerHTML = it.length ? `${t.off?`<div class="ln"><span>Subtotal</span><span>${brl(t.total+t.off)}</span></div><div class="ln dsc"><span>Desconto por quantidade</span><span>−${brl(t.off)}</span></div>`:""}<div class="ln tot"><span>Total (${qtd(it)})</span><span>${brl(t.total)}${t.comb?" + a combinar":""}</span></div><small>${cond(t.total)} O WhatsApp abre com o pedido pronto, é só tocar em enviar.</small>` : "";
+}
+function renderPg(base){
+  if(!base){ $("cc").hidden=true; return; } $("cc").hidden=false;
+  const op=[...Array(CARTAO.max)].map((_,i)=>cartao(base,i+1));
+  $("pg").innerHTML=`<option value="pix">Pix (sem taxa)</option>`+op.map(c=>`<option value="${c.n}">${c.n}x de ${brl(c.par)} · total ${brl(c.tot)}</option>`).join("");
+  if(pg!=="pix"&&!(+pg>=1&&+pg<=CARTAO.max)) pg="pix"; $("pg").value=pg;
+  $("pg-res").textContent = pg==="pix" ? "Pagamento no Pix, sem taxa." : pgTxt(base).replace(", simulação","");
+  $("pg-tab").innerHTML=op.map(c=>`<tr><td>${c.n}x de ${brl(c.par)}</td><td>${brl(c.tot)}</td></tr>`).join("");
+  renderPay(base);
+}
+// botão "Pagar agora": gera o link do Asaas com produtos + entrega em Montes Claros
+function renderPay(base){
+  const box=$("pay-box"), it=items(), auto=PAGAMENTO_URL&&pg!=="pix"&&base&&!it.some(x=>x.u==null);
+  box.hidden=!auto; $("cc-nota").hidden=!!auto; if(!auto) return;
+  const ent=taxaEnt(base), c=cartao(base+ent,+pg);
+  if(payLink&&payLink.key===payKey()){ box.innerHTML=`<div class="pay-ok"><span>Link pronto${payLink.teste?" (ambiente de teste)":""}: ${c.n}x de ${brl(c.par)}, total ${brl(c.tot)}.</span><a class="pill pay" href="${payLink.url}" target="_blank" rel="noopener">Abrir página de pagamento</a><small>Depois de pagar, toque em <b>Enviar pedido no WhatsApp</b>: o link já vai na mensagem.</small></div>`; return; }
+  const op=(v,t)=>`<option value="${v}"${rec===v?" selected":""}>${t}</option>`;
+  box.innerHTML=`<label for="rec" style="font-size:12.5px;color:var(--muted)">Como você vai receber?</label>
+    <select id="rec">${op("entrega",`Entrega em Montes Claros (${entregaMOC(base)?brl(entregaMOC(base)):"grátis"})`)}${op("retirar","Vou retirar na TremD (sem taxa)")}</select>
+    <button class="pill pay" type="button" id="pay-go">${payTxt(c)}</button>
+    <small>Total ${brl(c.tot)}, com ${rec==="retirar"?"retirada na TremD (sem entrega)":ent?`entrega em Montes Claros (${brl(ent)})`:"entrega grátis em Montes Claros"} e taxas do cartão. Pagamento seguro pelo Asaas. Fora de Montes Claros? Combine o frete no WhatsApp antes.</small><span class="pay-err" id="pay-err"></span>`;
+}
+const payTxt=c=>`Pagar agora: ${c.n}x de ${brl(c.par)}${rec==="retirar"?"":" com entrega"}`;
+async function gerarLink(){
+  const b=$("pay-go"), base=totals(items()).total, ent=taxaEnt(base), c=cartao(base+ent,+pg), key=payKey();
+  b.disabled=true; b.textContent="Gerando link…"; $("pay-err").textContent="";
+  try{
+    const r=await fetch(PAGAMENTO_URL.replace(/\/$/,"")+"/link",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({itens:Object.entries(cart).map(([id,q])=>({id,q})),parcelas:+pg,entrega:rec!=="retirar",total:c.tot})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!/^https:\/\/[^"<>\s]+$/.test(d.url||"")) throw new Error(d.erro||"Não consegui gerar o link agora.");
+    payLink={key,url:d.url,ref:d.ref,teste:d.teste}; renderCart(); updateBar();
+  }catch(e){ b.disabled=false; b.textContent=payTxt(c); $("pay-err").textContent=(e.message||"Erro")+" Se preferir, mande o pedido no WhatsApp."; }
 }
 function refresh(){ render(); updateBar(); if(!$("cart-bg").hidden) renderCart(); }
 function openCart(){ renderCart(); $("cart-bg").hidden=false; document.body.style.overflow="hidden"; $("cart-x").focus(); }
 function closeCart(){ $("cart-bg").hidden=true; document.body.style.overflow=""; }
 $("open-cart").addEventListener("click",openCart);
+$("cart-top").addEventListener("click",openCart);
+$("sum").addEventListener("click",e=>{ if(!e.target.closest("#sim")) return; openCart(); $("cc").scrollIntoView({block:"center"}); $("pg").focus(); });
 $("cart-x").addEventListener("click",closeCart);
 $("cart-bg").addEventListener("click",e=>{ if(e.target===e.currentTarget) return closeCart();
   const q=e.target.closest(".qty button"); if(q){ const id=q.closest(".qty").dataset.id; setQ(id,(cart[id]||0)+ +q.dataset.d); if(!Object.keys(cart).length) closeCart(); return; }
@@ -1172,6 +1269,9 @@ grid.addEventListener("scroll",e=>{ const sl=e.target; if(!sl.classList||!sl.cla
 function copyTxt(txt,ok,ok2){ const t=$("toast"); const show=m=>{t.textContent=m;t.hidden=false;setTimeout(()=>t.hidden=true,1800)};
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>show(ok)).catch(()=>{ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");show(ok2)}catch(e){show("Não deu para copiar")} ta.remove(); }); }
 $("copy").addEventListener("click",()=>copyTxt(message(),"Lista copiada. Cole no WhatsApp ou no direct.","Lista copiada"));
+$("cc").addEventListener("click",e=>{ if(e.target.closest("#pay-go")) gerarLink(); });
+$("cc").addEventListener("change",e=>{ if(e.target.id!=="rec") return; rec=e.target.value; try{localStorage.setItem("tremd-rec",rec)}catch(er){} renderCart(); updateBar(); });
+$("pg").addEventListener("change",e=>{ pg=e.target.value; try{localStorage.setItem("tremd-pg",pg)}catch(er){} renderCart(); updateBar(); });
 $("pix-copy").addEventListener("click",()=>copyTxt("65095373000139","Chave Pix copiada. Cole no app do banco.","Chave Pix copiada"));
 function toGrid(){ const h=document.querySelector("header.nav").offsetHeight; window.scrollTo({top: $("grid").getBoundingClientRect().top+window.scrollY-h-8, behavior:"smooth"}); }
 renderChips(); render(); updateBar();
