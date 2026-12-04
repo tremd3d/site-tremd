@@ -341,7 +341,7 @@ header.nav .brand svg { width: clamp(120px, 30vw, 170px); height: auto; display:
 .cm-tot { background: var(--ink); color: #fff; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; }
 .cm-tot small { font: 700 11px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
 .cm-tot b { font: 900 26px var(--display); }
-@media (max-width: 760px) { .bf-tag { font-size: 24px; padding: 8px 12px 7px; right: 0; } .s-pics img.big { width: 36%; } .s-pics img.big.p1 { left: 10%; top: 10px; } .s-pics img.big.p3 { right: 10%; top: 24px; } .calc-mock { inset: 0 0 auto 0; margin: 0 auto; transform: none; padding: 10px 14px; } .cm-row { font-size: 12.5px; padding: 3px 0; } .cm-tot b { font-size: 20px; } }
+@media (max-width: 760px) { .bf-tag { font-size: 24px; padding: 8px 12px 7px; right: 0; } .s-pics img.big { width: 36%; } .s-pics img.big.p1 { left: 10%; top: 10px; } .s-pics img.big.p3 { right: 10%; top: 24px; } .s-pics img.gift { width: 44%; left: 28%; bottom: -18px; } .calc-mock { inset: 0 0 auto 0; margin: 0 auto; transform: none; padding: 10px 14px; } .cm-row { font-size: 12.5px; padding: 3px 0; } .cm-tot b { font-size: 20px; } }
 .s-in { display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; align-items: center; min-height: 380px; padding-block: 36px 64px; }
 .kick { display: inline-block; margin-top: 0; font: 800 11.5px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--orange); margin-bottom: 10px; }
 .hero .ht { font: 900 clamp(28px, 4.4vw, 46px)/1.05 var(--display); margin: 0 0 14px; letter-spacing: -.015em; text-wrap: balance; }
@@ -413,7 +413,10 @@ header.nav .brand svg { width: clamp(120px, 30vw, 170px); height: auto; display:
 .pr-price small { font-size: 18px; margin-right: 3px; }
 .pr-cc { font-size: 15px; margin-bottom: 8px; }
 .pr-cc b { color: var(--orange-ink); }
-.pr-gift { display: inline-flex; gap: 8px; align-items: center; background: #fff4e6; border: 1.5px dashed var(--orange); border-radius: 10px; padding: 7px 12px; font-size: 14px; margin-bottom: 8px; }
+.pr-pix { font: 800 16px var(--body); color: var(--muted); }
+.pr-gift { display: flex; gap: 12px; align-items: center; max-width: 420px; background: #fff4e6; border: 1.5px dashed var(--orange); border-radius: 12px; padding: 8px 12px 8px 8px; font-size: 14px; margin-bottom: 10px; }
+.pr-gift img { width: 110px; height: auto; flex: none; border-radius: 10px; display: block; }
+.s-pics img.gift { width: 42%; aspect-ratio: 640/520; object-fit: contain; left: 26%; top: auto; bottom: -14px; z-index: 3; transform: rotate(-4deg); border-radius: 18px; }
 .pr-pay { display: grid; gap: 4px; max-width: 420px; margin: 4px 0 2px; }
 .pr-pay .pill.pay { background: var(--ink); color: #fff; border: 1.5px solid var(--ink); justify-content: center; font-weight: 800; font-size: 14px; cursor: pointer; }
 .pr-pay .pill.pay[disabled] { opacity: .6; cursor: wait; }
@@ -656,13 +659,14 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
     <div class="wrap s-in">
       <div class="s-txt">
         <span class="kick">Oportunidade · impressora à venda</span>
-        <h2 class="ht">Flashforge AD5X multicolor por R$&nbsp;4.000.</h2>
-        <p><b>10x de R$&nbsp;400 sem juros no cartão</b> e <b>brinde: 2 filamentos PLA</b> (1 preto + 1 branco). Só 2 meses de uso, funcionando 100%, com kit de fechamento e mais de R$&nbsp;500 em acessórios.</p>
+        <h2 class="ht">Flashforge AD5X multicolor por R$&nbsp;3.850 no Pix.</h2>
+        <p>Ou <b>10x de R$&nbsp;420 sem juros no cartão</b>. E ganha de <b>brinde 2 filamentos PLA</b> (1 preto + 1 branco). Só 2 meses de uso, funcionando 100%, com kit de fechamento e mais de R$&nbsp;500 em acessórios.</p>
         <a class="cta" href="#promo-t">Ver a impressora</a>
       </div>
       <div class="s-pics">
         <img src="img/PRT-001.jpg" alt="Flashforge AD5X com kit de fechamento" class="p1 big">
         <img src="img/PRT-002.jpg" alt="Flashforge AD5X imprimindo" class="p3 big">
+        <img src="img/BRINDE-PLA.svg" alt="Brinde: 2 rolos de PLA, um preto e um branco, com laço de presente" class="gift">
       </div>
     </div>
   </div>
@@ -718,12 +722,12 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
       <li>Até 600 mm/s e bico até 300 °C</li>
       <li>Acompanha: kit de fechamento instalado, plate original + plate extra, plate fria BIQU CryoGrip, bico reserva, kit de lubrificação, cola Flashforge e acessórios originais</li>
     </ul>
-    <div class="pr-price"><small>R$</small>4.000</div>
-    <div class="pr-cc">ou <b>10x de R$&nbsp;400 sem juros</b> no cartão de crédito</div>
-    <div class="pr-gift">🎁 <span><b>Brinde:</b> 2 filamentos PLA (1 preto + 1 branco)</span></div>
+    <div class="pr-price"><small>R$</small>3.850 <span class="pr-pix">no Pix</span></div>
+    <div class="pr-cc">ou <b>10x de R$&nbsp;420 sem juros</b> no cartão de crédito (R$&nbsp;4.200)</div>
+    <div class="pr-gift"><img src="img/BRINDE-PLA.svg" alt="2 rolos de PLA, um preto e um branco, com laço de presente" loading="lazy"><span><b>De presente:</b> 2 filamentos PLA, 1 preto + 1 branco, na compra da impressora.</span></div>
     <div class="pr-pay" id="prt-pay" hidden><button class="pill pay" type="button" id="prt-go">💳 Pagar em até 10x sem juros</button><small>Link de pagamento seguro pelo Asaas, sem taxa para você. Retirada na TremD ou entrega em Montes Claros, combinada no WhatsApp.</small><span class="pay-err" id="prt-err"></span></div>
     <div class="links">
-      <a class="pill wa" href="https://wa.me/5538999811981?text=Ol%C3%A1!%20Vi%20no%20site%20da%20TremD%20a%20impressora%20Flashforge%20AD5X%20%C3%A0%20venda%20(10x%20sem%20juros%20%2B%20brinde%20de%202%20PLA)%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Tenho interesse</a>
+      <a class="pill wa" href="https://wa.me/5538999811981?text=Ol%C3%A1!%20Vi%20no%20site%20da%20TremD%20a%20impressora%20Flashforge%20AD5X%20%C3%A0%20venda%20(R%24%203.850%20no%20Pix%20ou%2010x%20de%20R%24%20420%20%2B%20brinde%20de%202%20PLA)%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Tenho interesse</a>
       <a class="pill ig" href="https://mg.olx.com.br/regiao-de-montes-claros-e-diamantina/informatica/perifericos-de-computador/impressora-3d-flashforge-ad5x-com-2-meses-de-uso-e-acessorios-1552199211" target="_blank" rel="noopener">Ver anúncio na OLX</a>
     </div>
   </div>
@@ -1145,7 +1149,7 @@ function cartao(base,n){ const ant=CARTAO.antecip(n)*(n+1)/2/100, liq=base/(1-an
 // Link de pagamento automático (servidor na Cloudflare, pasta worker/ do repositório). Vazio = desligado.
 // Impressora à venda: paga sozinha (fora do carrinho), em até 10x SEM juros. O Thiago absorve a taxa.
 // O servidor de pagamento lê esta linha: mantenha o formato. Vendeu? Troque preco por null.
-const IMPRESSORA = { id: "PRT-001", preco: 4000, parcelas: 10 };
+const IMPRESSORA = { id: "PRT-001", preco: 4200, parcelas: 10 };
 const PAGAMENTO_URL = "https://tremd-pagamento.tremd-impressoes3d.workers.dev";
 const entregaMOC = t => t>=300 ? 0 : 10;
 let payLink=null; // {key,url,ref,teste}
