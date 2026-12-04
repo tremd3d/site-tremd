@@ -45,14 +45,27 @@ export function lerCatalogo(html, agora = new Date()) {
   const esg = new Set(JSON.parse((html.match(/const ESG = new Set\((\[.*?\])\)/) || [, "[]"])[1]));
   const estoque = JSON.parse((html.match(/const ESTOQUE = (\{.*?\});/) || [, "{}"])[1]);
   for (const [id, q] of Object.entries(estoque)) if (q <= 0) esg.add(id);
+  // impressora à venda: paga sozinha, em até N parcelas SEM juros (o Thiago absorve a taxa)
+  const im = html.match(/const IMPRESSORA = \{ id: "([A-Z]{3}-\d{3})", preco: (null|\d+(?:\.\d+)?), parcelas: (\d+) \};/);
+  const impressora = im && im[2] !== "null" ? { id: im[1], preco: +im[2], parcelas: +im[3] } : null;
   if (Object.keys(preco).length < 20) throw new Error("poucos produtos lidos do site");
-  return { preco, nomes, promo, esg, estoque, cat };
+  return { preco, nomes, promo, esg, estoque, cat, impressora };
 }
 
 // ---------- cálculo do pedido ----------
 export function calcular(cat, itens, n, receberEmCasa = true) {
   if (!Array.isArray(itens) || !itens.length || itens.length > 60) throw erro("Pedido vazio ou grande demais.");
   if (!(Number.isInteger(n) && n >= 1 && n <= CARTAO.max)) throw erro("Número de parcelas inválido.");
+  // impressora: sozinha no pedido, 1 unidade, sem taxa repassada, entrega combinada no WhatsApp
+  const imp = cat.impressora;
+  if (itens.some(it => it && /^PRT-/.test(String(it.id)))) {
+    if (!imp || itens.length !== 1 || String(itens[0].id) !== imp.id) throw erro("Impressora indisponível ou junto com outros itens. Fale com a gente no WhatsApp.");
+    if (itens[0].q !== 1) throw erro("Quantidade inválida para a impressora.");
+    if (n > imp.parcelas) throw erro(`A impressora é em até ${imp.parcelas}x.`);
+    const par = Math.round(imp.preco / n * 100) / 100;
+    return { produtos: imp.preco, entrega: 0, retirada: false, impressora: true, n, par, tot: imp.preco,
+      linhas: ["1x Impressora 3D Flashforge AD5X seminova + brinde 2 filamentos PLA (1 preto + 1 branco)"] };
+  }
   let total = 0; const linhas = []; const vistos = new Set();
   for (const it of itens) {
     const id = String(it && it.id || ""), q = it && it.q;
@@ -121,7 +134,7 @@ export default {
       const sandbox = (env.ASAAS_AMBIENTE || "sandbox") !== "producao";
       const api = env.ASAAS_URL || (sandbox ? "https://api-sandbox.asaas.com/v3" : "https://api.asaas.com/v3");
       const ref = "TD" + Date.now().toString(36).toUpperCase();
-      const desc = (r.linhas.join(" · ") + (r.retirada ? " · Retirada na TremD" : r.entrega ? ` · Entrega R$ ${r.entrega}` : " · Entrega grátis")).slice(0, 480);
+      const desc = (r.linhas.join(" · ") + (r.impressora ? ` · Em até ${r.n}x sem juros · Retirada/entrega combinada no WhatsApp` : r.retirada ? " · Retirada na TremD" : r.entrega ? ` · Entrega R$ ${r.entrega}` : " · Entrega grátis")).slice(0, 480);
       const payload = {
         name: `Pedido TremD ${ref}`,
         description: desc,

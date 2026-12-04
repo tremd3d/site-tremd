@@ -411,6 +411,14 @@ header.nav .brand svg { width: clamp(120px, 30vw, 170px); height: auto; display:
 .promo ul { margin: 0 0 12px; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
 .pr-price { font: 900 34px var(--display); margin-bottom: 6px; }
 .pr-price small { font-size: 18px; margin-right: 3px; }
+.pr-cc { font-size: 15px; margin-bottom: 8px; }
+.pr-cc b { color: var(--orange-ink); }
+.pr-gift { display: inline-flex; gap: 8px; align-items: center; background: #fff4e6; border: 1.5px dashed var(--orange); border-radius: 10px; padding: 7px 12px; font-size: 14px; margin-bottom: 8px; }
+.pr-pay { display: grid; gap: 4px; max-width: 420px; margin: 4px 0 2px; }
+.pr-pay .pill.pay { background: var(--ink); color: #fff; border: 1.5px solid var(--ink); justify-content: center; font-weight: 800; font-size: 14px; cursor: pointer; }
+.pr-pay .pill.pay[disabled] { opacity: .6; cursor: wait; }
+.pr-pay small { color: var(--muted); font-size: 12.5px; }
+.pr-pay .pay-err { color: #b3261e; font-size: 12.5px; }
 @media (max-width: 760px) { .promo { grid-template-columns: 1fr; margin-inline: 16px; padding: 14px; box-shadow: 4px 4px 0 var(--orange); } .pr-img { aspect-ratio: 1; } }
 /* rodapé */
 .site-foot { background: #fff; border-top: 4px solid var(--orange); padding: 30px 0 120px; font-size: 14px; }
@@ -649,7 +657,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
       <div class="s-txt">
         <span class="kick">Oportunidade · impressora à venda</span>
         <h2 class="ht">Flashforge AD5X multicolor por R$&nbsp;4.000.</h2>
-        <p>Só 2 meses de uso, funcionando 100%, com kit de fechamento e mais de R$&nbsp;500 em acessórios.</p>
+        <p><b>10x de R$&nbsp;400 sem juros no cartão</b> e <b>brinde: 2 filamentos PLA</b> (1 preto + 1 branco). Só 2 meses de uso, funcionando 100%, com kit de fechamento e mais de R$&nbsp;500 em acessórios.</p>
         <a class="cta" href="#promo-t">Ver a impressora</a>
       </div>
       <div class="s-pics">
@@ -711,8 +719,11 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
       <li>Acompanha: kit de fechamento instalado, plate original + plate extra, plate fria BIQU CryoGrip, bico reserva, kit de lubrificação, cola Flashforge e acessórios originais</li>
     </ul>
     <div class="pr-price"><small>R$</small>4.000</div>
+    <div class="pr-cc">ou <b>10x de R$&nbsp;400 sem juros</b> no cartão de crédito</div>
+    <div class="pr-gift">🎁 <span><b>Brinde:</b> 2 filamentos PLA (1 preto + 1 branco)</span></div>
+    <div class="pr-pay" id="prt-pay" hidden><button class="pill pay" type="button" id="prt-go">💳 Pagar em até 10x sem juros</button><small>Link de pagamento seguro pelo Asaas, sem taxa para você. Retirada na TremD ou entrega em Montes Claros, combinada no WhatsApp.</small><span class="pay-err" id="prt-err"></span></div>
     <div class="links">
-      <a class="pill wa" href="https://wa.me/5538999811981?text=Ol%C3%A1!%20Vi%20no%20site%20da%20TremD%20a%20impressora%20Flashforge%20AD5X%20%C3%A0%20venda%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Tenho interesse</a>
+      <a class="pill wa" href="https://wa.me/5538999811981?text=Ol%C3%A1!%20Vi%20no%20site%20da%20TremD%20a%20impressora%20Flashforge%20AD5X%20%C3%A0%20venda%20(10x%20sem%20juros%20%2B%20brinde%20de%202%20PLA)%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Tenho interesse</a>
       <a class="pill ig" href="https://mg.olx.com.br/regiao-de-montes-claros-e-diamantina/informatica/perifericos-de-computador/impressora-3d-flashforge-ad5x-com-2-meses-de-uso-e-acessorios-1552199211" target="_blank" rel="noopener">Ver anúncio na OLX</a>
     </div>
   </div>
@@ -1132,6 +1143,9 @@ const CARTAO = { max: 12, fixa: 0.49, antecip: n => n===1 ? 1.25 : 1.70, taxa: n
 function cartao(base,n){ const ant=CARTAO.antecip(n)*(n+1)/2/100, liq=base/(1-ant);
   const tot=Math.ceil((liq+CARTAO.fixa)/(1-CARTAO.taxa(n)/100)*100)/100, par=Math.ceil(tot/n*100)/100; return {n,par,tot:Math.round(par*n*100)/100}; }
 // Link de pagamento automático (servidor na Cloudflare, pasta worker/ do repositório). Vazio = desligado.
+// Impressora à venda: paga sozinha (fora do carrinho), em até 10x SEM juros. O Thiago absorve a taxa.
+// O servidor de pagamento lê esta linha: mantenha o formato. Vendeu? Troque preco por null.
+const IMPRESSORA = { id: "PRT-001", preco: 4000, parcelas: 10 };
 const PAGAMENTO_URL = "https://tremd-pagamento.tremd-impressoes3d.workers.dev";
 const entregaMOC = t => t>=300 ? 0 : 10;
 let payLink=null; // {key,url,ref,teste}
@@ -1272,6 +1286,18 @@ $("copy").addEventListener("click",()=>copyTxt(message(),"Lista copiada. Cole no
 $("cc").addEventListener("click",e=>{ if(e.target.closest("#pay-go")) gerarLink(); });
 $("cc").addEventListener("change",e=>{ if(e.target.id!=="rec") return; rec=e.target.value; try{localStorage.setItem("tremd-rec",rec)}catch(er){} renderCart(); updateBar(); });
 $("pg").addEventListener("change",e=>{ pg=e.target.value; try{localStorage.setItem("tremd-pg",pg)}catch(er){} renderCart(); updateBar(); });
+if(PAGAMENTO_URL&&IMPRESSORA.preco){ $("prt-pay").hidden=false;
+  $("prt-pay").addEventListener("click",async e=>{ const b=e.target.closest("#prt-go"); if(!b) return;
+    b.disabled=true; b.textContent="Gerando link…"; $("prt-err").textContent="";
+    try{
+      const r=await fetch(PAGAMENTO_URL.replace(/\/$/,"")+"/link",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({itens:[{id:IMPRESSORA.id,q:1}],parcelas:IMPRESSORA.parcelas,total:IMPRESSORA.preco})});
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok||!/^https:\/\/[^"<>\s]+$/.test(d.url||"")) throw new Error(d.erro||"Não consegui gerar o link agora.");
+      const wa="https://wa.me/5538999811981?text="+encodeURIComponent(`Olá! Gerei o link para comprar a impressora Flashforge AD5X em até 10x sem juros (pedido ${d.ref}): ${d.url}\nQuero combinar a retirada/entrega e o brinde (2 PLA: preto e branco).`);
+      $("prt-pay").innerHTML=`<div class="pay-ok" style="display:grid;gap:6px;background:#effaf8;border:1.5px solid #32bcad;border-radius:10px;padding:8px 10px;font-size:13px"><span>Link pronto${d.teste?" (ambiente de teste)":""}: até 10x de ${brl(IMPRESSORA.preco/IMPRESSORA.parcelas)} sem juros, total ${brl(IMPRESSORA.preco)}.</span><a class="pill pay" href="${d.url}" target="_blank" rel="noopener">Abrir página de pagamento</a><a class="pill wa" href="${wa}" target="_blank" rel="noopener" style="justify-content:center">Avisar no WhatsApp e combinar a entrega</a></div>`;
+    }catch(er){ b.disabled=false; b.textContent="💳 Pagar em até 10x sem juros"; $("prt-err").textContent=(er.message||"Erro")+" Se preferir, me chama no WhatsApp."; }
+  });
+}
 $("pix-copy").addEventListener("click",()=>copyTxt("65095373000139","Chave Pix copiada. Cole no app do banco.","Chave Pix copiada"));
 function toGrid(){ const h=document.querySelector("header.nav").offsetHeight; window.scrollTo({top: $("grid").getBoundingClientRect().top+window.scrollY-h-8, behavior:"smooth"}); }
 renderChips(); render(); updateBar();
