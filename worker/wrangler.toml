@@ -7,7 +7,7 @@ workers_dev = true
 
 [vars]
 # "sandbox" (teste) ou "producao" (dinheiro de verdade). Troque só depois de testar.
-ASAAS_AMBIENTE = "sandbox"
+ASAAS_AMBIENTE = "producao"
 
 # Até 5 links por minuto por IP
 [[ratelimits]]
