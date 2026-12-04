@@ -612,10 +612,11 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
       <div class="s-txt">
         <span class="kick">Ressaca Black Friday · até 12/12</span>
         <h2 class="ht">Levando 2 rolos, cada um sai R$&nbsp;5 mais barato.</h2>
-        <p>PETG Branco Hexa de R$&nbsp;85 por <b>R$&nbsp;80</b> cada, a partir de 2 unidades. Válido até 12/12.</p>
+        <p>PETG Preto Masterprint de R$&nbsp;90 por <b>R$&nbsp;85</b> e PETG Branco Hexa de R$&nbsp;85 por <b>R$&nbsp;80</b> cada, a partir de 2 unidades. Válido até 12/12.</p>
         <a class="cta" href="#produtos" data-go="PETG">Aproveitar a promoção</a>
       </div>
       <div class="s-pics">
+        <img src="img/FIL-016.jpg" alt="PETG Preto Masterprint" class="p1">
         <img src="img/FIL-014-real.jpg" alt="PETG Branco Hexa" class="p2">
         <img src="img/FIL-014-real2.jpg" alt="Rolo de PETG Branco Hexa" class="p3">
         <span class="bf-tag">−R$&nbsp;5<small>cada, a partir de 2</small></span>
@@ -963,6 +964,7 @@ const F = [
   ["FIL-013","PETG","Masterprint","Branco","#FFFFFF","solido",90,1],
   ["FIL-014","PETG","Hexa","Branco","#FFFFFF","solido",85,0],
   ["FIL-015","PETG","Masterprint","Branco Outdoor (uso externo)","#F8F9F9","solido",90,1],
+  ["FIL-016","PETG","Masterprint","Preto","#1C1C1C","solido",90,1],
   ["FIL-017","PETG","Masterprint","Cool Gray (Cinza Médio)","#8E9196","solido",95,0],
   ["FIL-018","PETG","Masterprint","Lavanda (Roxo)","#6B4FBF","solido",95,1],
   ["FIL-019","PLA","Yugmcoce","Branco","#FFFFFF","solido",95,0],
@@ -1008,7 +1010,7 @@ const F = [
 // {id: {min: a partir de quantas unidades, preco: preço de cada unidade na promoção}}
 // Ressaca Black Friday: sai sozinha (desconto e slide) depois de 12/12/2026
 const PROMO_ATE = new Date("2026-12-12T23:59:59-03:00");
-const PROMO = new Date() <= PROMO_ATE ? {"FIL-014":{min:2,preco:80}} : {};
+const PROMO = new Date() <= PROMO_ATE ? {"FIL-016":{min:2,preco:85},"FIL-014":{min:2,preco:80}} : {};
 if (new Date() > PROMO_ATE) { document.querySelector(".hero .s-bf")?.remove(); document.querySelector(".hero .slide")?.classList.add("on"); }
 F.forEach(f=>{ const p=PROMO[f.id]; if (p) { f.promo=p; f.parc=`R$ ${p.preco} cada levando ${p.min} ou mais`; } });
 // outros produtos: [id, categoria, tipo, marca, nome, detalhe, preço, unidade]
@@ -1184,7 +1186,7 @@ function render(){
   const list=ALL.filter(f=>(tipo==="Todos"||f.tipo===tipo||f.cat===tipo) && (!terms.length || (h=>terms.every(w=>h.includes(w)))(norm(`${f.nome} ${f.marca} ${LABEL[f.acab]||""} ${f.tipo} ${f.cat} ${f.desc||""}`))))
     .sort((a,b)=>ESG.has(a.id)-ESG.has(b.id)||a.tipo.localeCompare(b.tipo)||a.preco-b.preco||a.nome.localeCompare(b.nome,"pt-BR"));
   const card=f=>`<article class="card${picked.has(f.id)?" sel":""}${ESG.has(f.id)?" esg":""}" data-id="${f.id}">
-      ${stage(f)}${ESG.has(f.id)?`<span class="esg-tag">${esgTxt(f)}</span>`:CHEG.has(f.id)?'<span class="cheg-tag">Chegando</span>':NOVO.has(f.id)?'<span class="cheg-tag novo-tag">Praticamente novo</span>':PESO.has(f.id)?'<span class="cheg-tag novo-tag peso-tag">Confirmar peso atual</span>':""}
+      ${stage(f)}${ESG.has(f.id)?`<span class="esg-tag">${esgTxt(f)}</span>`:CHEG.has(f.id)?'<span class="cheg-tag">Chegando</span>':NOVO.has(f.id)?'<span class="cheg-tag novo-tag">Praticamente novo</span>':PESO.has(f.id)?'<span class="cheg-tag novo-tag peso-tag">Consultar peso</span>':""}
       <div class="info">
         <div class="nm">${f.nome}</div>
         <div class="meta">${f.tipo} · ${f.marca}</div>
