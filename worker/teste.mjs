@@ -25,5 +25,14 @@ t(() => calcular(cat, [{ id: "ACE-015", q: 9 }], 1), "estoque limitado");
 t(() => calcular(cat, [{ id: "FIL-054", q: 1 }], 13), "13 parcelas recusado");
 t(() => calcular(cat, [{ id: "XXX-001", q: 1 }], 1), "produto inexistente");
 t(() => calcular(cat, [{ id: "FIL-054", q: 1.5 }], 1), "quantidade fracionada");
+// impressora: 10x sem juros, valor cheio, sem entrega
+ok(cat.impressora && cat.impressora.preco === 4000 && cat.impressora.parcelas === 10, "impressora lida " + JSON.stringify(cat.impressora));
+const ri = calcular(cat, [{ id: "PRT-001", q: 1 }], 10);
+ok(ri.tot === 4000 && ri.par === 400 && ri.n === 10 && ri.entrega === 0, "impressora 10x de 400 " + JSON.stringify(ri));
+t(() => calcular(cat, [{ id: "PRT-001", q: 1 }], 11), "impressora em 11x recusada");
+t(() => calcular(cat, [{ id: "PRT-001", q: 2 }], 10), "2 impressoras recusado");
+t(() => calcular(cat, [{ id: "PRT-001", q: 1 }, { id: "FIL-054", q: 1 }], 10), "impressora junto com filamento recusado");
+t(() => calcular(cat, [{ id: "PRT-002", q: 1 }], 10), "outra impressora recusada");
+t(() => calcular({ ...cat, impressora: null }, [{ id: "PRT-001", q: 1 }], 10), "impressora vendida recusada");
 console.log(Object.keys(cat.preco).length, "produtos lidos;", falhas ? falhas + " falha(s)" : "tudo certo");
 process.exit(falhas ? 1 : 0);
