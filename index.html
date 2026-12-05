@@ -1169,6 +1169,8 @@ function stepper(f){ const n=cart[f.id]; return `<div class="qty" data-id="${f.i
 const $=id=>document.getElementById(id);
 const chips=$("chips"), grid=$("grid"), q=$("q"), empty=$("empty");
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+// sinônimos de busca: quem procura "cinza" ou "silver" também acha os prata
+const SINON=f=>/prata/i.test(f.nome)?" silver cinza":"";
 
 function renderChips(){
   const opts=[["Todos",ALL.length],["PLA",F.filter(f=>f.tipo==="PLA").length],["PETG",F.filter(f=>f.tipo==="PETG").length],["ABS",F.filter(f=>f.tipo==="ABS").length],["TPU",F.filter(f=>f.tipo==="TPU").length]].concat(CATS.slice(1).map(([c])=>[c,P.filter(f=>f.cat===c).length]));
@@ -1183,7 +1185,7 @@ function stage(f){
 }
 function render(){
   const terms=norm(q.value.trim()).split(/\s+/).filter(Boolean);
-  const list=ALL.filter(f=>(tipo==="Todos"||f.tipo===tipo||f.cat===tipo) && (!terms.length || (h=>terms.every(w=>h.includes(w)))(norm(`${f.nome} ${f.marca} ${LABEL[f.acab]||""} ${f.tipo} ${f.cat} ${f.desc||""}`))))
+  const list=ALL.filter(f=>(tipo==="Todos"||f.tipo===tipo||f.cat===tipo) && (!terms.length || (h=>terms.every(w=>h.includes(w)))(norm(`${f.nome} ${f.marca} ${LABEL[f.acab]||""} ${f.tipo} ${f.cat} ${f.desc||""}${SINON(f)}`))))
     .sort((a,b)=>ESG.has(a.id)-ESG.has(b.id)||a.tipo.localeCompare(b.tipo)||a.preco-b.preco||a.nome.localeCompare(b.nome,"pt-BR"));
   const card=f=>`<article class="card${picked.has(f.id)?" sel":""}${ESG.has(f.id)?" esg":""}" data-id="${f.id}">
       ${stage(f)}${ESG.has(f.id)?`<span class="esg-tag">${esgTxt(f)}</span>`:CHEG.has(f.id)?'<span class="cheg-tag">Chegando</span>':NOVO.has(f.id)?'<span class="cheg-tag novo-tag">Praticamente novo</span>':PESO.has(f.id)?'<span class="cheg-tag novo-tag peso-tag">Consultar peso</span>':""}
