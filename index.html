@@ -1104,7 +1104,7 @@ const IMG = {"ACE-017":"img/ACE-017.svg","ACE-018":"img/ACE-018.svg","ACE-016":"
 // esgotados: faixa sobre a foto, vão para o fim da seção e não entram na lista
 const ESG = new Set(["FIL-006","FIL-019","FIL-020","FIL-051","FRA-017","FRA-002","FRA-010"]);
 // estoque limitado por item (unidades); ao chegar a 0 o item vira "Esgotado"
-const ESTOQUE = {"ACE-015":8,"ACE-016":1};
+const ESTOQUE = {"ACE-015":8,"ACE-016":0};
 for (const [id,q] of Object.entries(ESTOQUE)) if (q<=0) ESG.add(id);
 // fracionados são peça única: aparecem como "Vendido" em vez de "Esgotado"
 const esgTxt = f => f.cat==="Fracionados" ? "Vendido" : "Esgotado";
