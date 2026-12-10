@@ -254,6 +254,16 @@ main .wrap { padding-block: 24px 140px; }
 .cheg-tag.novo-tag.peso-tag { background: #1565c0; }
 .cheg-tag { position: absolute; top: 22px; left: -8px; z-index: 3; background: #ef6c00; color: #fff; font: 800 13px var(--display); letter-spacing: .12em; text-transform: uppercase; padding: 6px 16px; transform: rotate(-8deg); box-shadow: 0 4px 10px rgba(0,0,0,.25); pointer-events: none; }
 .card.esg .pick { background: #ddd; color: #777; border-color: #ddd; cursor: not-allowed; }
+.avise { display: block; margin: 8px 0 0 auto; font: 700 12.5px var(--body); color: var(--orange-ink); background: none; border: 0; padding: 2px 0; text-decoration: underline; cursor: pointer; }
+#avise-dlg { border: 0; border-radius: 16px; padding: 22px 20px 18px; width: min(360px, 92vw); box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+#avise-dlg::backdrop { background: rgba(0,0,0,.45); }
+#avise-dlg h3 { margin: 0 0 6px; font: 800 19px var(--display); }
+#avise-dlg p { margin: 0 0 14px; font-size: 14px; color: #444; }
+#avise-dlg input[type=email] { width: 100%; box-sizing: border-box; font: 15px var(--body); padding: 11px 12px; border: 1.5px solid #ccc; border-radius: 10px; }
+#avise-dlg .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+#avise-dlg button { font: 700 14px var(--body); border-radius: 999px; padding: 9px 16px; cursor: pointer; border: 1.5px solid var(--ink); background: #fff; }
+#avise-dlg button[type=submit] { background: var(--orange); border-color: var(--orange); }
+#avise-dlg .ok { color: #2e7d32; font-weight: 700; }
 .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: var(--orange); color: var(--ink); font-weight: 700; padding: 8px 14px; border-radius: 999px; z-index: 30; }
 
 @media (max-width: 460px) {
@@ -1234,6 +1244,7 @@ function render(){
       </div>
       <div class="foot"><div class="price">${f.preco==null?`<span class="comb">A combinar</span>`:`<small>R$</small>${num(f.preco)}`}${f.parc?`<span class="parc">${f.parc}</span>`:""}${ESTOQUE[f.id]>0?`<span class="parc">${ESTOQUE[f.id]} em estoque</span>`:""}</div>
         ${ESG.has(f.id)?`<button class="pick" type="button" disabled>${esgTxt(f)}</button>`:picked.has(f.id)?stepper(f):`<button class="pick" type="button">${CHEG.has(f.id)?"Reservar":"Quero"}</button>`}</div>
+        ${(CHEG.has(f.id)||ESG.has(f.id))&&f.cat!=="Fracionados"?`<button class="avise" type="button">Avise-me quando chegar</button>`:""}
     </article>`;
   grid.innerHTML=CATS.map(([c,h])=>{ const it=list.filter(f=>f.cat===c); return it.length?`<h2 class="sec">${c}</h2><p class="hint">${h} Toque em <b>Quero</b> para montar seu pedido.</p>${c==="Fracionados"&&!terms.length?CARR:""}<div class="grid">${it.map(card).join("")}</div>${c==="Serviços"&&!terms.length?PORTF:""}`:""; }).join("");
   empty.hidden=list.length>0;
@@ -1324,7 +1335,24 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("cart-bg").hidd
 $("clear").addEventListener("click",()=>{ cart={}; refresh(); closeCart(); });
 chips.addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return; tipo=b.dataset.t; try{localStorage.setItem("tremd-tipo",tipo)}catch(e){} renderChips(); render(); toGrid(); });
 grid.addEventListener("click",e=>{ const q=e.target.closest(".qty button"); if(q){ const id=q.closest(".qty").dataset.id; setQ(id,(cart[id]||0)+ +q.dataset.d); return; }
+  const av=e.target.closest(".avise"); if(av) return abrirAvise(av.closest(".card").dataset.id);
   const b=e.target.closest(".pick"); if(!b) return; const id=b.closest(".card").dataset.id; setQ(id,1); });
+// Avise-me: o pedido chega por e-mail no Gmail da TremD (FormSubmit, grátis)
+const AVISE_URL = "https://formsubmit.co/ajax/tremd.impressoes3d@gmail.com";
+let aviseId = null;
+function abrirAvise(id){ const f=BYID[id]; if(!f) return; aviseId=id;
+  $("avise-nm").textContent=`${f.tipo} ${f.nome} (${f.marca})`; $("avise-msg").hidden=true; $("avise-go").disabled=false; $("avise-em").value="";
+  $("avise-dlg").showModal(); }
+document.addEventListener("DOMContentLoaded",()=>{
+$("avise-x").addEventListener("click",()=>$("avise-dlg").close());
+$("avise-f").addEventListener("submit",async e=>{ e.preventDefault(); const f=BYID[aviseId], msg=$("avise-msg"), go=$("avise-go");
+  if($("avise-hp").value) return $("avise-dlg").close();
+  go.disabled=true; msg.hidden=false; msg.className=""; msg.textContent="Enviando...";
+  const item=`${f.tipo} ${f.nome} (${f.marca}) [${f.id}]`;
+  try { const r=await fetch(AVISE_URL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+      body:JSON.stringify({_subject:`Avise-me: ${item}`,_template:"table",_captcha:"false",item,email:$("avise-em").value,situacao:CHEG.has(f.id)?"Chegando":"Esgotado"})});
+    if(!r.ok) throw 0; msg.className="ok"; msg.textContent="Pronto! Vamos te avisar por e-mail assim que chegar."; setTimeout(()=>$("avise-dlg").close(),2500);
+  } catch { go.disabled=false; msg.className=""; msg.innerHTML=`Não deu para enviar agora. Chama no <a href="https://wa.me/5538999811981?text=${encodeURIComponent("Me avisa quando chegar: "+item)}" target="_blank" rel="noopener">WhatsApp</a>.`; } }); });
 q.addEventListener("input",()=>{ render(); if($("grid").getBoundingClientRect().top>window.innerHeight*.6) toGrid(); });
 grid.addEventListener("scroll",e=>{ const sl=e.target; if(!sl.classList||!sl.classList.contains("slides")) return; const k=Math.round(sl.scrollLeft/sl.clientWidth); sl.parentElement.querySelectorAll(".dots i").forEach((d,n)=>d.classList.toggle("on",n===k)); }, true);
 function copyTxt(txt,ok,ok2){ const t=$("toast"); const show=m=>{t.textContent=m;t.hidden=false;setTimeout(()=>t.hidden=true,1800)};
@@ -1408,5 +1436,13 @@ document.addEventListener("click",e=>{ const a=e.target.closest("[data-go]"); if
 })();
 </script>
 
+<dialog id="avise-dlg"><form id="avise-f">
+  <h3>Avise-me quando chegar</h3>
+  <p>Deixe seu e-mail e a TremD te avisa quando <b id="avise-nm"></b> estiver disponível.</p>
+  <input type="email" id="avise-em" required placeholder="seu@email.com" autocomplete="email">
+  <input type="text" name="_honey" id="avise-hp" tabindex="-1" autocomplete="off" style="display:none">
+  <p id="avise-msg" style="margin:10px 0 0" hidden></p>
+  <div class="row"><button type="button" id="avise-x">Fechar</button><button type="submit" id="avise-go">Quero ser avisado</button></div>
+</form></dialog>
 </body>
 </html>
