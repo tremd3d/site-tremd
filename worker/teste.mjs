@@ -25,6 +25,13 @@ t(() => calcular(cat, [{ id: "ACE-015", q: 9 }], 1), "estoque limitado");
 t(() => calcular(cat, [{ id: "FIL-054", q: 1 }], 13), "13 parcelas recusado");
 t(() => calcular(cat, [{ id: "XXX-001", q: 1 }], 1), "produto inexistente");
 t(() => calcular(cat, [{ id: "FIL-054", q: 1.5 }], 1), "quantidade fracionada");
+// desconto por quantidade (FAIXAS)
+ok(calcular(cat, [{ id: "PAP-001", q: 9 }], 1, false).produtos === 9, "papel 9 folhas a 1");
+ok(calcular(cat, [{ id: "PAP-001", q: 10 }], 1, false).produtos === 9, "papel 10 folhas a 0,90");
+ok(calcular(cat, [{ id: "PAP-001", q: 25 }], 1, false).produtos === 20, "papel 25 folhas a 0,80");
+ok(calcular(cat, [{ id: "PAP-009", q: 50 }], 1, false).produtos === 35, "pacote 50 a 35");
+ok(calcular(cat, [{ id: "PAP-010", q: 50 }], 1, false).produtos === 37, "pacote 50 a 37");
+ok(calcular(cat, [{ id: "PAP-005", q: 10 }], 1, false).produtos === 60, "adesivo sem faixa");
 // impressora: 10x sem juros, valor cheio, sem entrega
 ok(cat.impressora && cat.impressora.preco === 4200 && cat.impressora.parcelas === 10, "impressora lida " + JSON.stringify(cat.impressora));
 const ri = calcular(cat, [{ id: "PRT-001", q: 1 }], 10);

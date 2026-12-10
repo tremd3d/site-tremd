@@ -42,6 +42,9 @@ export function lerCatalogo(html, agora = new Date()) {
   let promo = {};
   const pa = html.match(/const PROMO_ATE = new Date\("([^"]+)"\)/), pr = html.match(/const PROMO = [^?]*\?\s*(\{.*?\})\s*:\s*\{\}\s*;/);
   if (pr && (!pa || agora <= new Date(pa[1]))) promo = JSON.parse(pr[1].replace(/([{,]\s*)([a-z]\w*)\s*:/g, '$1"$2":'));
+  // desconto por quantidade fixo (sem data): {id: [[a partir de N, preço cada], ...]}
+  const fx = html.match(/const FAIXAS = (\{.*?\});/);
+  const faixas = fx ? JSON.parse(fx[1]) : {};
   const esg = new Set(JSON.parse((html.match(/const ESG = new Set\((\[.*?\])\)/) || [, "[]"])[1]));
   const estoque = JSON.parse((html.match(/const ESTOQUE = (\{.*?\});/) || [, "{}"])[1]);
   for (const [id, q] of Object.entries(estoque)) if (q <= 0) esg.add(id);
@@ -49,7 +52,7 @@ export function lerCatalogo(html, agora = new Date()) {
   const im = html.match(/const IMPRESSORA = \{ id: "([A-Z]{3}-\d{3})", preco: (null|\d+(?:\.\d+)?), parcelas: (\d+) \};/);
   const impressora = im && im[2] !== "null" ? { id: im[1], preco: +im[2], parcelas: +im[3] } : null;
   if (Object.keys(preco).length < 20) throw new Error("poucos produtos lidos do site");
-  return { preco, nomes, promo, esg, estoque, cat, impressora };
+  return { preco, nomes, promo, faixas, esg, estoque, cat, impressora };
 }
 
 // ---------- cálculo do pedido ----------
@@ -76,7 +79,9 @@ export function calcular(cat, itens, n, receberEmCasa = true) {
     if (!(Number.isInteger(q) && q >= 1 && q <= max)) throw erro(`Quantidade inválida para ${id}.`);
     const base = cat.preco[id];
     if (base == null) throw erro("Há item com valor a combinar: fale com a gente no WhatsApp.");
-    const p = cat.promo[id], u = p && q >= p.min ? p.preco : base;
+    const p = cat.promo[id]; let u = p && q >= p.min ? p.preco : base;
+    const fx = cat.faixas && cat.faixas[id];
+    if (fx) { u = base; for (const [m, pr] of fx) if (q >= m) u = pr; }
     total += u * q; linhas.push(`${q}x ${cat.nomes[id] || id}`);
   }
   total = Math.round(total * 100) / 100;
