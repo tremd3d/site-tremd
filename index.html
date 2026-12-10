@@ -1141,7 +1141,7 @@ for (const [id,q] of Object.entries(ESTOQUE)) if (q<=0) ESG.add(id);
 // fracionados são peça única: aparecem como "Vendido" em vez de "Esgotado"
 const esgTxt = f => f.cat==="Fracionados" ? "Vendido" : "Esgotado";
 // chegando: faixa laranja, dá para reservar pelo WhatsApp
-const CHEG = new Set([]);
+const CHEG = new Set(["FIL-054"]);
 const NOVO = new Set(["FRA-004","FRA-011","FRA-018"]);
 // rolos em uso: peso muda, cliente confirma no WhatsApp
 const PESO = new Set(["FRA-025"]);
