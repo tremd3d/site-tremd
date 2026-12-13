@@ -125,6 +125,7 @@ main .wrap { padding-block: 24px 140px; }
 .carr-g img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 8px; }
 .carr-g figcaption b { display: block; font-size: 14px; }
 .parc { display: block; font: 600 12px var(--body); color: var(--muted); }
+.no-pix { font: 700 12px var(--body); color: #1f8a7d; margin-left: 4px; }
 .sec2 { font: 800 20px var(--display); margin: 22px 0 4px; }
 .port { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .port figure { margin: 0; border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid var(--line); }
@@ -1238,6 +1239,8 @@ function render(){
   const terms=norm(q.value.trim()).split(/\s+/).filter(Boolean);
   const list=ALL.filter(f=>(tipo==="Todos"||f.tipo===tipo||f.cat===tipo) && (!terms.length || (h=>terms.every(w=>h.includes(w)))(norm(`${f.nome} ${f.marca} ${LABEL[f.acab]||""} ${f.tipo} ${f.cat} ${f.desc||""}${SINON(f)}`))))
     .sort((a,b)=>ESG.has(a.id)-ESG.has(b.id)||a.tipo.localeCompare(b.tipo)||a.preco-b.preco||a.nome.localeCompare(b.nome,"pt-BR"));
+  const ccTxt=f=>{ if(f.preco==null||f.preco<20||ESG.has(f.id)||/sem juros/.test(f.parc||"")) return ""; const a=cartao(f.preco,1), b=cartao(f.preco,CARTAO.max);
+    return `<span class="parc cc">Crédito ${brl(a.tot)} ou ${b.n}x ${brl(b.par)}</span>`; };
   const card=f=>`<article class="card${picked.has(f.id)?" sel":""}${ESG.has(f.id)?" esg":""}" data-id="${f.id}">
       ${stage(f)}${ESG.has(f.id)?`<span class="esg-tag">${esgTxt(f)}</span>`:CHEG.has(f.id)?'<span class="cheg-tag">Chegando</span>':NOVO.has(f.id)?'<span class="cheg-tag novo-tag">Praticamente novo</span>':PESO.has(f.id)?'<span class="cheg-tag novo-tag peso-tag">Consultar peso</span>':""}
       <div class="info">
@@ -1246,7 +1249,7 @@ function render(){
         ${f.hex?`<div class="hexrow"><span class="sw" style="background:${f.hex}"></span>${f.hex}<span class="tag">${LABEL[f.acab]}</span></div>`:`<div class="desc">${f.desc||""}</div>`}
         ${f.info?`<details class="det"><summary>Ver especificações e vantagens</summary><ul>${f.info.map(t=>`<li>${t}</li>`).join("")}</ul></details>`:""}
       </div>
-      <div class="foot"><div class="price">${f.preco==null?`<span class="comb">A combinar</span>`:`<small>R$</small>${num(f.preco)}`}${f.parc?`<span class="parc">${f.parc}</span>`:""}${ESTOQUE[f.id]>0?`<span class="parc">${ESTOQUE[f.id]} em estoque</span>`:""}</div>
+      <div class="foot"><div class="price">${f.preco==null?`<span class="comb">A combinar</span>`:`<small>R$</small>${num(f.preco)}${ccTxt(f)?'<span class="no-pix">no Pix</span>':""}`}${ccTxt(f)}${f.parc?`<span class="parc">${f.parc}</span>`:""}${ESTOQUE[f.id]>0?`<span class="parc">${ESTOQUE[f.id]} em estoque</span>`:""}</div>
         ${ESG.has(f.id)?`<button class="pick" type="button" disabled>${esgTxt(f)}</button>`:picked.has(f.id)?stepper(f):`<button class="pick" type="button">${CHEG.has(f.id)?"Reservar":"Quero"}</button>`}</div>
         ${(CHEG.has(f.id)||ESG.has(f.id))&&f.cat!=="Fracionados"?`<button class="avise" type="button">Avise-me quando chegar</button>`:""}
     </article>`;
