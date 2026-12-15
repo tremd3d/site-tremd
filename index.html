@@ -326,6 +326,11 @@ header.nav .brand svg { width: clamp(120px, 30vw, 170px); height: auto; display:
 .slide { display: none; position: relative; }
 .slide.on { display: block; animation: fadeIn .6s ease; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.s-pics .sec-box { position: relative; flex: none; transform: rotate(-4deg); }
+.s-pics .sec-img { position: static; display: block; width: 220px; height: 220px; border-radius: 30px; border: 4px solid #fff; background: #FFF4E8; box-shadow: 0 18px 30px rgba(0,0,0,.45); }
+.sec-tag { position: absolute; right: -14px; bottom: -12px; background: var(--orange); color: #111; font: 900 24px/1 var(--display); padding: 8px 12px; border-radius: 14px; border: 3px solid #fff; transform: rotate(6deg); text-align: center; box-shadow: 0 8px 16px rgba(0,0,0,.35); }
+.sec-tag small { display: block; font-size: 12px; font-weight: 800; }
+@media (max-width: 760px) { .s-pics .sec-img { width: 140px; height: 140px; border-radius: 22px; } .sec-tag { font-size: 18px; right: -8px; } .hig.sec .hig-tips li { min-width: 0; padding: 6px 10px; } .hig.sec .hig-tips b { font-size: 15px; } .hig.sec .hig-tips span { font-size: 11px; } }
 .hig { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 22px; }
 .s-pics .hig-img { position: static; aspect-ratio: auto; width: 200px; height: 200px; object-fit: contain; background: #fff; border-radius: 30px; border: 4px solid #fff; transform: rotate(-5deg); box-shadow: 0 18px 30px rgba(0,0,0,.45); flex: none; }
 .hig-dev { width: 190px; height: 190px; border-radius: 34px; background: linear-gradient(160deg,#fdfdfb,#dcd8d0); box-shadow: 0 18px 30px rgba(0,0,0,.45), inset 0 -6px 0 rgba(0,0,0,.08); display: grid; place-items: center; transform: rotate(-5deg); flex: none; }
@@ -479,7 +484,7 @@ header.nav .toolbar .search input { padding-top: 8px; padding-bottom: 8px; }
 <body>
 
 
-<div class="topbar" aria-label="Avisos"><div class="mq"><div class="mq-in"><span>Frete grátis em Montes Claros – MG acima de R$ 300</span><span>5% off no Pix a partir de R$ 200</span><span>Cartão de crédito em até 12x</span><span>Entrega R$ 10 em Montes Claros – MG</span><span>Filamentos PLA e PETG a pronta entrega</span><span>Peças personalizadas sob encomenda</span><span>Frete grátis em Montes Claros – MG acima de R$ 300</span><span>5% off no Pix a partir de R$ 200</span><span>Cartão de crédito em até 12x</span><span>Entrega R$ 10 em Montes Claros – MG</span><span>Filamentos PLA e PETG a pronta entrega</span><span>Peças personalizadas sob encomenda</span></div></div></div>
+<div class="topbar" aria-label="Avisos"><div class="mq"><div class="mq-in"><span>Frete grátis em Montes Claros – MG acima de R$ 250</span><span>5% off no Pix a partir de R$ 200</span><span>Cartão de crédito em até 12x</span><span>Entrega R$ 10 em Montes Claros – MG</span><span>Filamentos PLA e PETG a pronta entrega</span><span>Peças personalizadas sob encomenda</span><span>Secamos seu filamento: R$ 10 por rolo</span><span>Frete grátis em Montes Claros – MG acima de R$ 250</span><span>5% off no Pix a partir de R$ 200</span><span>Cartão de crédito em até 12x</span><span>Entrega R$ 10 em Montes Claros – MG</span><span>Filamentos PLA e PETG a pronta entrega</span><span>Peças personalizadas sob encomenda</span><span>Secamos seu filamento: R$ 10 por rolo</span></div></div></div>
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="TremD Impressões 3D, início"><svg xmlns="http://www.w3.org/2000/svg" viewBox="55 200 1160 420" role="img" aria-label="TremD Impressões 3D">
@@ -619,20 +624,18 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
 
 <section class="hero" id="inicio" aria-roledescription="carrossel" aria-label="Destaques">
   <h1 class="sr">Filamento PLA e PETG em Montes Claros – MG | TremD Impressões 3D</h1>
-  <div class="slide on s-bf">
+  <div class="slide on s-sec">
     <div class="wrap s-in">
       <div class="s-txt">
-        <span class="kick">Ressaca Black Friday · até 12/12</span>
-        <h2 class="ht">Levando 2 rolos, cada um sai R$&nbsp;5 mais barato.</h2>
-        <p>PETG Preto Masterprint de R$&nbsp;90 por <b>R$&nbsp;85</b> e PETG Branco Hexa de R$&nbsp;85 por <b>R$&nbsp;80</b> cada, a partir de 2 unidades. Válido até 12/12.</p>
-        <a class="cta" href="#produtos" data-go="PETG">Aproveitar a promoção</a>
+        <span class="kick">Serviço · secagem de filamento</span>
+        <h2 class="ht">Peça cheia de fiapos e bolhas? Seu filamento pode estar úmido.</h2>
+        <p>A gente seca o seu rolo de PLA ou PETG na secadora, com a temperatura e o tempo certos. Você traz, a gente seca e você leva pronto para imprimir por só <b>R$&nbsp;10 por rolo</b>.</p>
+        <a class="cta" href="#produtos" data-item="SRV-001">Quero secar meu filamento</a>
       </div>
-      <div class="s-pics">
-        <img src="img/FIL-016.jpg" alt="PETG Preto Masterprint" class="p1">
-        <img src="img/FIL-014-real.jpg" alt="PETG Branco Hexa" class="p2">
-        <img src="img/FIL-014-real2.jpg" alt="Rolo de PETG Branco Hexa" class="p3">
-        <span class="bf-tag">−R$&nbsp;5<small>cada, a partir de 2</small></span>
-      </div>
+      <div class="s-pics"><div class="hig sec" aria-hidden="true">
+        <div class="sec-box"><img class="sec-img" src="img/SECADORA.svg" alt=""><span class="sec-tag">R$&nbsp;10<small>por rolo</small></span></div>
+        <ul class="hig-tips"><li><b>Estalos e bolhas</b><span>no bico durante a impressão</span></li><li><b>Fiapos</b><span>teias entre as partes da peça</span></li><li><b>Peça áspera e fraca</b><span>camadas que não grudam bem</span></li></ul>
+      </div></div>
     </div>
   </div>
   <div class="slide s-hig">
@@ -710,7 +713,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
   <div class="wrap">
     <div class="cond"><div class="ic">PIX</div><div><b>5% off no Pix</b><small>Em compras a partir de R$ 200.</small></div></div>
     <div class="cond"><div class="ic">💳</div><div><b>Cartão de crédito em até 12x</b><small>Simule as parcelas no carrinho. Enviamos o link de pagamento seguro.</small></div></div>
-    <div class="cond"><div class="ic">R$</div><div><b>Entrega em Montes Claros – MG</b><small>R$ 10. Frete grátis em compras acima de R$ 300.</small></div></div>
+    <div class="cond"><div class="ic">R$</div><div><b>Entrega em Montes Claros – MG</b><small>R$ 10. Frete grátis em compras acima de R$ 250.</small></div></div>
   </div>
 </section>
 
@@ -913,7 +916,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
       <span>Pix com 5% off a partir de R$ 200</span>
       <span>Chave Pix (CNPJ): 65.095.373/0001-39 · Banco Inter</span>
       <span>Cartão de crédito em até 12x (link de pagamento, simule no carrinho)</span>
-      <span>Entrega em Montes Claros – MG: R$ 10, grátis acima de R$ 300</span>
+      <span>Entrega em Montes Claros – MG: R$ 10, grátis acima de R$ 250</span>
     </div>
   </div>
   <div class="wrap f-copy">© 2026 TremD Impressões 3D · Montes Claros – MG</div>
@@ -1206,7 +1209,7 @@ function cartao(base,n){ const ant=CARTAO.antecip(n)*(n+1)/2/100, liq=base/(1-an
 // O servidor de pagamento lê esta linha: mantenha o formato. Vendeu? Troque preco por null.
 const IMPRESSORA = { id: "PRT-001", preco: 4030, parcelas: 10 };
 const PAGAMENTO_URL = "https://tremd-pagamento.tremd-impressoes3d.workers.dev";
-const entregaMOC = t => t>=300 ? 0 : 10;
+const entregaMOC = t => t>=250 ? 0 : 10;
 let payLink=null; // {key,url,ref,teste}
 let rec=(()=>{ try{ return localStorage.getItem("tremd-rec")||"entrega"; }catch(e){ return "entrega"; } })(); // entrega | retirar
 const taxaEnt=base=>rec==="retirar"?0:entregaMOC(base);
@@ -1234,10 +1237,12 @@ function stage(f){
   const s=spoolStyle(f), cls=["spool",(f.acab==="translucido"||f.transl)?"transl":"",f.acab==="fluor"?"fluor":""].join(" ");
   return `<div class="stage draw"><span class="badge ${f.tipo.toLowerCase()}">${f.tipo}</span><div class="${cls}" style="--fill:${s.fill};--sheen:${s.sheen};--glow:${s.glow}" role="img" aria-label="Ilustração do rolo ${f.nome}"><div class="fil"></div><div class="hub"></div></div><span class="ilus">ilustração</span></div>`;
 }
+// rolos pretos e brancos aparecem primeiro nos filamentos (pedido do Thiago, 14/12)
+const pb = f => f.cat==="Filamentos" && /^(Preto|Branco)\b/.test(f.nome) ? 1 : 0;
 function render(){
   const terms=norm(q.value.trim()).split(/\s+/).filter(Boolean);
   const list=ALL.filter(f=>(tipo==="Todos"||f.tipo===tipo||f.cat===tipo) && (!terms.length || (h=>terms.every(w=>h.includes(w)))(norm(`${f.nome} ${f.marca} ${LABEL[f.acab]||""} ${f.tipo} ${f.cat} ${f.desc||""}${SINON(f)}`))))
-    .sort((a,b)=>ESG.has(a.id)-ESG.has(b.id)||a.tipo.localeCompare(b.tipo)||a.preco-b.preco||a.nome.localeCompare(b.nome,"pt-BR"));
+    .sort((a,b)=>ESG.has(a.id)-ESG.has(b.id)||pb(b)-pb(a)||a.tipo.localeCompare(b.tipo)||a.preco-b.preco||a.nome.localeCompare(b.nome,"pt-BR"));
   const card=f=>`<article class="card${picked.has(f.id)?" sel":""}${ESG.has(f.id)?" esg":""}" data-id="${f.id}">
       ${stage(f)}${ESG.has(f.id)?`<span class="esg-tag">${esgTxt(f)}</span>`:CHEG.has(f.id)?'<span class="cheg-tag">Chegando</span>':NOVO.has(f.id)?'<span class="cheg-tag novo-tag">Praticamente novo</span>':PESO.has(f.id)?'<span class="cheg-tag novo-tag peso-tag">Consultar peso</span>':""}
       <div class="info">
@@ -1265,7 +1270,7 @@ function message(){
     +`\n\nTotal: ${brl(t.total)}${t.comb?" + itens a combinar":""} (${qtd(it)})`+(t.off?`\nDesconto por quantidade: ${brl(t.off)}`:"")
     +`\nPagamento: ${pg==="pix"||!t.total?"Pix":payLink&&payLink.key===payKey()?`Cartão de crédito ${pg}x, link gerado no site (pedido ${payLink.ref}): ${payLink.url}\nRecebimento: ${rec==="retirar"?"vou retirar na TremD":"entrega em Montes Claros"}`:pgTxt(t.total)+". Pode mandar o link de pagamento?"}`;
 }
-function cond(total){ return `${total>=300?"Frete grátis em Montes Claros – MG! ":"Entrega em Montes Claros – MG: R$ 10, grátis acima de R$ 300. "}${total>=200?"Pix com 5% off.":""}`; }
+function cond(total){ return `${total>=250?"Frete grátis em Montes Claros – MG! ":"Entrega em Montes Claros – MG: R$ 10, grátis acima de R$ 250. "}${total>=200?"Pix com 5% off.":""}`; }
 function updateBar(){
   const it=items(), t=totals(it);
   $("sum").innerHTML = it.length
