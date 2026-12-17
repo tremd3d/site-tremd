@@ -1180,7 +1180,7 @@ const IMG = {"FIL-060":"img/FIL-060.jpg","FIL-059":"img/FIL-059.jpg","FIL-058":"
 // esgotados: faixa sobre a foto, vão para o fim da seção e não entram na lista
 const ESG = new Set(["FIL-022","PIN-012","FIL-050","FIL-006","FIL-040","FIL-041","FIL-019","FIL-057","FIL-051","FRA-017","FRA-002","FRA-010","FRA-007","FRA-012"]);
 // estoque limitado por item (unidades); ao chegar a 0 o item vira "Esgotado"
-const ESTOQUE = {"FIL-059":2,"ACE-015":8,"ACE-016":0,"ACE-019":100,"ACE-020":100};
+const ESTOQUE = {"FIL-020":6,"FIL-059":2,"ACE-015":8,"ACE-016":0,"ACE-019":100,"ACE-020":100};
 // Pedido mínimo por item: {id: unidades}. O carrinho já começa nesse número e, abaixo dele, remove o item.
 const MINQ = {"ACE-019":10,"ACE-020":10};
 for (const [id,q] of Object.entries(ESTOQUE)) if (q<=0) ESG.add(id);
