@@ -41,5 +41,9 @@ t(() => calcular(cat, [{ id: "PRT-001", q: 2 }], 10), "2 impressoras recusado");
 t(() => calcular(cat, [{ id: "PRT-001", q: 1 }, { id: "FIL-054", q: 1 }], 10), "impressora junto com filamento recusado");
 t(() => calcular(cat, [{ id: "PRT-002", q: 1 }], 10), "outra impressora recusada");
 t(() => calcular({ ...cat, impressora: null }, [{ id: "PRT-001", q: 1 }], 10), "impressora vendida recusada");
+// kits: no cartão vale o preço cheio (os 5% do kit são só no Pix) e kit com rolo esgotado some
+ok(cat.preco["KIT-001"] === 190 && cat.nomes["KIT-001"] === "PLA Kit 2 Pretos (Yugmcoce)", "kit lido " + cat.preco["KIT-001"] + " " + cat.nomes["KIT-001"]);
+ok(calcular(cat, [{ id: "KIT-004", q: 1 }], 1, false).produtos === 180, "kit PETG cheio no cartão");
+for (const k of ctx.ALL.filter(f => f.rolos)) ok(k.preco === Object.entries(k.rolos).reduce((s, [id, n]) => s + site[id] * n, 0), `${k.id}: preço cheio = soma dos rolos`);
 console.log(Object.keys(cat.preco).length, "produtos lidos;", falhas ? falhas + " falha(s)" : "tudo certo");
 process.exit(falhas ? 1 : 0);
