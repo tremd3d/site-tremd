@@ -127,6 +127,10 @@ main .wrap { padding-block: 24px 140px; }
 .parc { display: block; font: 600 12px var(--body); color: var(--muted); }
 .price.pixp { color: #128a4a; }
 .no-pix { font: 800 13px var(--body); color: #128a4a; margin-left: 4px; }
+.price s.de { display: block; font: 600 14px var(--body); color: #8a8a8a; }
+.stage.kitst { display: flex; gap: 4px; padding: 8px; }
+.stage.kitst img { width: 50%; min-width: 0; }
+.kit-tag { position: absolute; top: 8px; right: 8px; background: #128a4a; color: #fff; font: 800 12px var(--body); padding: 3px 9px; border-radius: 999px; z-index: 1; }
 .parc.cred { font: 700 13px var(--body); color: #333; line-height: 1.35; margin-top: 2px; }
 .parc.cred b { color: #111; }
 .sec2 { font: 800 20px var(--display); margin: 22px 0 4px; }
@@ -613,6 +617,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
 </svg></a>
     <nav class="menu" aria-label="Categorias">
       <a href="#produtos" data-go="Filamentos">Filamentos</a>
+      <a href="#produtos" data-go="Kits">Kits</a>
       <a href="#produtos" data-go="Acessórios">Acessórios</a>
       <a href="#produtos" data-go="Tintas e pintura">Tintas e pintura</a>
       <a href="#produtos" data-go="Papelaria">Papelaria</a>
@@ -1148,12 +1153,24 @@ const P = [
   ["IMP-001","Impressos 3D","Porta-lata","TremD","Porta-lata Garra","Suporte com alça em formato de garra para latão de 473 ml. <b>Foto meramente ilustrativa:</b> fale com a gente qual modelo e cores você deseja.",50,"un.",{pede:"Modelo/cores que eu quero: ______"}],
   ["IMP-002","Impressos 3D","Caneca","TremD","Caneca personalizada","Caneca com copo interno de metal e chaveiro abridor de garrafa, feita sob encomenda no tema que você quiser. <b>Foto meramente ilustrativa:</b> fale com a gente qual modelo e tema você deseja.",85,"un.",{pede:"Modelo/tema que eu quero: ______"}],
 ].map(([id,cat,tipo,marca,nome,desc,preco,un,x])=>({id,cat,tipo,marca,nome,desc,preco,un,...(x||{})}));
-const ALL = F.concat(P);
+// Kits: 2 rolos de 1 kg com 5% off no Pix (a partir de 2 rolos). O preço da linha é o CHEIO (cartão e preço riscado);
+// o preço no Pix sai sozinho (cheio − 5%, arredondado para baixo). O Worker de pagamento lê estas linhas: mantenha o formato
+// [id, tipo, marca, nome, cor, acabamento, preço cheio = soma dos rolos, {rolo: quantidade}]. Rolo esgotado = kit esgotado.
+const KIT_PIX = 0.95;
+const KITS = [
+  ["KIT-001","PLA","Yugmcoce","Kit 2 Pretos","#1C1C1C","solido",190,{"FIL-021":2}],
+  ["KIT-002","PLA","Digital Qualy","Kit 2 Brancos","#FFFFFF","solido",200,{"FIL-020":2}],
+  ["KIT-003","PLA","Digital Qualy + Yugmcoce","Kit 1 Branco + 1 Preto","#FFFFFF","solido",195,{"FIL-020":1,"FIL-021":1}],
+  ["KIT-004","PETG","Masterprint","Kit 2 Pretos","#1C1C1C","solido",180,{"FIL-016":2}],
+  ["KIT-005","PETG","Masterprint","Kit 2 Brancos","#FFFFFF","solido",180,{"FIL-013":2}],
+  ["KIT-006","PETG","Masterprint","Kit 1 Branco + 1 Preto","#FFFFFF","solido",180,{"FIL-013":1,"FIL-016":1}],
+].map(([id,tipo,marca,nome,hex,acab,preco,rolos])=>({id,cat:"Kits",un:"kit",tipo,marca,nome,hex,acab,preco,rolos,pix:Math.floor(preco*KIT_PIX)}));
+const ALL = F.concat(P).concat(KITS);
 const CARR = `<details class="carr"><summary>Peso dos carretéis (tara)</summary><p class="hint">O peso na balança inclui o carretel vazio e o plástico com sílica. A gente desconta essa tara para chegar ao peso do filamento.</p><div class="carr-g"><figure><img src="img/TARA-masterprint-165g.jpg" alt="Masterprint (etiqueta)" loading="lazy"><figcaption>Masterprint (etiqueta)<b>165 g</b></figcaption></figure><figure><img src="img/TARA-preto-furadinho-165g.jpg" alt="Preto furadinho" loading="lazy"><figcaption>Preto furadinho<b>165 g</b></figcaption></figure><figure><img src="img/TARA-preto-raios-124g.jpg" alt="Preto de raios" loading="lazy"><figcaption>Preto de raios<b>124 g</b></figcaption></figure><figure><img src="img/TARA-preto-liso-4janelas-148g.jpg" alt="Preto liso, 4 janelas" loading="lazy"><figcaption>Preto liso, 4 janelas<b>148 g</b></figcaption></figure><figure><img src="img/TARA-azul-furadinho-179g.jpg" alt="Azul-marinho furadinho" loading="lazy"><figcaption>Azul-marinho furadinho<b>179 g</b></figcaption></figure><figure><img src="img/TARA-plastico-silica-26g.jpg" alt="Plástico + sílica" loading="lazy"><figcaption>Plástico + sílica<b>26 g</b></figcaption></figure></div></details>`;
 // portfólio: fotos de trabalhos já feitos
 const PORT = [["img/PORT-4.jpg","Brinquedos educativos"],["img/PORT-5.jpg","Chaveiro com nome"],["img/PORT-6.jpg","Porta-óculos"],["img/PORT-7.jpg","Lembrancinhas"],["img/PORT-3.jpg","Suporte de caneta"],["img/PORT-1.jpg","Caixa mágica"],["img/PORT-2.jpg","Letreiro com logo"]];
 const PORTF = `<h3 class="sec2">Portfólio</h3><p class="hint">Alguns trabalhos feitos aqui (mais no <a href="https://www.instagram.com/tremd_impressoes3d/" target="_blank" rel="noopener">@tremd_impressoes3d</a>). Quer uma peça sob medida? Me chama no WhatsApp para um orçamento.</p><div class="port">${PORT.map(([src,t])=>`<figure><img src="${src}" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join("")}</div>`;
-const CATS = [["Filamentos","Preço por rolo."],["Fracionados","Rolos abertos com o peso conferido na balança. Preço proporcional ao filamento que sobrou."],["Acessórios","Preço por unidade."],["Tintas e pintura","Tintas acrílicas, metálicas, primer, verniz, massa e pincéis para pintar peças impressas em 3D, miniaturas e artesanato, com entrega em Montes Claros – MG."],["Papelaria","Papel fotográfico e itens de papelaria, com entrega em Montes Claros – MG. Preço por unidade."],["Impressos 3D","Peças impressas aqui na TremD. Preço por unidade."],["Serviços","Serviços feitos aqui na TremD."]];
+const CATS = [["Kits","Kits de 2 rolos de 1 kg com <b>5% de desconto no Pix</b>: o valor riscado é o normal, o verde é o do kit no Pix. No cartão vale o valor normal."],["Filamentos","Preço por rolo."],["Fracionados","Rolos abertos com o peso conferido na balança. Preço proporcional ao filamento que sobrou."],["Acessórios","Preço por unidade."],["Tintas e pintura","Tintas acrílicas, metálicas, primer, verniz, massa e pincéis para pintar peças impressas em 3D, miniaturas e artesanato, com entrega em Montes Claros – MG."],["Papelaria","Papel fotográfico e itens de papelaria, com entrega em Montes Claros – MG. Preço por unidade."],["Impressos 3D","Peças impressas aqui na TremD. Preço por unidade."],["Serviços","Serviços feitos aqui na TremD."]];
 // fotos reais do estoque (aparecem como 2ª foto, arrastando para o lado)
 const REAL = {"FIL-058":["img/FIL-058-real.jpg","img/FIL-058-real2.jpg"],"FIL-057":["img/FIL-057-real.jpg","img/FIL-057-real2.jpg"],"ACE-015":"img/ACE-015-real.jpg","FIL-020":["img/FIL-020-real.jpg","img/FIL-020-real2.jpg"],"FIL-037":["img/FIL-037-real.jpg","img/FIL-037-real2.jpg","img/FIL-037-real3.jpg"],"FIL-048":["img/FIL-048-real.jpg","img/FIL-048-real2.jpg"],"FIL-056":["img/FIL-056-real.jpg","img/FIL-056-real2.jpg"],"FIL-054":["img/FIL-054-real.jpg","img/FIL-054-real2.jpg"],"FIL-055":["img/FIL-055-real.jpg","img/FIL-055-real2.jpg"],"FRA-004":["img/FRA-004-real.jpg"],"FRA-009":["img/FRA-009-real.jpg"],"FRA-011":["img/FRA-011-real.jpg"],"FRA-014":["img/FRA-014-real.jpg","img/FRA-014-real2.jpg"],"FRA-015":["img/FRA-015-real3.jpg","img/FRA-015-real.jpg","img/FRA-015-real2.jpg"],"FRA-016":["img/FRA-016-real.jpg","img/FRA-016-real2.jpg"],"FRA-018":["img/FRA-018-real.jpg","img/FRA-018-real2.jpg"],"FRA-020":["img/FRA-020-real.jpg","img/FRA-020-real2.jpg"],"FRA-023":["img/FRA-023-balanca.jpg"],"FRA-024":["img/FRA-024-real.jpg","img/FRA-024-real2.jpg"],"FRA-022":["img/FRA-022-real.jpg","img/FRA-022-real2.jpg"],"FRA-021":["img/FRA-021-real.jpg","img/FRA-021-real2.jpg"],"FRA-019":["img/FRA-019-real.jpg"],"FRA-017":["img/FRA-017-real.jpg","img/FRA-017-real2.jpg"],"FRA-013":["img/FRA-013-real.jpg","img/FRA-013-real2.jpg"],"FRA-012":["img/FRA-012-real.jpg","img/FRA-012-real2.jpg"],"FRA-010":["img/FRA-010-real.jpg","img/FRA-010-real2.jpg"],"FRA-008":["img/FRA-008-real.jpg"],"FRA-007":["img/FRA-007-real.jpg"],"FRA-006":["img/FRA-006-balanca.jpg"],"FRA-005":["img/FRA-005-balanca.jpg"],"FRA-003":["img/FRA-003-real.jpg"],"FRA-001":["img/FRA-001-real.jpg"],"FRA-002":["img/FRA-002-real.jpg"],"FIL-049":["img/FIL-049-real.jpg","img/FIL-049-real2.jpg"],"FIL-052":["img/FIL-052-real.jpg","img/FIL-052-real2.jpg"],"FIL-053":["img/FIL-053-real.jpg","img/FIL-053-real2.jpg","img/FIL-053-real3.jpg"],"FIL-026":["img/FIL-026-real.jpg","img/FIL-026-real2.jpg","img/FIL-026-real3.jpg"],"ACE-010":"img/ACE-010-real.jpg","FIL-018":"img/FIL-018-real.jpg","FIL-024":"img/FIL-024-real.jpg","FIL-019":"img/FIL-019-real.jpg","FIL-021":"img/FIL-021-real.jpg","FIL-041":"img/FIL-041-real.jpg","FIL-027":"img/FIL-027-real.jpg","FIL-009":"img/FIL-009-real.jpg","FIL-017":"img/FIL-017-real.jpg","FIL-032":"img/FIL-032-real.jpg","FIL-014":["img/FIL-014-real.jpg","img/FIL-014-real2.jpg"],"FIL-043":["img/FIL-043-real.jpg","img/FIL-043-real2.jpg"],"IMP-002":["img/IMP-002-real.jpg","img/IMP-002-real2.jpg"],"IMP-001":["img/IMP-001-real.jpg","img/IMP-001-real2.jpg","img/IMP-001-real3.jpg"],"ACE-003":"img/ACE-003-real.jpg","ACE-002":["img/ACE-002-real.jpg","img/ACE-002-real2.jpg"],"FIL-047":["img/FIL-047-real.jpg","img/FIL-047-real2.jpg","img/FIL-047-real3.jpg"],"FIL-034":["img/FIL-034-real.jpg","img/FIL-034-real2.jpg"],"FIL-023":["img/FIL-023-real.jpg","img/FIL-023-real2.jpg"],"FIL-050":["img/FIL-050-real.jpg","img/FIL-050-real2.jpg"],"FIL-051":["img/FIL-051-real.jpg","img/FIL-051-real2.jpg"]};
 const IMG = {"FIL-058":"img/FIL-058.jpg","PAP-010":"img/PAP-010.jpg","PAP-009":"img/PAP-009.jpg","PAP-004":"img/PAP-004.jpg","PAP-005":"img/PAP-005.jpg","PAP-006":"img/PAP-006.jpg","PAP-007":"img/PAP-007.jpg","PAP-008":"img/PAP-008.jpg","PAP-003":"img/PAP-003.jpg","PAP-002":"img/PAP-002.jpg","PAP-001":"img/PAP-001.jpg","PIN-014":"img/PIN-014.jpg","PIN-001":"img/PIN-001.jpg","PIN-002":"img/PIN-002.jpg","PIN-003":"img/PIN-003.jpg","PIN-004":"img/PIN-004.jpg","PIN-005":"img/PIN-005.jpg","PIN-006":"img/PIN-006.jpg","PIN-007":"img/PIN-007.jpg","PIN-008":"img/PIN-008.jpg","PIN-009":"img/PIN-009.jpg","PIN-010":"img/PIN-010.jpg","PIN-011":"img/PIN-011.jpg","PIN-012":"img/PIN-012.jpg","PIN-013":"img/PIN-013.jpg","ACE-017":"img/ACE-017.svg","ACE-018":"img/ACE-018.svg","ACE-019":"img/ACE-019.jpg","ACE-020":"img/ACE-020.jpg","ACE-016":"img/ACE-016.jpg","FIL-057":"img/FIL-057.jpg","ACE-015":"img/ACE-015.jpg","FIL-056":"img/FRA-017.jpg","FIL-054":"img/FIL-054.jpg","FIL-055":"img/FIL-055.jpg","FIL-049":"img/FIL-049.jpg","FRA-001":"img/FRA-001.jpg","FRA-002":"img/FRA-002.jpg","FRA-003":"img/FRA-003.jpg","FRA-004":"img/FRA-004.jpg","FRA-006":"img/FRA-006.jpg","FRA-007":"img/FRA-007.jpg","FRA-008":"img/FRA-008.jpg","FRA-009":"img/FRA-009.jpg","FRA-010":"img/FRA-010.jpg","FRA-012":"img/FRA-012.jpg","FRA-013":"img/FRA-013.jpg","FRA-014":"img/FRA-014.jpg","FRA-015":"img/FRA-015.jpg","FRA-017":"img/FRA-017.jpg","FRA-018":"img/FRA-018.jpg","FRA-021":"img/FRA-021.jpg","FRA-023":"img/FRA-023.jpg","FRA-024":"img/FRA-024.jpg","FRA-005":"img/FIL-026.jpg","FRA-016":"img/FIL-005.jpg","FRA-020":"img/FIL-012.jpg","FRA-022":"img/FIL-008.jpg","FIL-052":"img/FIL-052.jpg","FIL-053":"img/FIL-053.jpg","FIL-050":"img/FIL-050.jpg","FIL-051":"img/FIL-051.jpg","FRA-025":"img/FIL-016.jpg","FRA-026":"img/FIL-050.jpg","ACE-013":"img/ACE-013.jpg","ACE-014":"img/ACE-014.jpg","ACE-011":"img/ACE-011.svg","ACE-012":"img/ACE-012.svg","SRV-003": "img/SRV-003.svg", "SRV-004": "img/SRV-004.svg", "SRV-002": ["img/PORT-5.jpg","img/PORT-4.jpg","img/PORT-6.jpg","img/PORT-3.jpg"], "SRV-001": "img/SRV-001.svg", "ACE-009": ["img/ACE-009.jpg","img/ACE-009b.jpg","img/ACE-009c.jpg"], "ACE-008": ["img/ACE-008.jpg","img/ACE-008b.jpg"], "ACE-007": ["img/ACE-007.jpg","img/ACE-007b.jpg"], "ACE-006": ["img/ACE-006.jpg","img/ACE-006b.jpg","img/ACE-006c.jpg"], "ACE-005": ["img/ACE-005.jpg","img/ACE-005b.jpg"], "ACE-004": "img/ACE-004.jpg", "ACE-001": "img/ACE-001.jpg", "FIL-001": "img/FIL-001.jpg", "FIL-002": "img/FIL-002.jpg", "FIL-003": "img/FIL-003.jpg", "FIL-004": "img/FIL-004.jpg", "FIL-005": "img/FIL-005.jpg", "FIL-006": "img/FIL-006.jpg", "FIL-007": "img/FIL-007.jpg", "FIL-008": "img/FIL-008.jpg", "FIL-010": "img/FIL-010.jpg", "FIL-011": "img/FIL-011.jpg", "FIL-012": "img/FIL-012.jpg", "FIL-013": "img/FIL-013.jpg", "FIL-015": "img/FIL-015.jpg", "FIL-016": "img/FIL-016.jpg", "FIL-018": "img/FIL-018.jpg", "FIL-020": "img/FIL-020.jpg", "FIL-022": "img/FIL-022.jpg", "FIL-023": "img/FIL-023.jpg", "FIL-024": "img/FIL-024.jpg", "FIL-025": "img/FIL-025.jpg", "FIL-026": "img/FIL-026.jpg", "FIL-027": "img/FIL-027.jpg", "FIL-028": "img/FIL-028.jpg", "FIL-029": "img/FIL-029.jpg", "FIL-030": "img/FIL-030.jpg", "FIL-031": "img/FIL-031.jpg", "FIL-033": "img/FIL-033.jpg", "FIL-034": "img/FIL-034.jpg", "FIL-035": "img/FIL-035.jpg", "FIL-036": "img/FIL-036.jpg", "FIL-037": "img/FIL-037.jpg", "FIL-038": "img/FIL-038.jpg", "FIL-039": "img/FIL-039.jpg", "FIL-040": "img/FIL-040.jpg", "FIL-042": "img/FIL-042.jpg", "FIL-044": "img/FIL-044.jpg", "FIL-045": "img/FIL-045.jpg", "FIL-046": "img/FIL-046.jpg"};
@@ -1165,6 +1182,7 @@ const ESTOQUE = {"ACE-015":8,"ACE-016":0,"ACE-019":100,"ACE-020":100};
 // Pedido mínimo por item: {id: unidades}. O carrinho já começa nesse número e, abaixo dele, remove o item.
 const MINQ = {"ACE-019":10,"ACE-020":10};
 for (const [id,q] of Object.entries(ESTOQUE)) if (q<=0) ESG.add(id);
+KITS.forEach(k=>{ if(Object.keys(k.rolos).some(id=>ESG.has(id))) ESG.add(k.id); });
 // fracionados são peça única: aparecem como "Vendido" em vez de "Esgotado"
 const esgTxt = f => f.cat==="Fracionados" ? "Vendido" : "Esgotado";
 // chegando: faixa laranja, dá para reservar pelo WhatsApp
@@ -1227,7 +1245,7 @@ const taxaEnt=base=>rec==="retirar"?0:entregaMOC(base);
 const payKey=()=>JSON.stringify([cart,pg,rec]);
 let pg=(()=>{ try{ return localStorage.getItem("tremd-pg")||"pix"; }catch(e){ return "pix"; } })();
 const pgTxt=(base)=>{ if(pg==="pix"||!base) return ""; const c=cartao(base,+pg); return `Cartão de crédito ${c.n}x de ${brl(c.par)} (total ${brl(c.tot)}, simulação)`; };
-function unit(f,n){ const fx=FAIXAS[f.id]; if(fx){ let u=f.preco; for(const [m,p] of fx) if(n>=m) u=p; return u; } return f.promo&&n>=f.promo.min?f.promo.preco:f.preco; }
+function unit(f,n,modo=pg){ if(f.rolos) return modo==="pix"?f.pix:f.preco; const fx=FAIXAS[f.id]; if(fx){ let u=f.preco; for(const [m,p] of fx) if(n>=m) u=p; return u; } return f.promo&&n>=f.promo.min?f.promo.preco:f.preco; }
 function setQ(id,n){ const f=BYID[id]; if(!f||ESG.has(id)) return; const mn=MINQ[id]||1; if(n>0&&n<mn) n=(cart[id]||0)>=mn?0:mn; n=Math.max(0,Math.min(n,maxq(f))); if(n) cart[id]=n; else delete cart[id]; refresh(); }
 const picked={ has:id=>id in cart };
 function stepper(f){ const n=cart[f.id]; return `<div class="qty" data-id="${f.id}"><button type="button" data-d="-1" aria-label="${n>1?"Diminuir":"Remover"} ${f.nome}">−</button><b aria-live="polite">${n}</b><button type="button" data-d="1" aria-label="Aumentar ${f.nome}"${n>=maxq(f)?" disabled":""}>+</button></div>`; }
@@ -1238,10 +1256,12 @@ const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 const SINON=f=>/prata/i.test(f.nome)?" silver cinza":"";
 
 function renderChips(){
-  const opts=[["Todos",ALL.length],["PLA",F.filter(f=>f.tipo==="PLA").length],["PETG",F.filter(f=>f.tipo==="PETG").length],["ABS",F.filter(f=>f.tipo==="ABS").length],["TPU",F.filter(f=>f.tipo==="TPU").length]].concat(CATS.slice(1).map(([c])=>[c,P.filter(f=>f.cat===c).length]));
+  const FK=F.concat(KITS), opts=[["Todos",ALL.length],["Kits",KITS.length],["PLA",FK.filter(f=>f.tipo==="PLA").length],["PETG",FK.filter(f=>f.tipo==="PETG").length],["ABS",F.filter(f=>f.tipo==="ABS").length],["TPU",F.filter(f=>f.tipo==="TPU").length]].concat(CATS.filter(([c])=>c!=="Kits"&&c!=="Filamentos").map(([c])=>[c,P.filter(f=>f.cat===c).length]));
   chips.innerHTML=opts.map(([t,n])=>`<button class="chip" type="button" data-t="${t}" aria-pressed="${t===tipo}">${t}<span class="n">${n}</span></button>`).join("");
 }
 function stage(f){
+  if (f.rolos) { const ph=id=>[].concat(IMG[id]||[]).concat(REAL[id]||[])[0]; const ims=Object.entries(f.rolos).flatMap(([id,n])=>Array(n).fill(ph(id)));
+    return `<div class="stage kitst"><span class="badge ${f.tipo.toLowerCase()}">${f.tipo}</span><span class="kit-tag">KIT</span>${ims.map(src=>`<img src="${src}" alt="Rolo ${f.tipo} do ${f.nome}" loading="lazy">`).join("")}</div>`; }
   const im=[].concat(IMG[f.id]||[]).concat([].concat(REAL[f.id]||[]).map(src=>({src,real:1}))).map(x=>typeof x==="string"?{src:x}:x);
   if (im.length===1) return `<div class="stage"><span class="badge ${f.tipo.toLowerCase()}">${f.tipo}</span><img src="${im[0].src}" alt="${f.cat==="Filamentos"?"Rolo de filamento ":""}${f.tipo} ${f.marca} ${f.nome}" loading="lazy">${im[0].real?'<span class="ilus">foto real</span>':''}</div>`;
   if (im.length>1) return `<div class="stage"><span class="badge ${f.tipo.toLowerCase()}">${f.tipo}</span><span class="swipe">${im.some(x=>x.real)?"+ fotos reais ↔":"arraste ↔"}</span><div class="slides">${im.map((x,k)=>`<figure><img src="${x.src}" alt="${x.real?"Foto real":"Foto do fabricante"} ${f.nome}" loading="lazy">${x.real?"<figcaption>Foto real</figcaption>":""}</figure>`).join("")}</div><div class="dots">${im.map((x,k)=>`<i class="${k?"":"on"}"></i>`).join("")}</div></div>`;
@@ -1261,33 +1281,35 @@ function render(){
       <div class="info">
         <div class="nm">${f.nome}</div>
         <div class="meta">${f.tipo} · ${f.marca}</div>
-        ${f.hex?`<div class="hexrow"><span class="sw" style="background:${f.hex}"></span>${f.hex}<span class="tag">${LABEL[f.acab]}</span></div>`:`<div class="desc">${f.desc||""}</div>`}
+        ${f.rolos?`<div class="hexrow">${Object.keys(f.rolos).map(id=>`<span class="sw" style="background:${BYID[id].hex}"></span>`).join("")}2 rolos de 1 kg<span class="tag">−5% no Pix</span></div>`:f.hex?`<div class="hexrow"><span class="sw" style="background:${f.hex}"></span>${f.hex}<span class="tag">${LABEL[f.acab]}</span></div>`:`<div class="desc">${f.desc||""}</div>`}
         ${f.info?`<details class="det"><summary>Ver especificações e vantagens</summary><ul>${f.info.map(t=>`<li>${t}</li>`).join("")}</ul></details>`:""}
       </div>
-      <div class="foot"><div class="price${ccTxt(f)?" pixp":""}">${f.preco==null?`<span class="comb">A combinar</span>`:`<small>R$</small>${num(f.preco)}${ccTxt(f)?'<span class="no-pix">no Pix</span>':""}`}${ccTxt(f)}${f.parc?`<span class="parc">${f.parc}</span>`:""}${ESTOQUE[f.id]>0?`<span class="parc">${ESTOQUE[f.id]} em estoque</span>`:""}</div>
+      <div class="foot"><div class="price${ccTxt(f)||f.rolos?" pixp":""}">${f.preco==null?`<span class="comb">A combinar</span>`:f.rolos?`<s class="de">${brl(f.preco)}</s><small>R$</small>${num(f.pix)}<span class="no-pix">no Pix</span>`:`<small>R$</small>${num(f.preco)}${ccTxt(f)?'<span class="no-pix">no Pix</span>':""}`}${ccTxt(f)}${f.parc?`<span class="parc">${f.parc}</span>`:""}${ESTOQUE[f.id]>0?`<span class="parc">${ESTOQUE[f.id]} em estoque</span>`:""}</div>
         ${ESG.has(f.id)?`<button class="pick" type="button" disabled>${esgTxt(f)}</button>`:picked.has(f.id)?stepper(f):`<button class="pick" type="button">${CHEG.has(f.id)?"Reservar":"Quero"}</button>`}</div>
         ${(CHEG.has(f.id)||ESG.has(f.id))&&f.cat!=="Fracionados"?`<button class="avise" type="button">Avise-me quando chegar</button>`:""}
     </article>`;
   grid.innerHTML=CATS.map(([c,h])=>{ const it=list.filter(f=>f.cat===c); return it.length?`<h2 class="sec">${c}</h2><p class="hint">${h} Toque em <b>Quero</b> para montar seu pedido.</p>${c==="Fracionados"&&!terms.length?CARR:""}<div class="grid">${it.map(card).join("")}</div>${c==="Serviços"&&!terms.length?PORTF:""}`:""; }).join("");
   empty.hidden=list.length>0;
 }
-function items(){ return ALL.filter(f=>f.id in cart).map(f=>{ const n=cart[f.id], u=unit(f,n); return {f,n,u,sub:u==null?0:u*n,off:u==null?0:(f.preco-u)*n}; }); }
-function totals(it){ return {total:it.reduce((s,x)=>s+x.sub,0), off:it.reduce((s,x)=>s+x.off,0), un:it.reduce((s,x)=>s+x.n,0), comb:it.some(x=>x.u==null)}; }
+function items(modo=pg){ return ALL.filter(f=>f.id in cart).map(f=>{ const n=cart[f.id], u=unit(f,n,modo); return {f,n,u,sub:u==null?0:u*n,off:u==null?0:(f.preco-u)*n}; }); }
+function totals(it){ return {total:it.reduce((s,x)=>s+x.sub,0), off:it.reduce((s,x)=>s+x.off,0), un:it.reduce((s,x)=>s+x.n,0), comb:it.some(x=>x.u==null), kit:it.reduce((s,x)=>s+(x.f.rolos?x.sub:0),0)}; }
+// base do cartão: kits pelo valor cheio (os 5% do kit são só no Pix)
+const cardBase=()=>totals(items("1")).total;
 function qtd(it){ const n=it.reduce((s,x)=>s+x.n,0), r=it.every(x=>x.f.cat==="Filamentos"||x.f.cat==="Fracionados"); return r?`${n} rolo${n>1?"s":""}`:`${n} ${n>1?"itens":"item"}`; }
 const label=f=>`${norm(f.nome).startsWith(norm(f.tipo))?"":f.tipo+" "}${f.nome} (${f.marca})`;
 function message(){
   const it=items();
   if(!it.length) return "Olá! Vi o catálogo da TremD e quero saber mais.";
   const t=totals(it);
-  return "Olá! Vi o catálogo da TremD e quero:\n"+it.map(({f,n,u,sub,off})=>`• ${n}x ${label(f)} - ${u==null?"valor a combinar":n>1?`${brl(u)} cada = ${brl(sub)}`:brl(u)}${off?" (promoção)":""}${CHEG.has(f.id)?" [reserva, chegando]":""}${f.pede?"\n   "+f.pede:""}`).join("\n")
-    +`\n\nTotal: ${brl(t.total)}${t.comb?" + itens a combinar":""} (${qtd(it)})`+(t.off?`\nDesconto por quantidade: ${brl(t.off)}`:"")
+  return "Olá! Vi o catálogo da TremD e quero:\n"+it.map(({f,n,u,sub,off})=>`• ${n}x ${label(f)} - ${u==null?"valor a combinar":n>1?`${brl(u)} cada = ${brl(sub)}`:brl(u)}${off?f.rolos?" (kit, 5% off no Pix)":" (promoção)":""}${CHEG.has(f.id)?" [reserva, chegando]":""}${f.pede?"\n   "+f.pede:""}`).join("\n")
+    +`\n\nTotal: ${brl(t.total)}${t.comb?" + itens a combinar":""} (${qtd(it)})`+(t.off?`\nDescontos (kits e quantidade): ${brl(t.off)}`:"")
     +`\nPagamento: ${pg==="pix"||!t.total?"Pix":payLink&&payLink.key===payKey()?`Cartão de crédito ${pg}x, link gerado no site (pedido ${payLink.ref}): ${payLink.url}\nRecebimento: ${rec==="retirar"?"vou retirar na TremD":"entrega em Montes Claros"}`:pgTxt(t.total)+". Pode mandar o link de pagamento?"}`;
 }
-function cond(total){ return `${total>=250?"Frete grátis em Montes Claros – MG! ":"Entrega em Montes Claros – MG: R$ 10, grátis acima de R$ 250. "}${total>=200?"Pix com 5% off.":""}`; }
+function cond(total,kit=0){ return `${total>=250?"Frete grátis em Montes Claros – MG! ":"Entrega em Montes Claros – MG: R$ 10, grátis acima de R$ 250. "}${total-kit>=200?"Pix com 5% off.":""}`; }
 function updateBar(){
   const it=items(), t=totals(it);
   $("sum").innerHTML = it.length
-    ? `${qtd(it)} · <span>${brl(t.total)}</span>${t.off?` <em style="font-style:normal;color:#8fd19e;font-size:12px">(−${brl(t.off)})</em>`:""}<small>${cond(t.total)}</small>${t.total?`<button type="button" class="sim" id="sim">💳 ou ${CARTAO.max}x de ${brl(cartao(t.total,CARTAO.max).par)} no cartão · <u>simular parcelas</u></button>`:""}`
+    ? `${qtd(it)} · <span>${brl(t.total)}</span>${t.off?` <em style="font-style:normal;color:#8fd19e;font-size:12px">(−${brl(t.off)})</em>`:""}<small>${cond(t.total,t.kit)}</small>${t.total?`<button type="button" class="sim" id="sim">💳 ou ${CARTAO.max}x de ${brl(cartao(cardBase(),CARTAO.max).par)} no cartão · <u>simular parcelas</u></button>`:""}`
     : `Nenhum item escolhido<small>Toque em Quero nos produtos que você quer</small>`;
   $("open-cart").hidden=!it.length;
   $("cart-n").hidden=!t.un; $("cart-n").textContent=t.un; $("cart-top").setAttribute("aria-label",t.un?`Abrir carrinho, ${t.un} ${t.un>1?"itens":"item"}`:"Abrir carrinho");
@@ -1308,8 +1330,8 @@ function renderCart(){
       <div class="row">${stepper(f)}<button class="cart-rm" type="button" data-rm="${f.id}">Excluir</button></div>
     </div>`).join("") : `<p class="cart-empty">Seu pedido está vazio.<br>Toque em <b>Quero</b> nos produtos.</p>`;
   $("cart-f").hidden=!it.length;
-  renderPg(t.total);
-  $("cart-tot").innerHTML = it.length ? `${t.off?`<div class="ln"><span>Subtotal</span><span>${brl(t.total+t.off)}</span></div><div class="ln dsc"><span>Desconto por quantidade</span><span>−${brl(t.off)}</span></div>`:""}<div class="ln tot"><span>Total (${qtd(it)})</span><span>${brl(t.total)}${t.comb?" + a combinar":""}</span></div><small>${cond(t.total)} O WhatsApp abre com o pedido pronto, é só tocar em enviar.</small>` : "";
+  renderPg(cardBase());
+  $("cart-tot").innerHTML = it.length ? `${t.off?`<div class="ln"><span>Subtotal</span><span>${brl(t.total+t.off)}</span></div><div class="ln dsc"><span>Descontos (kits e quantidade)</span><span>−${brl(t.off)}</span></div>`:""}<div class="ln tot"><span>Total (${qtd(it)})</span><span>${brl(t.total)}${t.comb?" + a combinar":""}</span></div><small>${cond(t.total,t.kit)} O WhatsApp abre com o pedido pronto, é só tocar em enviar.</small>` : "";
 }
 function renderPg(base){
   if(!base){ $("cc").hidden=true; return; } $("cc").hidden=false;
@@ -1334,7 +1356,7 @@ function renderPay(base){
 }
 const payTxt=c=>`Pagar agora: ${c.n}x de ${brl(c.par)}${rec==="retirar"?"":" com entrega"}`;
 async function gerarLink(){
-  const b=$("pay-go"), base=totals(items()).total, ent=taxaEnt(base), c=cartao(base+ent,+pg), key=payKey();
+  const b=$("pay-go"), base=cardBase(), ent=taxaEnt(base), c=cartao(base+ent,+pg), key=payKey();
   b.disabled=true; b.textContent="Gerando link…"; $("pay-err").textContent="";
   try{
     const r=await fetch(PAGAMENTO_URL.replace(/\/$/,"")+"/link",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({itens:Object.entries(cart).map(([id,q])=>({id,q})),parcelas:+pg,entrega:rec!=="retirar",total:c.tot})});
