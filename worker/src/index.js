@@ -15,8 +15,8 @@ export function cartao(base, n) {
   const tot = Math.ceil((liq + CARTAO.fixa) / (1 - CARTAO.taxa(n) / 100) * 100) / 100, par = Math.ceil(tot / n * 100) / 100;
   return { n, par, tot: Math.round(par * n * 100) / 100 };
 }
-// Entrega em Montes Claros: R$ 10, grátis a partir de R$ 300 (igual ao site)
-export const entrega = total => total >= 300 ? 0 : 10;
+// Entrega em Montes Claros: R$ 10, grátis a partir de R$ 250 (igual ao site)
+export const entrega = total => total >= 250 ? 0 : 10;
 
 const SITE = "https://tremd3d.com.br/";
 const ORIGENS = ["https://tremd3d.com.br", "https://www.tremd3d.com.br"];
