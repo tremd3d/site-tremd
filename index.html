@@ -1187,6 +1187,12 @@ const KITS = [
   ["KIT-004","PETG","Masterprint","Kit 2 Pretos","#1C1C1C","solido",180,{"FIL-016":2}],
   ["KIT-005","PETG","Masterprint","Kit 2 Brancos","#FFFFFF","solido",180,{"FIL-013":2}],
   ["KIT-006","PETG","Masterprint","Kit 1 Branco + 1 Preto","#FFFFFF","solido",180,{"FIL-013":1,"FIL-016":1}],
+  ["KIT-007","PLA","XD3D","Kit 2 Pretos","#1C1C1C","solido",180,{"FIL-071":2}],
+  ["KIT-008","PLA","Creality","Kit 2 Pretos Hyper (alta velocidade)","#1C1C1C","solido",210,{"FIL-063":2}],
+  ["KIT-009","PLA","Creality","Kit 2 Brancos Fosco Soleyin Ultra","#F4F4F0","fosco",200,{"FIL-065":2}],
+  ["KIT-010","PLA","Creality","Kit 1 Branco Fosco + 1 Preto Hyper","#F4F4F0","solido",205,{"FIL-065":1,"FIL-063":1}],
+  ["KIT-011","PETG","Hexa","Kit 2 Brancos","#FFFFFF","solido",170,{"FIL-014":2}],
+  ["KIT-012","PETG","Print Pulse","Kit 2 Brancos","#F2F2F2","solido",170,{"FIL-072":2}],
 ].map(([id,tipo,marca,nome,hex,acab,preco,rolos])=>({id,cat:"Kits",un:"kit",tipo,marca,nome,hex,acab,preco,rolos,pix:Math.floor(preco*KIT_PIX)}));
 const ALL = F.concat(P).concat(KITS);
 const CARR = `<details class="carr"><summary>Peso dos carretéis (tara)</summary><p class="hint">O peso na balança inclui o carretel vazio e o plástico com sílica. A gente desconta essa tara para chegar ao peso do filamento.</p><div class="carr-g"><figure><img src="img/TARA-masterprint-165g.jpg" alt="Masterprint (etiqueta)" loading="lazy"><figcaption>Masterprint (etiqueta)<b>165 g</b></figcaption></figure><figure><img src="img/TARA-preto-furadinho-165g.jpg" alt="Preto furadinho" loading="lazy"><figcaption>Preto furadinho<b>165 g</b></figcaption></figure><figure><img src="img/TARA-preto-raios-124g.jpg" alt="Preto de raios" loading="lazy"><figcaption>Preto de raios<b>124 g</b></figcaption></figure><figure><img src="img/TARA-preto-liso-4janelas-148g.jpg" alt="Preto liso, 4 janelas" loading="lazy"><figcaption>Preto liso, 4 janelas<b>148 g</b></figcaption></figure><figure><img src="img/TARA-azul-furadinho-179g.jpg" alt="Azul-marinho furadinho" loading="lazy"><figcaption>Azul-marinho furadinho<b>179 g</b></figcaption></figure><figure><img src="img/TARA-plastico-silica-26g.jpg" alt="Plástico + sílica" loading="lazy"><figcaption>Plástico + sílica<b>26 g</b></figcaption></figure></div></details>`;
@@ -1205,12 +1211,16 @@ const ESTOQUE = {"FIL-001":1,"FIL-002":1,"FIL-003":1,"FIL-004":1,"FIL-005":1,"FI
 // Pedido mínimo por item: {id: unidades}. O carrinho já começa nesse número e, abaixo dele, remove o item.
 const MINQ = {"ACE-019":10,"ACE-020":10};
 for (const [id,q] of Object.entries(ESTOQUE)) if (q<=0) ESG.add(id);
-KITS.forEach(k=>{ if(Object.keys(k.rolos).some(id=>ESG.has(id))) ESG.add(k.id); });
+KITS.forEach(k=>{ if(Object.entries(k.rolos).some(([id,n])=>ESG.has(id)||(id in ESTOQUE&&ESTOQUE[id]<n))) ESG.add(k.id); });
 // fracionados são peça única: aparecem como "Vendido" em vez de "Esgotado"
 const esgTxt = f => f.cat==="Fracionados" ? "Vendido" : "Esgotado";
 // chegando: faixa laranja, dá para reservar pelo WhatsApp
 // chegando: previsão = 1º dia do prazo do vendedor + 1 dia (regra do Thiago, 18/12). "" = sem data
 const CHEG_ATE = {"FIL-054":"19/12","FIL-068":"19/12","FIL-069":"20/12","FIL-062":"21/12","FIL-070":"22/12","FIL-067":"23/12","FIL-066":"27/12","FIL-004":"28/12","FIL-063":"28/12","FIL-065":"28/12","FIL-064":"","FIL-071":"","FIL-072":"","FIL-073":""};
+// kit segue o rolo: se algum rolo está chegando, o kit também (vale a previsão mais tardia; sem data se algum rolo não tiver)
+KITS.forEach(k=>{ const ch=Object.keys(k.rolos).filter(id=>id in CHEG_ATE); if(!ch.length) return;
+  const ds=ch.map(id=>CHEG_ATE[id]); const dm=d=>{const [a,b]=d.split("/").map(Number); return (b<12?b+12:b)*100+a;};
+  CHEG_ATE[k.id]=ds.includes("")?"":ds.reduce((a,b)=>dm(b)>dm(a)?b:a); });
 const CHEG = new Set(Object.keys(CHEG_ATE));
 const NOVO = new Set(["FRA-004","FRA-011","FRA-018"]);
 // rolos em uso: peso muda, cliente confirma no WhatsApp
@@ -1251,7 +1261,7 @@ try { tipo = localStorage.getItem("tremd-tipo") || "Todos";
 const BYID=Object.fromEntries(ALL.map(f=>[f.id,f]));
 for (const id of Object.keys(cart)) { const n=Math.floor(+cart[id]); if (!BYID[id]||ESG.has(id)||!(n>0)) delete cart[id]; else cart[id]=Math.min(Math.max(n,MINQ[id]||1),maxq(BYID[id])); }
 // rolo fracionado é peça única
-function maxq(f){ return f.id in ESTOQUE ? Math.max(0,ESTOQUE[f.id]) : f.cat==="Fracionados"?1:99; }
+function maxq(f){ if(f.rolos) return Math.min(99,...Object.entries(f.rolos).map(([id,n])=>id in ESTOQUE?Math.floor(Math.max(0,ESTOQUE[id])/n):99)); return f.id in ESTOQUE ? Math.max(0,ESTOQUE[f.id]) : f.cat==="Fracionados"?1:99; }
 // Cartão (link de pagamento Asaas): o cliente paga as taxas. Edite só aqui.
 // taxa = % por faixa de parcelas; fixa = R$ por cobrança; antecip = % ao mês da antecipação (Thiago sempre antecipa e repassa; 0 = não antecipa).
 // Antecipação: cada parcela k chega em ~k meses, então o custo médio é antecip × (n+1)/2 meses.
