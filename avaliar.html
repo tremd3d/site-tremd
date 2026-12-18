@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Avalie sua compra | TremD Impressões 3D</title>
-<meta name="description" content="Conte como foi sua compra na TremD Impressões 3D. São 7 perguntas rápidas e leva cerca de 1 minuto.">
+<meta name="description" content="Conte como foi sua compra na TremD Impressões 3D. São 8 perguntas rápidas e leva cerca de 1 minuto.">
 <link rel="canonical" href="https://tremd3d.com.br/avaliar.html">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f7931e">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="TremD Impressões 3D">
 <meta property="og:title" content="Como foi sua compra na TremD? Avalie em 1 minuto">
-<meta property="og:description" content="7 perguntas rápidas sobre atendimento, preço, qualidade e entrega. Sua opinião ajuda a TremD a melhorar.">
+<meta property="og:description" content="8 perguntas rápidas sobre atendimento, preço, qualidade e entrega. Sua opinião ajuda a TremD a melhorar.">
 <meta property="og:url" content="https://tremd3d.com.br/avaliar.html">
 <meta property="og:image" content="https://tremd3d.com.br/img/PRT-001.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23f7931e'%3ETD%3C/text%3E%3C/svg%3E">
@@ -261,15 +261,29 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
   <div class="wrap">
     <div class="kick">Sua opinião</div>
     <h1>Como foi sua compra na TremD?</h1>
-    <p>São 7 perguntas rápidas, leva cerca de 1 minuto. Pode ser sincero: é assim que a gente melhora.</p>
+    <p>São 8 perguntas rápidas, leva cerca de 1 minuto. Pode ser sincero: é assim que a gente melhora.</p>
     <p class="gift"><b>Ganhe 5% de desconto na próxima compra.</b> Vale para qualquer avaliação, boa ou ruim. O desconto fica ligado ao seu e-mail.</p>
   </div>
 </section>
 
 <main class="wrap">
 <form id="av" novalidate>
+  <fieldset class="q" data-req="comprou">
+    <legend><span class="n">1</span><span>O que você comprou na TremD?<span class="opt">Pode marcar mais de um.</span></span></legend>
+    <div class="chips">
+      <label><input type="checkbox" name="comprou" value="Filamento"><span>Filamento</span></label>
+      <label><input type="checkbox" name="comprou" value="Peça impressa em 3D"><span>Peça impressa em 3D</span></label>
+      <label><input type="checkbox" name="comprou" value="Serviço"><span>Serviço (modelagem, conserto…)</span></label>
+      <label><input type="checkbox" name="comprou" value="Acessório"><span>Acessório para impressora</span></label>
+      <label><input type="checkbox" name="comprou" value="Tintas e pintura"><span>Tintas e pintura</span></label>
+      <label><input type="checkbox" name="comprou" value="Papelaria"><span>Papelaria</span></label>
+      <label><input type="checkbox" name="comprou" value="Outro"><span>Outro</span></label>
+    </div>
+    <div class="field" style="margin-top:12px"><label for="comprou-qual">Qual produto ou peça? <span style="font-weight:400;color:var(--muted)">(opcional)</span></label><input type="text" id="comprou-qual" name="comprou_qual" maxlength="120" placeholder="Ex.: 2 rolos PLA preto, chaveiros personalizados"></div>
+  </fieldset>
+
   <fieldset class="q" data-req="origem">
-    <legend><span class="n">1</span><span>Onde você conheceu a TremD?</span></legend>
+    <legend><span class="n">2</span><span>Onde você conheceu a TremD?</span></legend>
     <div class="chips">
       <label><input type="radio" name="origem" value="Instagram"><span>Instagram</span></label>
       <label><input type="radio" name="origem" value="Indicação"><span>Indicação</span></label>
@@ -282,12 +296,12 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
   </fieldset>
 
   <fieldset class="q" data-req="atendimento">
-    <legend><span class="n">2</span><span>Como foi a experiência de compra e o atendimento?</span></legend>
+    <legend><span class="n">3</span><span>Como foi a experiência de compra e o atendimento?</span></legend>
     <div class="scale"><label><input type="radio" name="atendimento" value="1"><span>1<small>Muito ruim</small></span></label><label><input type="radio" name="atendimento" value="2"><span>2<small>Ruim</small></span></label><label><input type="radio" name="atendimento" value="3"><span>3<small>Ok</small></span></label><label><input type="radio" name="atendimento" value="4"><span>4<small>Bom</small></span></label><label><input type="radio" name="atendimento" value="5"><span>5<small>Excelente</small></span></label></div>
   </fieldset>
 
   <fieldset class="q" data-req="preco">
-    <legend><span class="n">3</span><span>O que achou do preço?</span></legend>
+    <legend><span class="n">4</span><span>O que achou do preço?</span></legend>
     <div class="chips">
       <label><input type="radio" name="preco" value="Barato"><span>Barato</span></label>
       <label><input type="radio" name="preco" value="Justo"><span>Justo</span></label>
@@ -296,12 +310,12 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
   </fieldset>
 
   <fieldset class="q" data-req="qualidade">
-    <legend><span class="n">4</span><span>Qualidade do produto e da entrega</span></legend>
+    <legend><span class="n">5</span><span>Qualidade do produto ou serviço e da entrega</span></legend>
     <div class="scale"><label><input type="radio" name="qualidade" value="1"><span>1<small>Muito ruim</small></span></label><label><input type="radio" name="qualidade" value="2"><span>2<small>Ruim</small></span></label><label><input type="radio" name="qualidade" value="3"><span>3<small>Ok</small></span></label><label><input type="radio" name="qualidade" value="4"><span>4<small>Bom</small></span></label><label><input type="radio" name="qualidade" value="5"><span>5<small>Excelente</small></span></label></div>
   </fieldset>
 
   <fieldset class="q" data-req="usou_site">
-    <legend><span class="n">5</span><span>Você usou nosso site para ver ou pedir?</span></legend>
+    <legend><span class="n">6</span><span>Você usou nosso site para ver ou pedir?</span></legend>
     <div class="chips">
       <label><input type="radio" name="usou_site" value="Sim"><span>Sim</span></label>
       <label><input type="radio" name="usou_site" value="Não"><span>Não</span></label>
@@ -313,7 +327,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
   </fieldset>
 
   <fieldset class="q" data-req="nota">
-    <legend><span class="n">6</span><span>Nota geral para a TremD</span></legend>
+    <legend><span class="n">7</span><span>Nota geral para a TremD</span></legend>
     <div class="stars-in" role="radiogroup" aria-label="Nota geral de 1 a 5 estrelas">
       <input type="radio" name="nota" id="n5" value="5"><label for="n5" title="5 estrelas">★</label>
       <input type="radio" name="nota" id="n4" value="4"><label for="n4" title="4 estrelas">★</label>
@@ -325,7 +339,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
   </fieldset>
 
   <fieldset class="q">
-    <legend><span class="n">7</span><span>Comentário ou sugestão<span class="opt">Opcional. Conte o que gostou, o que pode melhorar ou o que você queria encontrar na TremD.</span></span></legend>
+    <legend><span class="n">8</span><span>Comentário ou sugestão<span class="opt">Opcional. Conte o que gostou, o que pode melhorar ou o que você queria encontrar na TremD.</span></span></legend>
     <textarea name="comentario" id="comentario" maxlength="800" placeholder="Escreva aqui…"></textarea>
   </fieldset>
 
@@ -369,6 +383,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
   // Fora do site oficial (prévia, teste local) nada é enviado.
   const REAL = /(^|\.)tremd3d\.com\.br$/.test(location.hostname);
   const form = $("av");
+  const marcados = n => [...form.querySelectorAll(`input[name="${n}"]:checked`)].map(i => i.value);
   const val = n => (form.querySelector(`input[name="${n}"]:checked`) || {}).value || "";
   const STAR = ["", "Poxa, que pena. Conta o que deu errado?", "Dá para melhorar. O que faltou?", "Ok. O que faria virar 5?", "Que bom! Valeu!", "Uau, obrigado demais!"];
 
@@ -379,10 +394,10 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
   }
 
   function faltando() {
-    const req = ["origem", "atendimento", "preco", "qualidade", "usou_site", "nota"];
+    const req = ["comprou", "origem", "atendimento", "preco", "qualidade", "usou_site", "nota"];
     if (val("usou_site") === "Sim") req.push("site_facil");
     const em = $("email"); if (!em.value.trim() || !em.checkValidity()) req.push("email");
-    return req.filter(n => n === "email" || !val(n));
+    return req.filter(n => n === "email" || !(n === "comprou" ? marcados("comprou").length : val(n)));
   }
 
   const limpa = box => { box.classList.remove("err"); box.querySelector(":scope > .msg")?.remove(); };
@@ -427,6 +442,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
       _template: "table",
       _captcha: "false",
       _replyto: email,
+      "O que comprou": marcados("comprou").join(", ") + ($("comprou-qual").value.trim() ? ` (${$("comprou-qual").value.trim()})` : ""),
       "Onde conheceu": origem,
       "Compra e atendimento (1 a 5)": val("atendimento"),
       "Preço": val("preco"),
