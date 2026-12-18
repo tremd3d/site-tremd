@@ -111,7 +111,10 @@ textarea { min-height: 110px; resize: vertical; }
 .done .big { font-size: 54px; line-height: 1; }
 .done h2 { font: 900 26px var(--display); margin: 10px 0 6px; }
 .done p { color: var(--muted); margin: 0 auto 16px; max-width: 460px; }
-.done .cupom { background: var(--orange-soft); color: var(--ink); border-radius: 12px; padding: 10px 14px; }
+.done .cupom { background: var(--orange-soft); color: var(--ink); border: 2px dashed var(--orange); border-radius: 14px; padding: 14px 16px; margin: 0 auto 16px; max-width: 460px; display: grid; gap: 6px; }
+.done .cupom .c-tit { font: 800 17px/1.3 var(--display); }
+.done .cupom .c-em { font-size: 14px; overflow-wrap: anywhere; }
+.done .cupom small { color: var(--muted); font-size: 12.5px; }
 .done .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .done .pill { font-size: 14px; padding: 10px 16px; }
 .done .pill.dark { background: var(--ink); color: #fff; }
@@ -259,7 +262,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
     <div class="kick">Sua opinião</div>
     <h1>Como foi sua compra na TremD?</h1>
     <p>São 7 perguntas rápidas, leva cerca de 1 minuto. Pode ser sincero: é assim que a gente melhora.</p>
-    <p class="gift"><b>Ganhe 5% de desconto na próxima compra.</b> Vale para qualquer avaliação, boa ou ruim. O cupom chega no seu e-mail.</p>
+    <p class="gift"><b>Ganhe 5% de desconto na próxima compra.</b> Vale para qualquer avaliação, boa ou ruim. O desconto fica ligado ao seu e-mail.</p>
   </div>
 </section>
 
@@ -329,7 +332,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
   <fieldset class="q">
     <legend><span class="n">✓</span><span>Para terminar</span></legend>
     <div class="field"><label for="apelido">Seu nome ou apelido</label><input type="text" id="apelido" name="apelido" maxlength="40" autocomplete="given-name" placeholder="Ex.: Ana, Zé da oficina"><small>É assim que você aparece se o comentário for publicado.</small></div>
-    <div class="field" data-req="email"><label for="email">Seu e-mail <span style="font-weight:400;color:var(--muted)">(para receber os 5%)</span></label><input type="email" id="email" name="email" maxlength="120" autocomplete="email" placeholder="seu@email.com"><small>Nunca aparece no site. O cupom de 5% chega nele.</small></div>
+    <div class="field" data-req="email"><label for="email">Seu e-mail <span style="font-weight:400;color:var(--muted)">(para garantir os 5%)</span></label><input type="email" id="email" name="email" maxlength="120" autocomplete="email" placeholder="seu@email.com"><small>Nunca aparece no site. É por ele que a TremD confere o seu desconto.</small></div>
     <label class="ck"><input type="checkbox" id="autoriza" name="autoriza"><span>Autorizo a TremD a publicar no site meu comentário, com meu apelido e a nota que dei.</span></label>
     <p class="priv">Sem marcar, sua avaliação conta na média do site, mas o comentário não é publicado.</p>
   </fieldset>
@@ -345,7 +348,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
   <div class="big">🧡</div>
   <h2>Obrigado pela avaliação!</h2>
   <p id="done-txt">Sua opinião chegou para a TremD. Ela ajuda a gente a melhorar e a escolher os próximos produtos.</p>
-  <p class="cupom">🎁 <b>Seus 5% de desconto</b> chegam no seu e-mail em instantes. Na próxima compra, é só avisar no WhatsApp que avaliou.</p>
+  <div class="cupom"><div class="c-tit">🎁 Você ganhou <b>5% de desconto</b> na próxima compra</div><div class="c-em">Cupom ligado ao e-mail <b id="cupom-em"></b></div><small>Na próxima compra, avise no WhatsApp que avaliou e informe este e-mail. Se quiser, tire um print desta tela. Vale para uma compra.</small></div>
   <div class="row">
     <a class="pill dark" href="./#produtos">Ver o catálogo</a>
     <a class="pill wa" href="https://wa.me/5538999811981" target="_blank" rel="noopener">Falar no WhatsApp</a>
@@ -361,21 +364,19 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  // Mesmo endereço do "Avise-me". Envio normal (não AJAX): só assim o FormSubmit manda o e-mail automático do cupom.
-  const ENVIO_URL = "https://formsubmit.co/tremd.impressoes3d@gmail.com";
-  const AUTORESPOSTA = "Obrigado por avaliar a TremD Impressões 3D! Como agradecimento, você ganhou 5% de desconto na sua próxima compra. Para usar, é só avisar no WhatsApp (38) 99981-1981 que avaliou e informar este e-mail. Vale para uma compra. Abaixo vai uma cópia do que você respondeu.";
+  // Mesmo endereço do "Avise-me" (FormSubmit AJAX, sem tela de robô). Thiago decidiu (18/12): sem e-mail automático; o cupom aparece na tela final.
+  const ENVIO_URL = "https://formsubmit.co/ajax/tremd.impressoes3d@gmail.com";
   // Fora do site oficial (prévia, teste local) nada é enviado.
   const REAL = /(^|\.)tremd3d\.com\.br$/.test(location.hostname);
   const form = $("av");
   const val = n => (form.querySelector(`input[name="${n}"]:checked`) || {}).value || "";
   const STAR = ["", "Poxa, que pena. Conta o que deu errado?", "Dá para melhorar. O que faltou?", "Ok. O que faria virar 5?", "Que bom! Valeu!", "Uau, obrigado demais!"];
 
-  function obrigado(nota) {
+  function obrigado(nota, email) {
+    if (email) $("cupom-em").textContent = email; else $("cupom-em").closest(".c-em").hidden = true;
     if (nota && nota <= 3) $("done-txt").textContent = "Sua opinião chegou para a TremD. Obrigado pela sinceridade: vamos olhar com carinho o que você contou. Se quiser resolver algo agora, chama no WhatsApp.";
     form.hidden = true; $("done").hidden = false; $("done").focus(); window.scrollTo({ top: 0 });
   }
-  const volta = new URLSearchParams(location.search).get("obrigado");
-  if (volta) obrigado(+volta);
 
   function faltando() {
     const req = ["origem", "atendimento", "preco", "qualidade", "usou_site", "nota"];
@@ -424,8 +425,8 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
     const dados = {
       _subject: `Avaliação ${"★".repeat(nota)}${"☆".repeat(5 - nota)} de ${apelido}${autoriza && comentario ? " (pode publicar)" : ""}`,
       _template: "table",
-      _next: `${location.origin}${location.pathname}?obrigado=${nota}`,
-      _autoresponse: AUTORESPOSTA,
+      _captcha: "false",
+      _replyto: email,
       "Onde conheceu": origem,
       "Compra e atendimento (1 a 5)": val("atendimento"),
       "Preço": val("preco"),
@@ -440,19 +441,21 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
     };
     const go = $("go"), st = $("st");
     go.disabled = true; st.className = "st"; st.textContent = "Enviando…";
-    if (REAL) {
-      // O FormSubmit mostra uma tela "não sou um robô" e depois volta para cá com ?obrigado=nota.
-      const f = document.createElement("form"); f.method = "POST"; f.action = ENVIO_URL; f.hidden = true;
-      Object.entries(dados).forEach(([k, v]) => { const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; f.appendChild(i); });
-      document.body.appendChild(f); f.submit();
-      setTimeout(() => { go.disabled = false; st.className = "st bad"; st.innerHTML = `Se nada aconteceu, tente de novo ou mande pelo <a href="https://wa.me/5538999811981?text=${encodeURIComponent("Olá! Quero deixar minha avaliação da TremD: nota " + nota + " de 5. " + comentario)}" target="_blank" rel="noopener">WhatsApp</a>.`; }, 15000);
+    try {
+      if (REAL) {
+        const r = await fetch(ENVIO_URL, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(dados) });
+        if (!r.ok) throw 0;
+      } else {
+        await new Promise(r => setTimeout(r, 500));
+        $("prev-pre").textContent = Object.entries(dados).filter(([k]) => !k.startsWith("_") || k === "_subject").map(([k, v]) => `${k === "_subject" ? "Assunto" : k}: ${v}`).join("\n");
+        $("prev").hidden = false;
+      }
+    } catch {
+      go.disabled = false; st.className = "st bad";
+      st.innerHTML = `Não deu para enviar agora. Tente de novo ou mande pelo <a href="https://wa.me/5538999811981?text=${encodeURIComponent("Olá! Quero deixar minha avaliação da TremD: nota " + nota + " de 5. " + comentario)}" target="_blank" rel="noopener">WhatsApp</a>.`;
       return;
     }
-    await new Promise(r => setTimeout(r, 500));
-    $("prev-pre").textContent = Object.entries(dados).filter(([k]) => !k.startsWith("_") || k === "_subject").map(([k, v]) => `${k === "_subject" ? "Assunto" : k}: ${v}`).join("\n")
-      + `\n\n— E-mail automático que o cliente recebe em ${email} —\n${AUTORESPOSTA}`;
-    $("prev").hidden = false;
-    obrigado(nota);
+    obrigado(nota, email);
   });
 })();
 </script>
