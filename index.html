@@ -90,6 +90,16 @@ main .wrap { padding-block: 24px 140px; }
 .dots { position: absolute; bottom: 8px; right: 8px; display: flex; gap: 4px; z-index: 2; }
 .dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(0,0,0,.25); }
 .dots i.on { background: var(--orange); }
+.gnav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); background: rgba(255,255,255,.92); color: var(--ink); font: 700 22px/1 var(--display); display: none; place-items: center; padding: 0 0 3px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.15); opacity: 0; transition: opacity .15s; }
+.gnav.prev { left: 6px; } .gnav.next { right: 6px; }
+.gnav:hover { background: var(--orange); }
+@media (hover: hover) and (pointer: fine) {
+  .gnav { display: grid; }
+  .stage:hover .gnav, .pr-img:hover .gnav, .gnav:focus-visible, .slides:focus-visible ~ .gnav { opacity: 1; }
+  .dots { gap: 2px; }
+  .dots i { cursor: pointer; width: 9px; height: 9px; border: 3px solid transparent; background-clip: padding-box; box-sizing: content-box; }
+}
+.slides:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
 .swipe { position: absolute; top: 8px; right: 8px; font-size: 10px; color: var(--muted); background: rgba(255,255,255,.9); padding: 1px 6px; border-radius: 4px; z-index: 2; }
 .stage.draw { background: linear-gradient(180deg, #f3f1ed, #ebe8e2); }
 .badge { position: absolute; top: 8px; left: 8px; font: 800 11px var(--display); letter-spacing: .08em; background: var(--ink); color: #fff; padding: 3px 8px; border-radius: 6px; z-index: 2; }
@@ -774,7 +784,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
 </section>
 
 <section class="promo wrap" aria-labelledby="promo-t">
-  <div class="pr-img"><span class="flag">Seminova</span><div class="slides" id="prslides"><figure class="vid"><video src="img/PRT-video.mp4" poster="img/PRT-002.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Flashforge AD5X imprimindo"></video><figcaption>Vídeo real</figcaption></figure><figure><img src="img/PRT-001.jpg" alt="Impressora 3D Flashforge AD5X com kit de fechamento amarelo" loading="lazy"></figure><figure><img src="img/PRT-002.jpg" alt="Flashforge AD5X imprimindo" loading="lazy"></figure></div><div class="dots" id="prdots"><i class="on"></i><i></i><i></i></div><span class="swipe">arraste ↔</span></div>
+  <div class="pr-img"><span class="flag">Seminova</span><div class="slides" id="prslides" tabindex="0" aria-label="Fotos da impressora"><figure class="vid"><video src="img/PRT-video.mp4" poster="img/PRT-002.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Flashforge AD5X imprimindo"></video><figcaption>Vídeo real</figcaption></figure><figure><img src="img/PRT-001.jpg" alt="Impressora 3D Flashforge AD5X com kit de fechamento amarelo" loading="lazy"></figure><figure><img src="img/PRT-002.jpg" alt="Flashforge AD5X imprimindo" loading="lazy"></figure></div><div class="dots" id="prdots"><i class="on"></i><i></i><i></i></div><span class="swipe">arraste ↔</span><button class="gnav prev" type="button" aria-label="Foto anterior">‹</button><button class="gnav next" type="button" aria-label="Próxima foto">›</button></div>
   <div class="pr-txt">
     <span class="kick">Oportunidade · impressora à venda</span>
     <h2 id="promo-t">Flashforge AD5X multicolor com só 2 meses de uso</h2>
@@ -1332,7 +1342,7 @@ function stage(f){
     return `<div class="stage kitst"><span class="badge ${f.tipo.toLowerCase()}">${f.tipo}</span><span class="kit-tag">KIT</span>${ims.map(src=>`<img src="${src}" alt="Rolo ${f.tipo} do ${f.nome}" loading="lazy">`).join("")}</div>`; }
   const im=[].concat(IMG[f.id]||[]).concat([].concat(REAL[f.id]||[]).map(src=>({src,real:1}))).map(x=>typeof x==="string"?{src:x}:x);
   if (im.length===1) return `<div class="stage"><span class="badge ${f.tipo.toLowerCase()}">${f.tipo}</span><img src="${im[0].src}" alt="${f.cat==="Filamentos"?"Rolo de filamento ":""}${f.tipo} ${f.marca} ${f.nome}" loading="lazy">${im[0].real?'<span class="ilus">foto real</span>':''}</div>`;
-  if (im.length>1) return `<div class="stage"><span class="badge ${f.tipo.toLowerCase()}">${f.tipo}</span><span class="swipe">${im.some(x=>x.real)?"+ fotos reais ↔":"arraste ↔"}</span><div class="slides">${im.map((x,k)=>`<figure><img src="${x.src}" alt="${x.real?"Foto real":"Foto do fabricante"} ${f.nome}" loading="lazy">${x.real?"<figcaption>Foto real</figcaption>":""}</figure>`).join("")}</div><div class="dots">${im.map((x,k)=>`<i class="${k?"":"on"}"></i>`).join("")}</div></div>`;
+  if (im.length>1) return `<div class="stage"><span class="badge ${f.tipo.toLowerCase()}">${f.tipo}</span><span class="swipe">${im.some(x=>x.real)?"+ fotos reais ↔":"arraste ↔"}</span><div class="slides" tabindex="0" aria-label="Fotos de ${f.nome}">${im.map((x,k)=>`<figure><img src="${x.src}" alt="${x.real?"Foto real":"Foto do fabricante"} ${f.nome}" loading="lazy">${x.real?"<figcaption>Foto real</figcaption>":""}</figure>`).join("")}</div><div class="dots">${im.map((x,k)=>`<i class="${k?"":"on"}"></i>`).join("")}</div><button class="gnav prev" type="button" aria-label="Foto anterior">‹</button><button class="gnav next" type="button" aria-label="Próxima foto">›</button></div>`;
   const s=spoolStyle(f), cls=["spool",(f.acab==="translucido"||f.transl)?"transl":"",f.acab==="fluor"?"fluor":""].join(" ");
   return `<div class="stage draw"><span class="badge ${f.tipo.toLowerCase()}">${f.tipo}</span><div class="${cls}" style="--fill:${s.fill};--sheen:${s.sheen};--glow:${s.glow}" role="img" aria-label="Ilustração do rolo ${f.nome}"><div class="fil"></div><div class="hub"></div></div><span class="ilus">ilustração</span></div>`;
 }
@@ -1528,6 +1538,14 @@ document.addEventListener("click",e=>{ const a=e.target.closest("[data-item]"); 
 document.addEventListener("click",e=>{ const a=e.target.closest("[data-go]"); if(!a) return; e.preventDefault(); tipo=a.dataset.go; try{localStorage.setItem("tremd-tipo",tipo)}catch(er){} renderChips(); render();
   toGrid(); });
 
+// trocar foto pelo computador: setas, bolinhas e teclado (no celular continua o deslize)
+const goFoto=(sl,n)=>{ const t=sl.children.length; if(!t) return; n=(n+t)%t; sl.scrollTo({left:n*sl.clientWidth,behavior:"smooth"}); };
+const fotoAtual=sl=>Math.round(sl.scrollLeft/sl.clientWidth);
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".gnav"); if(b){ e.preventDefault(); const sl=b.parentElement.querySelector(".slides"); if(sl) goFoto(sl,fotoAtual(sl)+(b.classList.contains("next")?1:-1)); return; }
+  const d=e.target.closest(".dots i"); if(d){ const sl=d.closest(".dots").parentElement.querySelector(".slides"); if(sl) goFoto(sl,[...d.parentElement.children].indexOf(d)); }
+});
+document.addEventListener("keydown",e=>{ if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight") return; const el=e.target.closest&&e.target.closest(".slides, .gnav"); if(!el) return; const sl=el.classList.contains("slides")?el:el.parentElement.querySelector(".slides"); if(!sl) return; e.preventDefault(); goFoto(sl,fotoAtual(sl)+(e.key==="ArrowRight"?1:-1)); });
 (()=>{ const sl=$("prslides"); if(!sl) return; sl.addEventListener("scroll",()=>{ const k=Math.round(sl.scrollLeft/sl.clientWidth); $("prdots").querySelectorAll("i").forEach((d,n)=>d.classList.toggle("on",n===k)); }); })();
 /* Avaliações do Google (avaliacoes.json) */
 (function(){
