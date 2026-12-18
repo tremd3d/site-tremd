@@ -279,7 +279,6 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
       <label><input type="checkbox" name="comprou" value="Papelaria"><span>Papelaria</span></label>
       <label><input type="checkbox" name="comprou" value="Outro"><span>Outro</span></label>
     </div>
-    <div class="field" style="margin-top:12px"><label for="comprou-qual">Qual produto ou peça? <span style="font-weight:400;color:var(--muted)">(opcional)</span></label><input type="text" id="comprou-qual" name="comprou_qual" maxlength="120" placeholder="Ex.: 2 rolos PLA preto, chaveiros personalizados"></div>
   </fieldset>
 
   <fieldset class="q" data-req="origem">
@@ -442,7 +441,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
       _template: "table",
       _captcha: "false",
       _replyto: email,
-      "O que comprou": marcados("comprou").join(", ") + ($("comprou-qual").value.trim() ? ` (${$("comprou-qual").value.trim()})` : ""),
+      "O que comprou": marcados("comprou").join(", "),
       "Onde conheceu": origem,
       "Compra e atendimento (1 a 5)": val("atendimento"),
       "Preço": val("preco"),
