@@ -1,0 +1,157 @@
+// Gera as páginas de cada filamento (filamento/*.html), a lista (filamento/index.html),
+// o feed do Google Merchant Center (feed-google.xml) e o sitemap.xml a partir dos dados do index.html.
+// Roda sozinho no GitHub (Actions) a cada mudança no index.html. Para rodar à mão: node tools/gerar-paginas.js
+const fs = require("fs"), path = require("path"), vm = require("vm");
+const RAIZ = path.join(__dirname, "..");
+const SITE = "https://tremd3d.com.br";
+const html = fs.readFileSync(path.join(RAIZ, "index.html"), "utf8");
+
+// 1) pega o trecho de dados do script principal (de "const F = [" até as taxas do cartão) e executa isolado
+const ini = html.indexOf("const F = [");
+const fim = html.indexOf("// Link de pagamento automático", ini);
+if (ini < 0 || fim < 0) throw new Error("Não achei os dados (const F / // Link de pagamento automático) no index.html");
+const codigo = html.slice(ini, fim) + "\n;({F,P,KITS,ESG,ESTOQUE,CHEG,CHEG_ATE,IMG,REAL,LABEL,cartao,CARTAO})";
+const nada = () => null;
+const ctx = vm.createContext({ document: { querySelector: nada, getElementById: nada, querySelectorAll: () => [] }, console, Date, Math, JSON, Object, Array, Set, Number, String });
+const D = vm.runInContext(codigo, ctx);
+
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const tira = s => String(s).replace(/<[^>]+>/g, "");
+const num = v => v.toLocaleString("pt-BR", { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 });
+const brl = v => "R$ " + num(v);
+const slug = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const cod = f => (f.tipo === "PETG" ? "PET" : f.tipo) + "-" + f.id.slice(4);
+const fotos = id => [].concat(D.IMG[id] || []).concat(D.REAL[id] || []).filter(s => /\.(jpe?g|png|webp)$/i.test(s));
+// peso/diâmetro só onde temos certeza (TPU fica sem, até conferir)
+const medida = f => f.tipo === "TPU" ? "" : " 1,75 mm 1 kg";
+const url = f => `${SITE}/filamento/${slug(`${f.tipo} ${f.nome} ${f.marca}`)}-${f.id.toLowerCase()}.html`;
+const arq = f => url(f).replace(SITE + "/", "");
+
+function situacao(f) {
+  if (D.ESG.has(f.id)) return { txt: "Esgotado", g: "out_of_stock", s: "https://schema.org/OutOfStock", cls: "esg" };
+  const q = D.ESTOQUE[f.id];
+  if (q > 0) return { txt: `Em estoque: ${String(q).padStart(2, "0")} un.`, g: "in_stock", s: "https://schema.org/InStock", cls: "ok" };
+  if (D.CHEG.has(f.id)) { const d = D.CHEG_ATE[f.id]; return { txt: "Chegando" + (d ? ` (previsão até ${d})` : "") + " – reserve pelo WhatsApp", g: "out_of_stock", s: "https://schema.org/PreOrder", cls: "cheg" }; }
+  return { txt: "Em estoque", g: "in_stock", s: "https://schema.org/InStock", cls: "ok" };
+}
+
+const SOBRE = {
+  PLA: "O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas.",
+  PETG: "O PETG é mais resistente e um pouco flexível, aguenta mais calor e umidade que o PLA e quase não empena. Bom para peças funcionais, suportes, utilidades e peças que ficam ao ar livre.",
+  ABS: "O ABS é resistente a impacto e a calor, bom para peças técnicas e funcionais. Pede mesa aquecida e, de preferência, impressora fechada.",
+  TPU: "O TPU é um filamento flexível, parecido com borracha: bom para capinhas, pés de apoio, vedações e peças que precisam dobrar sem quebrar."
+};
+
+const CSS = `:root{--bg:#fafaf8;--ink:#111;--muted:#5d5a55;--line:#e7e4df;--or:#f7931e;--ori:#a85500;--ors:#fff1e0;--wa:#1fa855}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:var(--ori)}.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px}
+.logo{font:900 22px/1 "Archivo","Arial Black",sans-serif;color:var(--ink);text-decoration:none}.logo b{color:var(--or)}
+nav a{font-weight:600;text-decoration:none;margin-left:14px;font-size:15px}
+.crumb{font-size:14px;color:var(--muted);margin:16px 0 8px}.crumb a{color:var(--muted)}
+h1{font:800 clamp(24px,4vw,34px)/1.15 "Archivo","Arial Black",sans-serif;margin:6px 0 14px}
+.prod{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}@media(max-width:720px){.prod{grid-template-columns:1fr}}
+.fotos{display:grid;gap:10px}@media(max-width:720px){.fotos{grid-auto-flow:column;grid-auto-columns:88%;overflow-x:auto;scroll-snap-type:x mandatory}.fotos img{scroll-snap-align:start}}.fotos img{width:100%;border-radius:14px;background:#fff;border:1px solid var(--line);aspect-ratio:1;object-fit:contain}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.preco{font:900 38px/1 "Archivo","Arial Black",sans-serif}.preco small{font-size:18px;margin-right:4px}.pix{color:var(--wa);font-weight:700;font-size:15px;margin-left:8px}
+.cred{color:var(--muted);font-size:15px;margin:6px 0 12px}
+.sit{display:inline-block;font-weight:700;border-radius:999px;padding:4px 12px;font-size:14px;margin-bottom:14px}.sit.ok{background:#e6f6ec;color:#11703a}.sit.esg{background:#f1f0ee;color:#5d5a55}.sit.cheg{background:var(--ors);color:var(--ori)}
+.btn{display:block;text-align:center;font-weight:800;text-decoration:none;border-radius:12px;padding:14px;margin-top:10px;font-size:17px}
+.btn.buy{background:var(--or);color:#111}.btn.wa{background:var(--wa);color:#fff}.btn.off{background:#eee;color:#777;pointer-events:none}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0 0;font-size:15px}dt{color:var(--muted)}dd{margin:0;font-weight:600}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #0002;vertical-align:-2px;margin-right:6px}
+section{margin:30px 0}h2{font:800 22px/1.2 "Archivo","Arial Black",sans-serif;margin:0 0 10px}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.lista a{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-decoration:none;color:var(--ink);font-size:14px;height:100%}
+.lista img{width:54px;height:54px;object-fit:contain;border-radius:8px;flex:none}.lista b{display:block}.lista span{color:var(--muted)}
+footer{border-top:1px solid var(--line);background:#fff;margin-top:40px;padding:22px 0;font-size:14px;color:var(--muted)}`;
+
+const topo = `<header><div class="wrap"><a class="logo" href="/">Trem<b>D</b></a><nav><a href="/filamento/">Filamentos</a><a href="/#produtos">Catálogo</a><a href="https://wa.me/5538999811981" target="_blank" rel="noopener">WhatsApp</a></nav></div></header>`;
+const rodape = `<footer><div class="wrap">TremD Impressões 3D · Loja de filamento 3D em Montes Claros – MG (MOC) · WhatsApp <a href="https://wa.me/5538999811981">(38) 99981-1981</a> · Entrega em Montes Claros: R$ 10, grátis acima de R$ 250 · Pix (CNPJ 65.095.373/0001-39) ou cartão em até 12x · <a href="/politicas.html">Trocas, devoluções e entrega</a></div></footer>`;
+const cab = (titulo, desc, canon, img, ld) => `<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(titulo)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canon}">
+<meta name="theme-color" content="#f7931e"><meta property="og:type" content="${canon.endsWith('/filamento/') ? "website" : "product"}"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="TremD Impressões 3D">
+<meta property="og:title" content="${esc(titulo)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canon}">${img ? `<meta property="og:image" content="${img}">` : ""}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700&display=swap">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
+<style>${CSS}</style></head><body>${topo}`;
+
+const fil = D.F.filter(f => f.cat === "Filamentos");
+const ordem = (a, b) => D.ESG.has(a.id) - D.ESG.has(b.id) || a.tipo.localeCompare(b.tipo) || a.nome.localeCompare(b.nome, "pt-BR");
+const LOJA = { "@type": "Store", "name": "TremD Impressões 3D", "url": SITE + "/" };
+const itemLista = f => { const im = fotos(f.id)[0]; return `<li><a href="/${arq(f)}">${im ? `<img src="/${im}" alt="" loading="lazy">` : `<span class="sw" style="background:${f.hex};width:54px;height:54px;border-radius:8px"></span>`}<span><b>${esc(f.tipo)} ${esc(f.nome)}</b>${esc(f.marca)} · ${D.ESG.has(f.id) ? "Esgotado" : brl(f.preco) + " no Pix"}</span></a></li>`; };
+
+fs.rmSync(path.join(RAIZ, "filamento"), { recursive: true, force: true });
+fs.mkdirSync(path.join(RAIZ, "filamento"));
+
+for (const f of fil) {
+  const st = situacao(f), ims = fotos(f.id), aca = D.LABEL[f.acab] || "";
+  const nomeLongo = `Filamento ${f.tipo} ${f.nome} ${f.marca}${medida(f)}`;
+  const titulo = `Filamento ${f.tipo} ${f.nome} ${f.marca} em Montes Claros | TremD`;
+  const c1 = D.cartao(f.preco, 1), c12 = D.cartao(f.preco, D.CARTAO.max);
+  const desc = `${nomeLongo} por ${brl(f.preco)} no Pix, ${st.g === "in_stock" ? "pronta entrega" : st.txt.toLowerCase()} em Montes Claros – MG (MOC). Entrega na cidade ou retirada. Cartão em até 12x.`;
+  const ld = { "@context": "https://schema.org", "@type": "Product", "name": nomeLongo, "sku": cod(f), "brand": { "@type": "Brand", "name": f.marca }, "color": f.nome, "material": f.tipo,
+    "description": `${SOBRE[f.tipo] || ""} ${medida(f) ? "Rolo de 1 kg, diâmetro 1,75 mm" : "Rolo"}${aca ? ", acabamento " + aca.toLowerCase() : ""}.`.trim(),
+    "image": ims.map(s => `${SITE}/${s}`), "url": url(f),
+    "offers": { "@type": "Offer", "price": f.preco.toFixed(2), "priceCurrency": "BRL", "availability": st.s, "itemCondition": "https://schema.org/NewCondition", "url": url(f), "seller": LOJA,
+      "areaServed": { "@type": "City", "name": "Montes Claros" } } };
+  const msg = encodeURIComponent(`Olá! Tenho interesse no filamento ${f.tipo} ${f.nome} ${f.marca} (${cod(f)}) que vi no site.`);
+  const outros = fil.filter(o => o.id !== f.id && o.tipo === f.tipo && !D.ESG.has(o.id)).slice(0, 8);
+  const page = cab(titulo, desc, url(f), ims[0] ? `${SITE}/${ims[0]}` : "", ld) + `
+<main class="wrap">
+<div class="crumb"><a href="/">Início</a> › <a href="/filamento/">Filamentos em Montes Claros</a> › ${esc(f.tipo)}</div>
+<div class="prod">
+  <div class="fotos">${ims.length ? ims.map((s, k) => `<img src="/${s}" alt="${k ? "Foto real do" : ""} filamento ${esc(f.tipo)} ${esc(f.nome)} ${esc(f.marca)}" ${k ? 'loading="lazy"' : ""}>`).join("") : `<div class="box" style="aspect-ratio:1;display:grid;place-items:center"><span class="sw" style="background:${f.hex};width:60%;height:60%"></span></div>`}</div>
+  <div>
+    <h1>Filamento ${esc(f.tipo)} ${esc(f.nome)} ${esc(f.marca)}</h1>
+    <span class="sit ${st.cls}">${esc(st.txt)}</span>
+    <div class="box">
+      <div class="preco"><small>R$</small>${num(f.preco)}<span class="pix">no Pix</span></div>
+      <div class="cred">💳 Crédito ${brl(c1.tot)} ou até ${c12.n}x de ${brl(c12.par)}</div>
+      ${st.cls === "esg" ? `<span class="btn off">Esgotado</span>` : st.cls === "cheg" ? "" : `<a class="btn buy" href="/?comprar=${f.id}">Comprar</a>`}
+      <a class="btn wa" href="https://wa.me/5538999811981?text=${msg}" target="_blank" rel="noopener">${st.cls === "esg" ? "Avise quando chegar (WhatsApp)" : st.cls === "cheg" ? "Reservar pelo WhatsApp" : "Pedir pelo WhatsApp"}</a>
+      <dl><dt>Material</dt><dd>${esc(f.tipo)}</dd><dt>Marca</dt><dd>${esc(f.marca)}</dd><dt>Cor</dt><dd><span class="sw" style="background:${f.hex}"></span>${esc(f.nome)}</dd>${aca ? `<dt>Acabamento</dt><dd>${esc(aca)}</dd>` : ""}${medida(f) ? "<dt>Peso</dt><dd>1 kg</dd><dt>Diâmetro</dt><dd>1,75 mm</dd>" : ""}<dt>Código</dt><dd>${cod(f)}</dd></dl>
+    </div>
+  </div>
+</div>
+<section><h2>Sobre o ${esc(f.tipo)}</h2><p>${SOBRE[f.tipo] || ""}</p>
+<p>A TremD é uma loja de filamento 3D em Montes Claros – MG. Entregamos na cidade (R$ 10, grátis acima de R$ 250) ou você retira com a gente. Pagamento no Pix ou no cartão em até 12x.</p></section>
+${outros.length ? `<section><h2>Outros filamentos ${esc(f.tipo)} a pronta entrega</h2><ul class="lista">${outros.map(itemLista).join("")}</ul></section>` : ""}
+</main>${rodape}</body></html>
+`;
+  fs.writeFileSync(path.join(RAIZ, arq(f)), page);
+}
+
+// lista de todos os filamentos
+const tipos = [...new Set(fil.map(f => f.tipo))];
+const ldLista = { "@context": "https://schema.org", "@type": "ItemList", "name": "Filamentos 3D em Montes Claros", "itemListElement": fil.filter(f => !D.ESG.has(f.id)).sort(ordem).map((f, i) => ({ "@type": "ListItem", "position": i + 1, "url": url(f) })) };
+fs.writeFileSync(path.join(RAIZ, "filamento/index.html"), cab("Filamento 3D em Montes Claros – PLA, PETG, ABS e TPU | TremD", "Loja de filamento 3D em Montes Claros – MG (MOC): PLA, PETG, ABS e TPU a pronta entrega, perto de você. Preço no Pix, cartão em até 12x e entrega na cidade.", `${SITE}/filamento/`, "", ldLista) + `
+<main class="wrap">
+<div class="crumb"><a href="/">Início</a> › Filamentos</div>
+<h1>Filamento 3D em Montes Claros – MG</h1>
+<p>Procurando filamento perto de você em Montes Claros (MOC)? A TremD tem filamento PLA, PETG, ABS e TPU a pronta entrega, com entrega na cidade ou retirada. Veja abaixo todas as cores, com preço no Pix. Para comprar, abra o filamento e toque em <b>Comprar</b>, ou chame no <a href="https://wa.me/5538999811981">WhatsApp</a>.</p>
+${tipos.map(t => `<section><h2>Filamento ${t} em Montes Claros</h2><ul class="lista">${fil.filter(f => f.tipo === t).sort(ordem).map(itemLista).join("")}</ul></section>`).join("\n")}
+</main>${rodape}</body></html>
+`);
+
+// feed do Google Merchant Center (só rolos cheios com foto; chegando/esgotado vão como out_of_stock)
+const itensFeed = fil.filter(f => fotos(f.id).length).sort(ordem);
+const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>
+<title>TremD Impressões 3D – filamentos</title><link>${SITE}/</link><description>Filamentos 3D a pronta entrega em Montes Claros – MG</description>
+${itensFeed.map(f => { const st = situacao(f), ims = fotos(f.id), aca = D.LABEL[f.acab] || "";
+  return `<item><g:id>${f.id}</g:id><g:title>${esc(`Filamento ${f.tipo} ${f.nome} ${f.marca}${medida(f)}`)}</g:title>
+<g:description>${esc(`${SOBRE[f.tipo] || ""} ${medida(f) ? "Rolo de 1 kg, 1,75 mm" : "Rolo"}${aca ? ", acabamento " + aca.toLowerCase() : ""}. Pronta entrega em Montes Claros – MG.`)}</g:description>
+<g:link>${url(f)}</g:link><g:image_link>${SITE}/${ims[0]}</g:image_link>${ims.slice(1, 10).map(s => `<g:additional_image_link>${SITE}/${s}</g:additional_image_link>`).join("")}
+<g:availability>${st.g}</g:availability><g:price>${f.preco.toFixed(2)} BRL</g:price><g:condition>new</g:condition>
+<g:brand>${esc(f.marca)}</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>${esc(f.nome)}</g:color><g:material>${f.tipo}</g:material>
+<g:product_type>Filamentos &gt; ${f.tipo}</g:product_type></item>`; }).join("\n")}
+</channel></rss>
+`;
+fs.writeFileSync(path.join(RAIZ, "feed-google.xml"), xml);
+
+// sitemap
+const urls = [[`${SITE}/`, "weekly"], [`${SITE}/filamento/`, "weekly"], [`${SITE}/calculadora.html`, "monthly"], [`${SITE}/politicas.html`, "yearly"]].concat(fil.map(f => [url(f), "weekly"]));
+fs.writeFileSync(path.join(RAIZ, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, c]) => `<url><loc>${u}</loc><changefreq>${c}</changefreq></url>`).join("\n")}\n</urlset>\n`);
+console.log(`ok: ${fil.length} páginas de filamento, ${itensFeed.length} itens no feed (${itensFeed.filter(f => situacao(f).g === "in_stock").length} em estoque)`);
