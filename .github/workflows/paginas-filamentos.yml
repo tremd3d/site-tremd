@@ -1,0 +1,28 @@
+# Sempre que o index.html (estoque, preços, fotos) muda na main, refaz as páginas dos filamentos,
+# o feed do Google Merchant Center (feed-google.xml) e o sitemap, e publica de novo.
+name: Páginas dos filamentos e feed do Google
+on:
+  push:
+    branches: [main]
+    paths: ["index.html", "tools/gerar-paginas.js", "img/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: { group: paginas-filamentos, cancel-in-progress: false }
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/gerar-paginas.js
+      - name: Salva se mudou e pede nova publicação
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git add -A filamento feed-google.xml sitemap.xml
+          if git diff --cached --quiet; then echo "nada mudou"; exit 0; fi
+          git -c user.name="tremd-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Atualiza páginas dos filamentos e feed do Google"
+          git pull --rebase origin main && git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
