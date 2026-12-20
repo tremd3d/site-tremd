@@ -13,12 +13,6 @@
 <g:availability>in_stock</g:availability><g:price>95.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Masterprint</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Amarelo</g:color><g:material>PETG</g:material>
 <g:product_type>Filamentos &gt; PETG</g:product_type></item>
-<item><g:id>FIL-054</g:id><g:title>Filamento PETG Azul Masterprint 1,75 mm 1 kg</g:title>
-<g:description>O PETG é mais resistente e um pouco flexível, aguenta mais calor e umidade que o PLA e quase não empena. Bom para peças funcionais, suportes, utilidades e peças que ficam ao ar livre. Rolo de 1 kg, 1,75 mm, acabamento sólido. Pronta entrega em Montes Claros – MG.</g:description>
-<g:link>https://tremd3d.com.br/filamento/petg-azul-masterprint-fil-054.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-054.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-054-real3.jpg</g:additional_image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-054-real.jpg</g:additional_image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-054-real2.jpg</g:additional_image_link>
-<g:availability>in_stock</g:availability><g:price>85.00 BRL</g:price><g:condition>new</g:condition>
-<g:brand>Masterprint</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Azul</g:color><g:material>PETG</g:material>
-<g:product_type>Filamentos &gt; PETG</g:product_type></item>
 <item><g:id>FIL-002</g:id><g:title>Filamento PETG Azul Translúcido Masterprint 1,75 mm 1 kg</g:title>
 <g:description>O PETG é mais resistente e um pouco flexível, aguenta mais calor e umidade que o PLA e quase não empena. Bom para peças funcionais, suportes, utilidades e peças que ficam ao ar livre. Rolo de 1 kg, 1,75 mm, acabamento translúcido. Pronta entrega em Montes Claros – MG.</g:description>
 <g:link>https://tremd3d.com.br/filamento/petg-azul-translucido-masterprint-fil-002.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-002.jpg</g:image_link>
@@ -325,6 +319,12 @@
 <g:availability>in_stock</g:availability><g:price>160.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Masterprint</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Preto Flexível</g:color><g:material>TPU</g:material>
 <g:product_type>Filamentos &gt; TPU</g:product_type></item>
+<item><g:id>FIL-054</g:id><g:title>Filamento PETG Azul Masterprint 1,75 mm 1 kg</g:title>
+<g:description>O PETG é mais resistente e um pouco flexível, aguenta mais calor e umidade que o PLA e quase não empena. Bom para peças funcionais, suportes, utilidades e peças que ficam ao ar livre. Rolo de 1 kg, 1,75 mm, acabamento sólido. Pronta entrega em Montes Claros – MG.</g:description>
+<g:link>https://tremd3d.com.br/filamento/petg-azul-masterprint-fil-054.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-054.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-054-real3.jpg</g:additional_image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-054-real.jpg</g:additional_image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-054-real2.jpg</g:additional_image_link>
+<g:availability>out_of_stock</g:availability><g:price>85.00 BRL</g:price><g:condition>new</g:condition>
+<g:brand>Masterprint</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Azul</g:color><g:material>PETG</g:material>
+<g:product_type>Filamentos &gt; PETG</g:product_type></item>
 <item><g:id>FIL-015</g:id><g:title>Filamento PETG Branco Outdoor (uso externo) Masterprint 1,75 mm 1 kg</g:title>
 <g:description>O PETG é mais resistente e um pouco flexível, aguenta mais calor e umidade que o PLA e quase não empena. Bom para peças funcionais, suportes, utilidades e peças que ficam ao ar livre. Rolo de 1 kg, 1,75 mm, acabamento sólido. Pronta entrega em Montes Claros – MG.</g:description>
 <g:link>https://tremd3d.com.br/filamento/petg-branco-outdoor-uso-externo-masterprint-fil-015.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-015.jpg</g:image_link>
