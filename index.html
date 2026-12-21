@@ -459,40 +459,49 @@ header.nav .brand svg { width: clamp(120px, 30vw, 170px); height: auto; display:
 @keyframes hx { from { left: 40px; } to { left: calc(100% - 74px); } }
 @media (prefers-reduced-motion: reduce) { .mq-in, .pr-gantry, .pr-head, .pr-obj b, .slide.on { animation: none !important; } .pr-obj b { opacity: 1; } }
 /* categorias */
-.cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding-block: 26px 6px; }
-.cat { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 4/3; color: #fff; text-decoration: none; background: #222; }
+.cats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; padding-block: 18px 4px; }
+.cat { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 4/3; color: #fff; text-decoration: none; background: #222; }
 .cat img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
 .cat:hover img { transform: scale(1.06); }
-.cat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(0,0,0,.78)); }
-.cat span { position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 1; font: 900 19px/1.1 var(--display); }
-.cat small { display: block; font: 500 12px var(--body); color: #e8e2d8; margin-top: 3px; }
-@media (max-width: 760px) { .cats { grid-template-columns: 1fr 1fr; gap: 10px; } .cat span { font-size: 16px; } }
+.cat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,.8)); }
+.cat span { position: absolute; left: 9px; right: 9px; bottom: 7px; z-index: 1; font: 900 15px/1.1 var(--display); }
+.cat small { display: block; font: 500 11px/1.2 var(--body); color: #e8e2d8; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1000px) { .cat small { display: none; } }
+@media (max-width: 760px) { .cats { grid-template-columns: repeat(3, 1fr); gap: 8px; padding-block: 14px 2px; } .cat { aspect-ratio: 1; border-radius: 10px; } .cat span { font-size: 13px; left: 7px; right: 7px; bottom: 6px; } }
 /* destaque impressora */
-.promo { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: center; margin-top: 22px; margin-bottom: 6px; background: #fff; border: 2px solid var(--ink); border-radius: 18px; padding: 18px; box-shadow: 6px 6px 0 var(--orange); }
+.promo { display: grid; grid-template-columns: 170px 1fr; gap: 18px; align-items: center; margin-top: 16px; margin-bottom: 6px; background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 12px; box-shadow: 5px 5px 0 var(--orange); }
 .promo .wrap { padding: 0; }
 .pr-img { position: relative; }
-.pr-img { border-radius: 12px; overflow: hidden; aspect-ratio: 3/4; }
+.pr-img { border-radius: 10px; overflow: hidden; aspect-ratio: 1; }
 .pr-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pr-img .flag { z-index: 3; }
 .pr-img video { width: 100%; height: 100%; object-fit: cover; display: block; background: #111; }
 .flag { position: absolute; top: 10px; left: 10px; background: var(--orange); color: var(--ink); font: 800 12px var(--display); padding: 4px 10px; border-radius: 6px; text-transform: uppercase; letter-spacing: .06em; }
-.promo h2 { font: 900 clamp(22px, 3vw, 30px)/1.1 var(--display); margin: 0 0 8px; }
+.promo .kick { margin-bottom: 4px; }
+.promo h2 { font: 900 clamp(18px, 2.2vw, 22px)/1.15 var(--display); margin: 0 0 6px; }
+.pr-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.pr-more { font-size: 14px; margin-top: 6px; }
+.pr-more summary { cursor: pointer; font-weight: 800; color: var(--orange-ink); width: fit-content; }
+.pr-more[open] summary { margin-bottom: 6px; }
 .promo p { margin: 0 0 10px; color: var(--muted); }
 .promo ul { margin: 0 0 12px; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
-.pr-price { font: 900 34px var(--display); margin-bottom: 6px; }
-.pr-price small { font-size: 18px; margin-right: 3px; }
-.pr-cc { font-size: 15px; margin-bottom: 8px; }
+.pr-price { font: 900 26px var(--display); }
+.pr-price small { font-size: 15px; margin-right: 3px; }
+.pr-cc { font-size: 14px; }
 .pr-cc b { color: var(--orange-ink); }
 .pr-pix { font: 800 16px var(--body); color: var(--muted); }
-.pr-gift { display: flex; gap: 12px; align-items: center; max-width: 420px; background: #fff4e6; border: 1.5px dashed var(--orange); border-radius: 12px; padding: 8px 12px 8px 8px; font-size: 14px; margin-bottom: 10px; }
-.pr-gift img { width: 110px; height: auto; flex: none; border-radius: 10px; display: block; }
+.pr-gift { display: inline-flex; gap: 8px; align-items: center; background: #fff4e6; border: 1.5px dashed var(--orange); border-radius: 10px; padding: 3px 10px 3px 4px; font-size: 13px; margin: 6px 0 0; }
+.pr-gift img { width: 44px; height: auto; flex: none; border-radius: 10px; display: block; }
 .s-pics img.gift { width: 42%; aspect-ratio: 640/520; object-fit: contain; left: 26%; top: auto; bottom: -14px; z-index: 3; transform: rotate(-4deg); border-radius: 18px; }
 .pr-pay { display: grid; gap: 4px; max-width: 420px; margin: 4px 0 2px; }
 .pr-pay .pill.pay { background: var(--ink); color: #fff; border: 1.5px solid var(--ink); justify-content: center; font-weight: 800; font-size: 14px; cursor: pointer; }
 .pr-pay .pill.pay[disabled] { opacity: .6; cursor: wait; }
 .pr-pay small { color: var(--muted); font-size: 12.5px; }
 .pr-pay .pay-err { color: #b3261e; font-size: 12.5px; }
-@media (max-width: 760px) { .promo { grid-template-columns: 1fr; margin-inline: 16px; padding: 14px; box-shadow: 4px 4px 0 var(--orange); } .pr-img { aspect-ratio: 1; } }
+.promo .links { margin-top: 8px; }
+.promo .pr-pay { margin-top: 8px; max-width: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.promo .pr-pay .pill.pay { padding-inline: 18px; }
+@media (max-width: 760px) { .promo { grid-template-columns: 100px 1fr; gap: 4px 12px; align-items: start; margin-inline: 16px; padding: 10px; box-shadow: 4px 4px 0 var(--orange); } .promo .pr-img .flag { font-size: 9px; padding: 2px 5px; top: 5px; left: 5px; } .promo .pr-img .swipe, .promo .pr-img .gnav, .promo .pr-img figcaption { display: none; } .promo .pr-txt { display: contents; } .promo .pr-img { grid-row: span 3; } .promo .kick { font-size: 10px; letter-spacing: .08em; } .promo h2 { font-size: 16px; margin: 0; } .promo .pr-gift, .promo .pr-more, .promo .pr-pay, .promo .links { grid-column: 1 / -1; } .promo .pr-row { gap: 0 8px; } .promo .pr-pay .pill.pay { width: 100%; } .promo .links { margin-top: 6px; } .promo .links .pill { flex: 1; justify-content: center; } .pr-price { font-size: 22px; } .pr-cc { font-size: 13px; } .pr-pay small { font-size: 12px; } }
 /* rodapé */
 .site-foot { background: #fff; border-top: 4px solid var(--orange); padding: 30px 0 120px; font-size: 14px; }
 .f-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 22px; }
@@ -788,6 +797,10 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
   <div class="pr-txt">
     <span class="kick">Oportunidade · impressora à venda</span>
     <h2 id="promo-t">Flashforge AD5X multicolor com só 2 meses de uso</h2>
+    <div class="pr-row"><div class="pr-price"><small>R$</small>3.500 <span class="pr-pix">no Pix</span></div>
+    <div class="pr-cc">ou <b>10x de R$&nbsp;403 sem juros</b> no cartão (R$&nbsp;4.030)</div></div>
+    <div class="pr-gift"><img src="img/BRINDE-PLA.svg" alt="2 rolos de PLA, um preto e um branco, com laço de presente" loading="lazy"><span><b>Brinde:</b> 2 PLA (preto + branco)</span></div>
+    <details class="pr-more"><summary>Ver detalhes e o que acompanha</summary>
     <p>Em perfeito estado, funcionando 100% e já montada com o kit de fechamento, pronta para imprimir. Vai com mais de R$ 500 em acessórios.</p>
     <ul>
       <li>Multicolor, até 4 cores (sistema IFS)</li>
@@ -795,10 +808,8 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
       <li>Até 600 mm/s e bico até 300 °C</li>
       <li>Acompanha: kit de fechamento instalado, plate original + plate extra, plate fria BIQU CryoGrip, bico reserva, kit de lubrificação, cola Flashforge e acessórios originais</li>
     </ul>
-    <div class="pr-price"><small>R$</small>3.500 <span class="pr-pix">no Pix</span></div>
-    <div class="pr-cc">ou <b>10x de R$&nbsp;403 sem juros</b> no cartão de crédito (R$&nbsp;4.030)</div>
-    <div class="pr-gift"><img src="img/BRINDE-PLA.svg" alt="2 rolos de PLA, um preto e um branco, com laço de presente" loading="lazy"><span><b>De presente:</b> 2 filamentos PLA, 1 preto + 1 branco, na compra da impressora.</span></div>
-    <div class="pr-pay" id="prt-pay" hidden><button class="pill pay" type="button" id="prt-go">💳 Pagar em até 10x sem juros</button><small>Link de pagamento seguro pelo Asaas: R$&nbsp;4.030 em até 10x de R$&nbsp;403 sem juros. Retirada na TremD ou entrega em Montes Claros, combinada no WhatsApp.</small><span class="pay-err" id="prt-err"></span></div>
+    </details>
+    <div class="pr-pay" id="prt-pay" hidden><button class="pill pay" type="button" id="prt-go">💳 Pagar em até 10x sem juros</button><small>Link seguro pelo Asaas. Retirada ou entrega em Montes Claros, combinada no WhatsApp.</small><span class="pay-err" id="prt-err"></span></div>
     <div class="links">
       <a class="pill wa" href="https://wa.me/5538999811981?text=Ol%C3%A1!%20Vi%20no%20site%20da%20TremD%20a%20impressora%20Flashforge%20AD5X%20%C3%A0%20venda%20(R%24%203.500%20no%20Pix%20ou%2010x%20de%20R%24%20403%20%2B%20brinde%20de%202%20PLA)%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Tenho interesse</a>
       <a class="pill ig" href="https://mg.olx.com.br/regiao-de-montes-claros-e-diamantina/informatica/perifericos-de-computador/impressora-3d-flashforge-ad5x-com-2-meses-de-uso-e-acessorios-1552199211" target="_blank" rel="noopener">Ver anúncio na OLX</a>
