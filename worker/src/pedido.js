@@ -19,7 +19,7 @@ const REPO = "tremd3d/site-tremd";
 export const OLX = {
   "KIT-002": "Kit 2 PLA Brancos Digital Qualy", "KIT-004": "Kit PLA", "KIT-005": "Kit PETG", "KIT-006": "Kit PETG",
   "KIT-007": "Kit 2 PLA Pretos XD3D", "KIT-008": "Kit 2 PLA Pretos Creality Hyper", "KIT-009": "Kit 2 PLA Brancos Fosco Creality",
-  "KIT-010": "Kit PLA Creality branco + preto", "KIT-011": "Kit 2 PETG Brancos Hexa", "KIT-012": "Kit 2 PETG Brancos Print Pulse",
+  "KIT-010": "Kit PLA Creality branco + preto", "KIT-011": "Kit 2 PETG Brancos (Hexa + Masterprint)", "KIT-012": "Kit 2 PETG Brancos Print Pulse",
 };
 
 // ---------- estoque (função pura: recebe o index.html e devolve o novo) ----------
