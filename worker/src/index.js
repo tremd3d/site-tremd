@@ -7,6 +7,8 @@
 // - limita a quantidade de chamadas por IP (binding RATE, se existir);
 // - recusa itens esgotados, a combinar, fora do estoque ou pedidos grandes demais.
 
+import { webhookAsaas, lerKits } from "./pedido.js";
+
 // Taxas do cartão: as MESMAS do objeto CARTAO do index.html. Se mudar lá, mude aqui também.
 // (Se ficarem diferentes, o servidor recusa o pedido com "valores mudaram" em vez de cobrar errado.)
 export const CARTAO = { max: 12, fixa: 0.49, antecip: n => n === 1 ? 1.25 : 1.70, taxa: n => n === 1 ? 2.99 : n <= 6 ? 3.49 : 3.99 };
@@ -31,11 +33,14 @@ export function lerCatalogo(html, agora = new Date()) {
   if (ini < 0 || fim < ini) throw new Error("catálogo não encontrado no site");
   const preco = {};
   for (const m of html.slice(ini, fim).matchAll(ROW)) preco[m[1]] = m[2] === "null" ? null : +m[2];
-  const nomes = {};
+  const nomes = {}, cods = {};
   for (const m of html.slice(ini, fim).matchAll(new RegExp(String.raw`\[\s*"([A-Z]{3}-\d{3})"\s*,\s*(${STR})\s*,\s*(${STR})\s*,\s*(${STR})\s*,\s*(${STR})`, "g"))) {
     const v = [m[2], m[3], m[4], m[5]].map(s => JSON.parse(s));
     // F: tipo, marca, nome, hex · P: cat, tipo, marca, nome
     nomes[m[1]] = /^#/.test(v[3]) ? `${v[0]} ${v[2]} (${v[1]})` : `${v[3]} (${v[2]})`;
+    // código visível no site (igual à função cod do index.html): PLA-021, PET-016; fracionados PLA*-001
+    const fil = m[1].startsWith("FIL-"), fra = m[1].startsWith("FRA-"), tipo = fil ? v[0] : v[1];
+    cods[m[1]] = fil || fra ? (tipo === "PETG" ? "PET" : tipo) + (fra ? "*" : "") + "-" + m[1].slice(4) : m[1];
   }
   const cat = id => id.startsWith("FIL-") ? "Filamentos" : id.startsWith("FRA-") ? "Fracionados" : "outro";
   // promoção por quantidade (com data de validade)
@@ -52,7 +57,7 @@ export function lerCatalogo(html, agora = new Date()) {
   const im = html.match(/const IMPRESSORA = \{ id: "([A-Z]{3}-\d{3})", preco: (null|\d+(?:\.\d+)?), parcelas: (\d+) \};/);
   const impressora = im && im[2] !== "null" ? { id: im[1], preco: +im[2], parcelas: +im[3] } : null;
   if (Object.keys(preco).length < 20) throw new Error("poucos produtos lidos do site");
-  return { preco, nomes, promo, faixas, esg, estoque, cat, impressora };
+  return { preco, nomes, cods, promo, faixas, esg, estoque, cat, impressora, kits: lerKits(html) };
 }
 
 // ---------- cálculo do pedido ----------
@@ -67,9 +72,10 @@ export function calcular(cat, itens, n, receberEmCasa = true) {
     if (n > imp.parcelas) throw erro(`A impressora é em até ${imp.parcelas}x.`);
     const par = Math.round(imp.preco / n * 100) / 100;
     return { produtos: imp.preco, entrega: 0, retirada: false, impressora: true, n, par, tot: imp.preco,
-      linhas: ["1x Impressora 3D Flashforge AD5X seminova + brinde 2 filamentos PLA (1 preto + 1 branco)"] };
+      linhas: ["1x Impressora 3D Flashforge AD5X seminova + brinde 2 filamentos PLA (1 preto + 1 branco)"],
+      det: [{ id: imp.id, cod: imp.id, nome: "Impressora 3D Flashforge AD5X seminova + brinde 2 PLA", q: 1, un: imp.preco }] };
   }
-  let total = 0; const linhas = []; const vistos = new Set();
+  let total = 0; const linhas = [], det = []; const vistos = new Set();
   for (const it of itens) {
     const id = String(it && it.id || ""), q = it && it.q;
     if (vistos.has(id)) throw erro("Item repetido no pedido."); vistos.add(id);
@@ -83,11 +89,20 @@ export function calcular(cat, itens, n, receberEmCasa = true) {
     const fx = cat.faixas && cat.faixas[id];
     if (fx) { u = base; for (const [m, pr] of fx) if (q >= m) u = pr; }
     total += u * q; linhas.push(`${q}x ${cat.nomes[id] || id}`);
+    det.push({ id, cod: (cat.cods && cat.cods[id]) || id, nome: cat.nomes[id] || id, q, un: u, fracionado: cat.cat(id) === "Fracionados" });
   }
   total = Math.round(total * 100) / 100;
   if (total <= 0 || total > MAX_TOTAL) throw erro("Valor fora do limite para pagamento automático. Fale com a gente no WhatsApp.");
   const ent = receberEmCasa ? entrega(total) : 0, c = cartao(total + ent, n);
-  return { produtos: total, entrega: ent, retirada: !receberEmCasa, ...c, linhas };
+  return { produtos: total, entrega: ent, retirada: !receberEmCasa, ...c, linhas, det };
+}
+
+// dados de contato que o carrinho manda junto (nome, WhatsApp, endereço de entrega). Opcional: versões antigas do site não mandam.
+export function limparCliente(c) {
+  if (!c || typeof c !== "object") return null;
+  const t = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, max);
+  const r = { nome: t(c.nome, 80), whats: t(c.whats, 20), endereco: t(c.endereco, 300) };
+  return r.nome || r.whats || r.endereco ? r : null;
 }
 
 function erro(msg, status = 400) { const e = new Error(msg); e.status = status; e.publico = true; return e; }
@@ -113,6 +128,8 @@ function hojeMais(dias) { const d = new Date(Date.now() - 3 * 3600e3 + dias * 86
 export default {
   async fetch(req, env) {
     // GET / responde "ok" para conferir se o servidor está no ar
+    // aviso do Asaas de pagamento confirmado (não vem do navegador, então fica antes da checagem de origem)
+    if (req.method === "POST" && new URL(req.url).pathname === "/asaas") return webhookAsaas(req, env);
     if (req.method === "GET" && new URL(req.url).pathname === "/")
       return new Response(`TremD pagamento ok (${(env.ASAAS_AMBIENTE || "sandbox")}${env.ASAAS_API_KEY ? ", chave configurada" : ", SEM chave"})`);
     const origin = req.headers.get("Origin") || "";
@@ -161,6 +178,17 @@ export default {
       if (!resp.ok || !data.url) {
         console.log("asaas erro", resp.status, JSON.stringify(data).slice(0, 500));
         return json({ erro: "Não consegui gerar o link agora. Mande o pedido no WhatsApp que a gente envia o link." }, 502, origin);
+      }
+      // guarda o carrinho para, quando o pagamento for confirmado, mandar os e-mails e baixar o estoque
+      if (env.PEDIDOS && data.id) {
+        const cat = await catalogo(env), rolos = {};
+        for (const it of r.det) for (const id of Object.keys((cat.kits || {})[it.id] || {})) rolos[id] = 1;
+        const ped = { ref, criado: Date.now(), itens: r.det, produtos: r.produtos, entrega: r.entrega, retirada: r.retirada, impressora: !!r.impressora,
+          n: r.n, par: r.par, tot: r.tot, cliente: limparCliente(body.cliente),
+          nomesRolos: Object.fromEntries(Object.keys(rolos).map(id => [id, cat.nomes[id] || id])),
+          codsRolos: Object.fromEntries(Object.keys(rolos).map(id => [id, cat.cods[id] || id])) };
+        try { await env.PEDIDOS.put("link:" + data.id, JSON.stringify(ped), { expirationTtl: 30 * 86400 }); }
+        catch (e) { console.log("kv", e.message); }
       }
       return json({ url: data.url, ref, total: r.tot, parcelas: r.n, parcela: r.par, entrega: r.entrega, teste: sandbox }, 200, origin);
     } catch (e) {

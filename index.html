@@ -270,6 +270,9 @@ main .wrap { padding-block: 24px 140px; }
 .cc td { padding: 3px 0; border-bottom: 1px solid var(--line); }
 .cc td + td { text-align: right; }
 #pay-box { display: grid; gap: 6px; }
+.cc .cli { display: grid; gap: 4px; }
+.cc .cli label { font-size: 12.5px; color: var(--muted); }
+.cc .cli input, .cc .cli textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); resize: vertical; }
 .cc .pill.pay { background: var(--ink); color: #fff; border-color: var(--ink); justify-content: center; font-weight: 800; width: 100%; }
 .cc .pay[disabled] { opacity: .6; cursor: wait; }
 .cc .pay-ok { display: grid; gap: 4px; background: #effaf8; border: 1.5px solid #32bcad; border-radius: 10px; padding: 8px 10px; font-size: 13px; }
@@ -1377,6 +1380,9 @@ const IMPRESSORA = { id: "PRT-001", preco: 4030, parcelas: 10 };
 const PAGAMENTO_URL = "https://tremd-pagamento.tremd-impressoes3d.workers.dev";
 const entregaMOC = t => t>=250 ? 0 : 10;
 let payLink=null; // {key,url,ref,teste}
+// contato do cliente para o pagamento no cartão (vai no e-mail da venda; fica salvo neste navegador)
+const escH=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cli=(()=>{ try{ return JSON.parse(localStorage.getItem("tremd-cli"))||{}; }catch(e){ return {}; } })();
 let rec=(()=>{ try{ return localStorage.getItem("tremd-rec")||"entrega"; }catch(e){ return "entrega"; } })(); // entrega | retirar
 const taxaEnt=base=>rec==="retirar"?0:entregaMOC(base);
 const payKey=()=>JSON.stringify([cart,pg,rec]);
@@ -1490,15 +1496,20 @@ function renderPay(base){
   const op=(v,t)=>`<option value="${v}"${rec===v?" selected":""}>${t}</option>`;
   box.innerHTML=`<label for="rec" style="font-size:12.5px;color:var(--muted)">Como você vai receber?</label>
     <select id="rec">${op("entrega",`Entrega em Montes Claros (${entregaMOC(base)?brl(entregaMOC(base)):"grátis"})`)}${op("retirar","Vou retirar na TremD (sem taxa)")}</select>
+    <div class="cli"><label for="cli-nome">Seu nome</label><input id="cli-nome" autocomplete="name" maxlength="80" value="${escH(cli.nome||"")}">
+    <label for="cli-whats">Seu WhatsApp (com DDD)</label><input id="cli-whats" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(38) 99999-9999" value="${escH(cli.whats||"")}">
+    ${rec==="retirar"?"":`<label for="cli-end">Endereço de entrega (rua, número, bairro e um ponto de referência)</label><textarea id="cli-end" rows="2" maxlength="300" autocomplete="street-address">${escH(cli.endereco||"")}</textarea>`}</div>
     <button class="pill pay" type="button" id="pay-go">${payTxt(c)}</button>
     <small>Total ${brl(c.tot)}, com ${rec==="retirar"?"retirada na TremD (sem entrega)":ent?`entrega em Montes Claros (${brl(ent)})`:"entrega grátis em Montes Claros"} e taxas do cartão. Pagamento seguro pelo Asaas. Fora de Montes Claros? Combine o frete no WhatsApp antes.</small><span class="pay-err" id="pay-err"></span>`;
 }
 const payTxt=c=>`Pagar agora: ${c.n}x de ${brl(c.par)}${rec==="retirar"?"":" com entrega"}`;
 async function gerarLink(){
   const b=$("pay-go"), base=cardBase(), ent=taxaEnt(base), c=cartao(base+ent,+pg), key=payKey();
+  const falta=!cli.nome||cli.nome.trim().length<3?"cli-nome":(cli.whats||"").replace(/\D/g,"").length<10?"cli-whats":rec!=="retirar"&&(cli.endereco||"").trim().length<8?"cli-end":"";
+  if(falta){ $("pay-err").textContent=falta==="cli-nome"?"Digite seu nome.":falta==="cli-whats"?"Digite seu WhatsApp com DDD.":"Digite o endereço de entrega."; $(falta).focus(); return; }
   b.disabled=true; b.textContent="Gerando link…"; $("pay-err").textContent="";
   try{
-    const r=await fetch(PAGAMENTO_URL.replace(/\/$/,"")+"/link",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({itens:Object.entries(cart).map(([id,q])=>({id,q})),parcelas:+pg,entrega:rec!=="retirar",total:c.tot})});
+    const r=await fetch(PAGAMENTO_URL.replace(/\/$/,"")+"/link",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({itens:Object.entries(cart).map(([id,q])=>({id,q})),parcelas:+pg,entrega:rec!=="retirar",total:c.tot,cliente:{nome:cli.nome,whats:cli.whats,endereco:rec==="retirar"?"":cli.endereco}})});
     const d=await r.json().catch(()=>({}));
     if(!r.ok||!/^https:\/\/[^"<>\s]+$/.test(d.url||"")) throw new Error(d.erro||"Não consegui gerar o link agora.");
     payLink={key,url:d.url,ref:d.ref,teste:d.teste}; renderCart(); updateBar();
@@ -1551,6 +1562,8 @@ function copyTxt(txt,ok,ok2){ const t=$("toast"); const show=m=>{t.textContent=m
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>show(ok)).catch(()=>{ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");show(ok2)}catch(e){show("Não deu para copiar")} ta.remove(); }); }
 $("copy").addEventListener("click",()=>copyTxt(message(),"Lista copiada. Cole no WhatsApp ou no direct.","Lista copiada"));
 $("cc").addEventListener("click",e=>{ if(e.target.closest("#pay-go")) gerarLink(); });
+$("cc").addEventListener("input",e=>{ const k={"cli-nome":"nome","cli-whats":"whats","cli-end":"endereco"}[e.target.id]; if(!k) return;
+  cli[k]=e.target.value; $("pay-err").textContent=""; try{localStorage.setItem("tremd-cli",JSON.stringify(cli))}catch(er){} });
 $("cc").addEventListener("change",e=>{ if(e.target.id!=="rec") return; rec=e.target.value; try{localStorage.setItem("tremd-rec",rec)}catch(er){} renderCart(); updateBar(); });
 $("pg").addEventListener("change",e=>{ pg=e.target.value; try{localStorage.setItem("tremd-pg",pg)}catch(er){} renderCart(); updateBar(); });
 if(PAGAMENTO_URL&&IMPRESSORA.preco){ $("prt-pay").hidden=false;
