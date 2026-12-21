@@ -475,6 +475,27 @@ header.nav .brand svg { width: clamp(120px, 30vw, 170px); height: auto; display:
 .vitrine .cat { aspect-ratio: auto; min-height: 110px; }
 .vitrine .cat small { display: none; }
 .vitrine .pr-img .swipe { display: none; }
+@media (min-width: 981px) {
+  .vitrine .promo { grid-template-columns: 118px 1fr; gap: 14px; padding: 10px 12px; align-items: center; }
+  .vitrine .pr-img { aspect-ratio: 3/4; }
+  .vitrine .pr-img .flag { font-size: 9px; padding: 2px 5px; top: 5px; left: 5px; }
+  .vitrine .pr-img figcaption, .vitrine .pr-img .gnav { display: none; }
+  .vitrine .kick { font-size: 10px; margin-bottom: 2px; }
+  .vitrine .promo h2 { font-size: 17px; margin-bottom: 2px; }
+  .vitrine .pr-price { font-size: 22px; } .vitrine .pr-price small { font-size: 13px; } .vitrine .pr-pix { font-size: 13px; } .vitrine .pr-cc { font-size: 13px; }
+  .vitrine .pr-gift { margin-top: 4px; font-size: 12px; padding: 2px 8px 2px 3px; } .vitrine .pr-gift img { width: 30px; }
+  .vitrine .pr-more { display: inline-block; vertical-align: middle; margin: 4px 0 0 8px; font-size: 12.5px; }
+  .vitrine .pr-more[open] { display: block; margin-left: 0; }
+  .vitrine .promo .pr-pay { display: inline-flex; margin: 8px 6px 0 0; vertical-align: middle; } .vitrine .pr-pay small { display: none; }
+  .vitrine .promo .links { display: inline-flex; margin-top: 8px; vertical-align: middle; gap: 6px; }
+  .vitrine .promo .pill { font-size: 12.5px; padding: 6px 12px; }
+  .vitrine { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: stretch; }
+  .vitrine .cat { min-height: 0; }
+  .vitrine .cat img { position: absolute; inset: 0; }
+  .vitrine .promo .pill, .vitrine .promo .pill.pay { font-size: 12.5px; padding: 6px 12px; min-height: 0; }
+  .vitrine .pr-row { gap: 0 10px; }
+  .vitrine .promo h2 { font-size: 16px; }
+}
 @media (max-width: 980px) { .vitrine { grid-template-columns: 1fr; } .vitrine .cats { order: -1; } .vitrine .cat { aspect-ratio: 4/3; min-height: 0; } }
 @media (max-width: 760px) { .vitrine { padding-inline: 0; gap: 14px; padding-top: 14px; } .vitrine .cats { padding-inline: 16px; } .vitrine .promo { grid-template-columns: 100px 1fr; gap: 4px 12px; margin-inline: 16px; } .vitrine .cat { aspect-ratio: 1; } }
 /* destaque impressora */
