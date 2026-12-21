@@ -12,19 +12,21 @@ ok(Object.keys(site).length === Object.keys(cat.preco).length, `qtd produtos ${O
 for (const [id, p] of Object.entries(site)) ok(cat.preco[id] === p, `${id}: site ${p}, lido ${cat.preco[id]}`);
 ok(JSON.stringify(cat.promo) === JSON.stringify(ctx.PROMO), "promo " + JSON.stringify(cat.promo));
 ok(cat.esg.has("FIL-006"), "esgotado lido");
-// cálculo
-const r = calcular(cat, [{ id: "FIL-054", q: 2 }], 3);
-ok(r.produtos === 170 && r.entrega === 10 && r.tot === cartao(180, 3).tot, "pedido simples " + JSON.stringify(r));
-const rr = calcular(cat, [{ id: "FIL-054", q: 2 }], 3, false);
-ok(rr.entrega === 0 && rr.tot === cartao(170, 3).tot && rr.retirada, "retirada sem entrega");
+// cálculo (com um rolo que tenha 2+ em estoque e sem promoção, para o teste não quebrar quando algo esgota)
+const R = Object.keys(cat.preco).find(id => id.startsWith("FIL-") && !cat.esg.has(id) && cat.estoque[id] >= 2 && !cat.promo[id] && !cat.faixas[id] && cat.preco[id]);
+const PR = cat.preco[R];
+const r = calcular(cat, [{ id: R, q: 2 }], 3);
+ok(r.produtos === 2 * PR && r.entrega === (2 * PR >= 250 ? 0 : 10) && r.tot === cartao(2 * PR + r.entrega, 3).tot, "pedido simples " + JSON.stringify(r));
+const rr = calcular(cat, [{ id: R, q: 2 }], 3, false);
+ok(rr.entrega === 0 && rr.tot === cartao(2 * PR, 3).tot && rr.retirada, "retirada sem entrega");
 const t = (f, m) => { try { f(); ok(false, m); } catch (e) { ok(e.publico, m + ": " + e.message); } };
 t(() => calcular(cat, [{ id: "FIL-006", q: 1 }], 1), "esgotado recusado");
 t(() => calcular(cat, [{ id: "SRV-002", q: 1 }], 1), "a combinar recusado");
 t(() => calcular(cat, [{ id: "FRA-001", q: 2 }], 1), "fracionado só 1");
 t(() => calcular(cat, [{ id: "ACE-015", q: 9 }], 1), "estoque limitado");
-t(() => calcular(cat, [{ id: "FIL-054", q: 1 }], 13), "13 parcelas recusado");
+t(() => calcular(cat, [{ id: R, q: 1 }], 13), "13 parcelas recusado");
 t(() => calcular(cat, [{ id: "XXX-001", q: 1 }], 1), "produto inexistente");
-t(() => calcular(cat, [{ id: "FIL-054", q: 1.5 }], 1), "quantidade fracionada");
+t(() => calcular(cat, [{ id: R, q: 1.5 }], 1), "quantidade fracionada");
 // desconto por quantidade (FAIXAS)
 ok(calcular(cat, [{ id: "PAP-001", q: 9 }], 1, false).produtos === 9, "papel 9 folhas a 1");
 ok(calcular(cat, [{ id: "PAP-001", q: 10 }], 1, false).produtos === 9, "papel 10 folhas a 0,90");
@@ -33,12 +35,12 @@ ok(calcular(cat, [{ id: "PAP-009", q: 50 }], 1, false).produtos === 35, "pacote 
 ok(calcular(cat, [{ id: "PAP-010", q: 50 }], 1, false).produtos === 37, "pacote 50 a 37");
 ok(calcular(cat, [{ id: "PAP-005", q: 10 }], 1, false).produtos === 60, "adesivo sem faixa");
 // impressora: 10x sem juros, valor cheio, sem entrega
-ok(cat.impressora && cat.impressora.preco === 4200 && cat.impressora.parcelas === 10, "impressora lida " + JSON.stringify(cat.impressora));
+ok(cat.impressora && cat.impressora.preco > 0 && cat.impressora.parcelas === 10, "impressora lida " + JSON.stringify(cat.impressora));
 const ri = calcular(cat, [{ id: "PRT-001", q: 1 }], 10);
-ok(ri.tot === 4200 && ri.par === 420 && ri.n === 10 && ri.entrega === 0, "impressora 10x de 420 " + JSON.stringify(ri));
+ok(ri.tot === cat.impressora.preco && ri.par === Math.round(cat.impressora.preco / 10 * 100) / 100 && ri.n === 10 && ri.entrega === 0, "impressora em 10x " + JSON.stringify(ri));
 t(() => calcular(cat, [{ id: "PRT-001", q: 1 }], 11), "impressora em 11x recusada");
 t(() => calcular(cat, [{ id: "PRT-001", q: 2 }], 10), "2 impressoras recusado");
-t(() => calcular(cat, [{ id: "PRT-001", q: 1 }, { id: "FIL-054", q: 1 }], 10), "impressora junto com filamento recusado");
+t(() => calcular(cat, [{ id: "PRT-001", q: 1 }, { id: R, q: 1 }], 10), "impressora junto com filamento recusado");
 t(() => calcular(cat, [{ id: "PRT-002", q: 1 }], 10), "outra impressora recusada");
 t(() => calcular({ ...cat, impressora: null }, [{ id: "PRT-001", q: 1 }], 10), "impressora vendida recusada");
 // kits: no cartão vale o preço cheio (os 5% do kit são só no Pix) e kit com rolo esgotado some
