@@ -223,12 +223,6 @@
 <g:availability>in_stock</g:availability><g:price>120.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Easy Print</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Skin (Nude)</g:color><g:material>PETG</g:material>
 <g:product_type>Filamentos &gt; PETG</g:product_type></item>
-<item><g:id>FIL-068</g:id><g:title>Filamento PETG Transparente Masterprint 1,75 mm 1 kg</g:title>
-<g:description>O PETG é mais resistente e um pouco flexível, aguenta mais calor e umidade que o PLA e quase não empena. Bom para peças funcionais, suportes, utilidades e peças que ficam ao ar livre. Rolo de 1 kg, 1,75 mm, acabamento translúcido. Pronta entrega em Montes Claros – MG.</g:description>
-<g:link>https://tremd3d.com.br/filamento/petg-transparente-masterprint-fil-068.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-068.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-068-real.jpg</g:additional_image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-068-real2.jpg</g:additional_image_link>
-<g:availability>in_stock</g:availability><g:price>85.00 BRL</g:price><g:condition>new</g:condition>
-<g:brand>Masterprint</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Transparente</g:color><g:material>PETG</g:material>
-<g:product_type>Filamentos &gt; PETG</g:product_type></item>
 <item><g:id>FIL-136</g:id><g:title>Filamento PETG Transparente Print Pulse 1,75 mm 1 kg</g:title>
 <g:description>O PETG é mais resistente e um pouco flexível, aguenta mais calor e umidade que o PLA e quase não empena. Bom para peças funcionais, suportes, utilidades e peças que ficam ao ar livre. Rolo de 1 kg, 1,75 mm, acabamento translúcido. Pronta entrega em Montes Claros – MG.</g:description>
 <g:link>https://tremd3d.com.br/filamento/petg-transparente-print-pulse-fil-136.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-136.jpg</g:image_link>
@@ -720,6 +714,12 @@
 <g:link>https://tremd3d.com.br/filamento/petg-preto-brilho-polimus-fil-051.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-051.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-051-real.jpg</g:additional_image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-051-real2.jpg</g:additional_image_link>
 <g:availability>out_of_stock</g:availability><g:price>85.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Polimus</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Preto Brilho</g:color><g:material>PETG</g:material>
+<g:product_type>Filamentos &gt; PETG</g:product_type></item>
+<item><g:id>FIL-068</g:id><g:title>Filamento PETG Transparente Masterprint 1,75 mm 1 kg</g:title>
+<g:description>O PETG é mais resistente e um pouco flexível, aguenta mais calor e umidade que o PLA e quase não empena. Bom para peças funcionais, suportes, utilidades e peças que ficam ao ar livre. Rolo de 1 kg, 1,75 mm, acabamento translúcido. Pronta entrega em Montes Claros – MG.</g:description>
+<g:link>https://tremd3d.com.br/filamento/petg-transparente-masterprint-fil-068.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-068.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-068-real.jpg</g:additional_image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-068-real2.jpg</g:additional_image_link>
+<g:availability>out_of_stock</g:availability><g:price>85.00 BRL</g:price><g:condition>new</g:condition>
+<g:brand>Masterprint</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Transparente</g:color><g:material>PETG</g:material>
 <g:product_type>Filamentos &gt; PETG</g:product_type></item>
 <item><g:id>FIL-049</g:id><g:title>Filamento PLA Azul Hyper Speed Masterprint 1,75 mm 1 kg</g:title>
 <g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento sólido. Pronta entrega em Montes Claros – MG.</g:description>
