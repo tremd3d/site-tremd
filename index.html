@@ -1548,8 +1548,11 @@ function items(modo=pg){ return ALL.filter(f=>f.id in cart).map(f=>{ const n=car
 const brindeOk = () => BRINDE.restam > 0 && !ESG.has(BRINDE.id);
 function totals(it,modo=pg){ const rolos=it.reduce((s,x)=>s+pbRolos(x.f,x.n),0), pct=rolos>=PB.min?PB.pct:0, elig=it.reduce((s,x)=>s+(pbRolos(x.f,x.n)?x.sub:0),0);
   const prog=modo==="pix"&&pct?Math.round((elig-Math.floor(elig*(1-pct/100)))*100)/100:0, brinde=modo==="pix"&&rolos>=BRINDE.rolos&&brindeOk();
-  return {total:it.reduce((s,x)=>s+x.sub,0)-prog, off:it.reduce((s,x)=>s+x.off,0), prog, pct, rolos, elig, brinde, un:it.reduce((s,x)=>s+x.n,0), comb:it.some(x=>x.u==null)}; }
-const pixProg=()=>totals(items("pix"),"pix").prog;
+  // 5% no Pix nos DEMAIS itens (22/12, automático): soma o que não ganhou os 5% de preto/branco nem outra promoção; de R$ 200 para cima, 5% off neles
+  const resto=it.reduce((s,x)=>s+((pct&&pbRolos(x.f,x.n))||x.off?0:x.sub),0), pix5=modo==="pix"&&resto>=PIX5.min?Math.round((resto-Math.floor(resto*(1-PIX5.pct/100)))*100)/100:0;
+  return {total:it.reduce((s,x)=>s+x.sub,0)-prog-pix5, off:it.reduce((s,x)=>s+x.off,0), prog, pix5, resto, pct, rolos, elig, brinde, un:it.reduce((s,x)=>s+x.n,0), comb:it.some(x=>x.u==null)}; }
+const PIX5 = {min: 200, pct: 5};
+const pixProg=()=>{ const t=totals(items("pix"),"pix"); return t.prog+t.pix5; };
 // caixa do carrinho: o que já ganhou, quantos rolos faltam e quanto falta para a entrega grátis
 function progBox(t,curto=false){
   const br=brindeOk(), pix=pg==="pix", s=n=>n>1?"s":"";
@@ -1574,16 +1577,16 @@ function message(){
   if(!it.length) return "Olá! Vi o catálogo da TremD e quero saber mais.";
   const t=totals(it);
   return "Olá! Vi o catálogo da TremD e quero:\n"+it.map(({f,n,u,sub,off})=>`• ${n}x ${label(f)} - ${u==null?"valor a combinar":n>1?`${brl(u)} cada = ${brl(sub)}`:brl(u)}${off?" (promoção)":""}${CHEG.has(f.id)?" [reserva, chegando]":""}${f.pede?"\n   "+f.pede:""}`).join("\n")
-    +`\n\nTotal: ${brl(t.total)}${t.comb?" + itens a combinar":""} (${qtd(it)})`+(t.off?`\nDescontos (quantidade): ${brl(t.off)}`:"")+(t.prog?`\n5% off no Pix (${t.rolos} rolos preto/branco): ${brl(t.prog)}`:"")+(t.brinde?`\nBrinde: 1 ${BRINDE.nome} (${BRINDE.rolos}+ rolos no Pix)`:"")
+    +`\n\nTotal: ${brl(t.total)}${t.comb?" + itens a combinar":""} (${qtd(it)})`+(t.off?`\nDescontos (quantidade): ${brl(t.off)}`:"")+(t.prog?`\n5% off no Pix (${t.rolos} rolos preto/branco): ${brl(t.prog)}`:"")+(t.pix5?`\n5% off no Pix nos demais itens (acima de R$ 200): ${brl(t.pix5)}`:"")+(t.brinde?`\nBrinde: 1 ${BRINDE.nome} (${BRINDE.rolos}+ rolos no Pix)`:"")
     +`\nPagamento: ${pg==="pix"||!t.total?"Pix":payLink&&payLink.key===payKey()?`Cartão de crédito ${pg}x, link gerado no site (pedido ${payLink.ref}): ${payLink.url}\nRecebimento: ${rec==="retirar"?"vou retirar na TremD":"entrega em Montes Claros"}`:pgTxt(t.total)+". Pode mandar o link de pagamento?"}`;
 }
-// os 5% do Pix acima de R$ 200 valem só sobre o que NÃO entrou nos 5% dos rolos preto/branco (não somam)
-function cond(t){ const px=totals(items("pix"),"pix"), resto=px.total+px.prog-(px.pct?px.elig:0);
-  return `${t.total>=250?"Frete grátis em Montes Claros – MG! ":"Entrega em Montes Claros – MG: R$ 10, grátis acima de R$ 250. "}${resto>=200?"Pix com 5% off nos demais itens.":""}`; }
+// os 5% do Pix acima de R$ 200 valem só sobre o que NÃO entrou nos 5% dos rolos preto/branco (não somam). Já saem no total do Pix.
+function cond(t){ const px=totals(items("pix"),"pix"), falta=PIX5.min-px.resto;
+  return `${t.total>=250?"Frete grátis em Montes Claros – MG! ":"Entrega em Montes Claros – MG: R$ 10, grátis acima de R$ 250. "}${px.pix5?(pg==="pix"?"":`No Pix, os demais itens saem com 5% off (−${brl(px.pix5)}).`):px.resto>0&&falta<=100?`Faltam ${brl(falta)} nos demais itens para 5% off no Pix.`:""}`; }
 function updateBar(){
   const it=items(), t=totals(it);
   $("sum").innerHTML = it.length
-    ? `${qtd(it)} · <span>${brl(t.total)}</span>${t.off+t.prog?` <em style="font-style:normal;color:#8fd19e;font-size:12px">(−${brl(t.off+t.prog)})</em>`:""}<small>${t.rolos?progBox(t,true):cond(t)}</small>${t.total?`<button type="button" class="sim" id="sim">💳 ou ${CARTAO.max}x de ${brl(cartao(cardBase(),CARTAO.max).par)} no cartão · <u>simular parcelas</u></button>`:""}`
+    ? `${qtd(it)} · <span>${brl(t.total)}</span>${t.off+t.prog+t.pix5?` <em style="font-style:normal;color:#8fd19e;font-size:12px">(−${brl(t.off+t.prog+t.pix5)})</em>`:""}<small>${t.rolos?progBox(t,true):cond(t)}</small>${t.total?`<button type="button" class="sim" id="sim">💳 ou ${CARTAO.max}x de ${brl(cartao(cardBase(),CARTAO.max).par)} no cartão · <u>simular parcelas</u></button>`:""}`
     : `Nenhum item escolhido<small>Toque em Quero nos produtos que você quer</small>`;
   $("open-cart").hidden=!it.length;
   $("cart-n").hidden=!t.un; $("cart-n").textContent=t.un; $("cart-top").setAttribute("aria-label",t.un?`Abrir carrinho, ${t.un} ${t.un>1?"itens":"item"}`:"Abrir carrinho");
@@ -1605,7 +1608,7 @@ function renderCart(){
     </div>`).join("") : `<p class="cart-empty">Seu pedido está vazio.<br>Toque em <b>Quero</b> nos produtos.</p>`;
   $("cart-f").hidden=!it.length;
   renderPg(cardBase());
-  $("cart-tot").innerHTML = it.length ? `${progBox(t)}${t.off+t.prog?`<div class="ln"><span>Subtotal</span><span>${brl(t.total+t.off+t.prog)}</span></div>`:""}${t.off?`<div class="ln dsc"><span>Descontos (quantidade)</span><span>−${brl(t.off)}</span></div>`:""}${t.prog?`<div class="ln dsc"><span>5% off no Pix (${t.rolos} rolos preto/branco)</span><span>−${brl(t.prog)}</span></div>`:""}${t.brinde?`<div class="ln dsc"><span>🎁 Brinde: ${BRINDE.nome}</span><span>grátis</span></div>`:""}<div class="ln tot"><span>Total (${qtd(it)})</span><span>${brl(t.total)}${t.comb?" + a combinar":""}</span></div><small>${cond(t)} O WhatsApp abre com o pedido pronto, é só tocar em enviar.</small>` : "";
+  $("cart-tot").innerHTML = it.length ? `${progBox(t)}${t.off+t.prog+t.pix5?`<div class="ln"><span>Subtotal</span><span>${brl(t.total+t.off+t.prog+t.pix5)}</span></div>`:""}${t.off?`<div class="ln dsc"><span>Descontos (quantidade)</span><span>−${brl(t.off)}</span></div>`:""}${t.prog?`<div class="ln dsc"><span>5% off no Pix (${t.rolos} rolos preto/branco)</span><span>−${brl(t.prog)}</span></div>`:""}${t.pix5?`<div class="ln dsc"><span>5% off no Pix nos demais itens</span><span>−${brl(t.pix5)}</span></div>`:""}${t.brinde?`<div class="ln dsc"><span>🎁 Brinde: ${BRINDE.nome}</span><span>grátis</span></div>`:""}<div class="ln tot"><span>Total (${qtd(it)})</span><span>${brl(t.total)}${t.comb?" + a combinar":""}</span></div><small>${cond(t)} O WhatsApp abre com o pedido pronto, é só tocar em enviar.</small>` : "";
 }
 function renderPg(base){
   if(!base){ $("cc").hidden=true; return; } $("cc").hidden=false;
