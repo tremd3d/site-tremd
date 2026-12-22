@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Filamento PLA e PETG em Montes Claros – MG | TremD Impressões 3D</title>
-<meta name="description" content="Filamento PLA e PETG a pronta entrega em Montes Claros – MG: silk, translúcido, matte e metálico. Acessórios para impressora 3D, tintas e pincéis para pintura de peças 3D, papelaria, peças impressas sob encomenda e serviços. Peça pelo WhatsApp.">
+<title>Filamento 3D PLA e PETG em Montes Claros (MOC) | TremD</title>
+<meta name="description" content="Loja de filamento 3D perto de você em Montes Claros – MG (MOC): filamento PLA, PETG, ABS e TPU a pronta entrega, silk, translúcido, fosco e metálico. Acessórios para impressora 3D, tintas e pincéis para pintura de peças 3D, papelaria, peças impressas sob encomenda e serviços. Peça pelo WhatsApp.">
 <link rel="canonical" href="https://tremd3d.com.br/">
 <meta name="theme-color" content="#f7931e">
 <meta property="og:type" content="website">
@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://tremd3d.com.br/">
 <meta property="og:image" content="https://tremd3d.com.br/img/PRT-001.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23f7931e'%3ETD%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "TremD Impressões 3D", "url": "https://tremd3d.com.br/", "image": "https://tremd3d.com.br/img/PRT-001.jpg", "description": "Filamentos PLA, PETG, ABS e TPU a pronta entrega, acessórios para impressora 3D, tintas acrílicas, pincéis, primer e verniz para pintura de peças 3D, papel fotográfico adesivo, peças impressas sob encomenda e serviços de impressão 3D em Montes Claros – MG.", "telephone": "+55-38-99981-1981", "address": {"@type": "PostalAddress", "addressLocality": "Montes Claros", "addressRegion": "MG", "addressCountry": "BR"}, "areaServed": {"@type": "City", "name": "Montes Claros"}, "sameAs": ["https://www.instagram.com/tremd_impressoes3d/"], "paymentAccepted": "Pix, cartão de crédito", "priceRange": "R$"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "TremD Impressões 3D", "alternateName": "TremD", "url": "https://tremd3d.com.br/", "openingHours": "Mo-Sa 08:00-20:00", "currenciesAccepted": "BRL", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Filamentos 3D em Montes Claros", "url": "https://tremd3d.com.br/filamento/"}, "image": "https://tremd3d.com.br/img/PRT-001.jpg", "description": "Filamentos PLA, PETG, ABS e TPU a pronta entrega, acessórios para impressora 3D, tintas acrílicas, pincéis, primer e verniz para pintura de peças 3D, papel fotográfico adesivo, peças impressas sob encomenda e serviços de impressão 3D em Montes Claros – MG.", "telephone": "+55-38-99981-1981", "address": {"@type": "PostalAddress", "addressLocality": "Montes Claros", "addressRegion": "MG", "addressCountry": "BR"}, "areaServed": {"@type": "City", "name": "Montes Claros", "alternateName": "MOC"}, "sameAs": ["https://www.instagram.com/tremd_impressoes3d/"], "paymentAccepted": "Pix, cartão de crédito", "priceRange": "R$"}</script>
 
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,6 +90,16 @@ main .wrap { padding-block: 24px 140px; }
 .dots { position: absolute; bottom: 8px; right: 8px; display: flex; gap: 4px; z-index: 2; }
 .dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(0,0,0,.25); }
 .dots i.on { background: var(--orange); }
+.gnav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); background: rgba(255,255,255,.92); color: var(--ink); font: 700 22px/1 var(--display); display: none; place-items: center; padding: 0 0 3px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.15); opacity: 0; transition: opacity .15s; }
+.gnav.prev { left: 6px; } .gnav.next { right: 6px; }
+.gnav:hover { background: var(--orange); }
+@media (hover: hover) and (pointer: fine) {
+  .gnav { display: grid; }
+  .stage:hover .gnav, .pr-img:hover .gnav, .gnav:focus-visible, .slides:focus-visible ~ .gnav { opacity: 1; }
+  .dots { gap: 2px; }
+  .dots i { cursor: pointer; width: 9px; height: 9px; border: 3px solid transparent; background-clip: padding-box; box-sizing: content-box; }
+}
+.slides:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
 .swipe { position: absolute; top: 8px; right: 8px; font-size: 10px; color: var(--muted); background: rgba(255,255,255,.9); padding: 1px 6px; border-radius: 4px; z-index: 2; }
 .stage.draw { background: linear-gradient(180deg, #f3f1ed, #ebe8e2); }
 .badge { position: absolute; top: 8px; left: 8px; font: 800 11px var(--display); letter-spacing: .08em; background: var(--ink); color: #fff; padding: 3px 8px; border-radius: 6px; z-index: 2; }
@@ -183,6 +193,17 @@ main .wrap { padding-block: 24px 140px; }
 .rev .who { min-width: 0; font-size: 13px; color: var(--muted); }
 .rev .who b { display: block; color: var(--ink); font-size: 14px; }
 .revs-empty { background: #fff; border: 1px dashed var(--line); border-radius: 14px; padding: 18px; color: var(--muted); margin: 0; }
+#avaliacoes [hidden] { display: none !important; }
+.rev .stars { align-self: flex-start; }
+.revs-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill.rate { background: var(--orange); color: var(--ink); border: 1.5px solid var(--orange); }
+.revs-dist { display: grid; gap: 3px; margin: 8px 0 2px; max-width: 300px; font-size: 12px; color: var(--muted); }
+.revs-dist div { display: grid; grid-template-columns: 22px 1fr 26px; align-items: center; gap: 8px; }
+.revs-dist span { height: 7px; border-radius: 9px; background: #ece8e1; overflow: hidden; }
+.revs-dist span i { display: block; height: 100%; background: #f5a623; border-radius: 9px; }
+.revs-dist b { font-weight: 600; text-align: right; }
+.revs-dist em { font-style: normal; }
+.revs-note { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
 .revs-src { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
 .revs-src a { color: var(--orange-ink); font-weight: 600; }
 @media (max-width: 600px) { .revs-list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .rev { scroll-snap-align: start; } }
@@ -225,17 +246,6 @@ main .wrap { padding-block: 24px 140px; }
 .cart-f { border-top: 1.5px solid var(--ink); padding: 12px 18px 16px; display: grid; gap: 8px; }
 .cart-f .ln { display: flex; justify-content: space-between; font-size: 14px; }
 .cart-f .ln.dsc { color: #2e7d32; font-weight: 700; }
-.prog { background: #fff7ec; border: 1px solid #f7c98a; border-radius: 12px; padding: 10px 12px 8px; margin-bottom: 10px; font-size: 13px; color: #3a2a12; }
-.prog-t b { color: #111; }
-.prog-bar { position: relative; height: 8px; background: #eadfce; border-radius: 99px; margin: 12px 14px 42px; }
-.prog-bar i { display: block; height: 100%; background: linear-gradient(90deg,#f7931e,#2e9e5b); border-radius: 99px; transition: width .4s; }
-.prog-bar span { position: absolute; top: -5px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; font-size: 10.5px; color: #8a7a64; white-space: nowrap; }
-.prog-bar span::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: #eadfce; border: 2px solid #fff; margin-bottom: 1px; }
-.prog-bar span.on::before { background: #2e9e5b; }
-.prog-bar span b { font-size: 11px; color: #555; } .prog-bar span.on b { color: #2e7d32; }
-.prog-bar span:last-child { transform: translateX(-85%); }
-.prog-f { font-size: 12.5px; color: #5d4a2e; }
-.parc.progp { color: #c25e00; font-weight: 700; margin-top: 3px; }
 .cart-f .ln.tot { font: 900 20px var(--display); }
 .cart-f small { color: var(--muted); font-size: 12px; }
 .cart-f .acts { display: grid; gap: 8px; margin-top: 4px; }
@@ -260,6 +270,9 @@ main .wrap { padding-block: 24px 140px; }
 .cc td { padding: 3px 0; border-bottom: 1px solid var(--line); }
 .cc td + td { text-align: right; }
 #pay-box { display: grid; gap: 6px; }
+.cc .cli { display: grid; gap: 4px; }
+.cc .cli label { font-size: 12.5px; color: var(--muted); }
+.cc .cli input, .cc .cli textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); resize: vertical; }
 .cc .pill.pay { background: var(--ink); color: #fff; border-color: var(--ink); justify-content: center; font-weight: 800; width: 100%; }
 .cc .pay[disabled] { opacity: .6; cursor: wait; }
 .cc .pay-ok { display: grid; gap: 4px; background: #effaf8; border: 1.5px solid #32bcad; border-radius: 10px; padding: 8px 10px; font-size: 13px; }
@@ -269,6 +282,9 @@ main .wrap { padding-block: 24px 140px; }
 .card.esg { opacity: .72; }
 .card.esg .stage img, .card.esg .stage .spool { filter: grayscale(1); }
 .esg-tag { position: absolute; top: 22px; left: -8px; z-index: 3; background: #c62828; color: #fff; font: 800 13px var(--display); letter-spacing: .12em; text-transform: uppercase; padding: 6px 16px; transform: rotate(-8deg); box-shadow: 0 4px 10px rgba(0,0,0,.25); pointer-events: none; }
+.cheg-tag small { display: block; font-size: 10px; letter-spacing: .04em; text-transform: none; font-weight: 700; }
+.un-tag { position: absolute; bottom: 8px; left: 8px; z-index: 2; font: 800 12px var(--display); color: #fff; background: rgba(33,33,33,.82); padding: 3px 8px; border-radius: 6px; letter-spacing: .03em; }
+.meta .cod { font-weight: 700; color: var(--ink, #222); }
 .cheg-tag.novo-tag { background: #2e7d32; font-size: 11px; letter-spacing: .06em; }
 .cheg-tag.novo-tag.peso-tag { background: #1565c0; }
 .cheg-tag { position: absolute; top: 22px; left: -8px; z-index: 3; background: #ef6c00; color: #fff; font: 800 13px var(--display); letter-spacing: .12em; text-transform: uppercase; padding: 6px 16px; transform: rotate(-8deg); box-shadow: 0 4px 10px rgba(0,0,0,.25); pointer-events: none; }
@@ -283,6 +299,24 @@ main .wrap { padding-block: 24px 140px; }
 #avise-dlg button { font: 700 14px var(--body); border-radius: 999px; padding: 9px 16px; cursor: pointer; border: 1.5px solid var(--ink); background: #fff; }
 #avise-dlg button[type=submit] { background: var(--orange); border-color: var(--orange); }
 #avise-dlg .ok { color: #2e7d32; font-weight: 700; }
+/* "Como conheceu a TremD?" (18/12): cartão no canto, não trava o site. Respondeu = some de vez (localStorage tremd-origem). Pular = volta na próxima visita (sessionStorage). */
+#origem { position: fixed; z-index: 35; right: 16px; bottom: var(--orig-b, 16px); width: min(360px, calc(100vw - 32px)); background: #fff; border: 1.5px solid var(--line); border-top: 5px solid var(--orange); border-radius: 16px; padding: 16px 16px 12px; box-shadow: 0 18px 44px rgba(0,0,0,.25); animation: orig-in .35s ease-out; }
+#origem[hidden] { display: none; }
+@keyframes orig-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+#origem h3 { margin: 0 26px 2px 0; font: 800 18px/1.2 var(--display); }
+#origem .sub { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+#origem .x { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border: 0; background: none; font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; border-radius: 50%; }
+#origem .ops { display: flex; flex-wrap: wrap; gap: 6px; }
+#origem .ops button { font: 600 13.5px var(--body); padding: 8px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--orange-soft); color: var(--ink); cursor: pointer; }
+#origem .ops button:hover, #origem .ops button:focus-visible { border-color: var(--orange); }
+#origem .outro { display: flex; gap: 6px; margin-top: 8px; }
+#origem .outro[hidden] { display: none; }
+#origem .outro input { flex: 1; min-width: 0; font: 15px var(--body); padding: 8px 10px; border: 1.5px solid #ccc; border-radius: 10px; }
+#origem .outro button { font: 700 13.5px var(--body); padding: 8px 14px; border-radius: 999px; border: 0; background: var(--orange); cursor: pointer; }
+#origem .pe { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+#origem .pular { font: 700 13px var(--body); background: none; border: 0; color: var(--ink); text-decoration: underline; cursor: pointer; padding: 6px 2px; white-space: nowrap; }
+#origem .ok { margin: 4px 0 2px; font-weight: 700; color: #2e7d32; }
+@media (max-width: 560px) { #origem { right: 10px; left: 10px; width: auto; } }
 .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: var(--orange); color: var(--ink); font-weight: 700; padding: 8px 14px; border-radius: 999px; z-index: 30; }
 
 @media (max-width: 460px) {
@@ -354,14 +388,6 @@ header.nav .brand svg { width: clamp(120px, 30vw, 170px); height: auto; display:
 .sec-tag { position: absolute; right: -14px; bottom: -12px; background: var(--orange); color: #111; font: 900 24px/1 var(--display); padding: 8px 12px; border-radius: 14px; border: 3px solid #fff; transform: rotate(6deg); text-align: center; box-shadow: 0 8px 16px rgba(0,0,0,.35); }
 .sec-tag small { display: block; font-size: 12px; font-weight: 800; }
 @media (max-width: 760px) { .s-pics .sec-img { width: 140px; height: 140px; border-radius: 22px; } .sec-tag { font-size: 18px; right: -8px; } .hig.sec .hig-tips li { min-width: 0; padding: 6px 10px; } .hig.sec .hig-tips b { font-size: 15px; } .hig.sec .hig-tips span { font-size: 11px; } }
-.pg-pics { position: absolute; inset: 0; }
-.pg-pics img { position: absolute; width: 40%; aspect-ratio: 3/4; object-fit: cover; border-radius: 16px; border: 4px solid #fff; background: #fff; box-shadow: 0 18px 30px rgba(0,0,0,.45); }
-.pg-pics .q1 { left: 2%; top: 22px; transform: rotate(-8deg); } .pg-pics .q2 { left: 30%; top: 0; z-index: 1; transform: rotate(1deg); } .pg-pics .q3 { right: 2%; top: 26px; transform: rotate(8deg); }
-.pg-tiers { position: absolute; z-index: 2; left: 50%; bottom: -8px; transform: translateX(-50%) rotate(-2deg); list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; }
-.pg-tiers li { background: var(--orange); color: var(--ink); border: 3px solid #fff; border-radius: 14px; padding: 7px 12px; text-align: center; font: 700 12px var(--body); box-shadow: 0 10px 20px rgba(0,0,0,.4); white-space: nowrap; }
-.pg-tiers li b { display: block; font: 900 26px/1 var(--display); }
-.pg-tiers li:last-child { background: #2e9e5b; color: #fff; }
-@media (max-width: 760px) { .pg-pics img { width: 30%; } .pg-pics .q1 { left: 8%; top: 6px; } .pg-pics .q2 { left: 35%; } .pg-pics .q3 { right: 8%; top: 8px; } .pg-tiers li { padding: 5px 9px; font-size: 11px; } .pg-tiers li b { font-size: 20px; } }
 .hig { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 22px; }
 .s-pics .hig-img { position: static; aspect-ratio: auto; width: 200px; height: 200px; object-fit: contain; background: #fff; border-radius: 30px; border: 4px solid #fff; transform: rotate(-5deg); box-shadow: 0 18px 30px rgba(0,0,0,.45); flex: none; }
 .hig-dev { width: 190px; height: 190px; border-radius: 34px; background: linear-gradient(160deg,#fdfdfb,#dcd8d0); box-shadow: 0 18px 30px rgba(0,0,0,.45), inset 0 -6px 0 rgba(0,0,0,.08); display: grid; place-items: center; transform: rotate(-5deg); flex: none; }
@@ -436,40 +462,79 @@ header.nav .brand svg { width: clamp(120px, 30vw, 170px); height: auto; display:
 @keyframes hx { from { left: 40px; } to { left: calc(100% - 74px); } }
 @media (prefers-reduced-motion: reduce) { .mq-in, .pr-gantry, .pr-head, .pr-obj b, .slide.on { animation: none !important; } .pr-obj b { opacity: 1; } }
 /* categorias */
-.cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding-block: 26px 6px; }
-.cat { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 4/3; color: #fff; text-decoration: none; background: #222; }
+.cats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; padding-block: 18px 4px; }
+.cat { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 4/3; color: #fff; text-decoration: none; background: #222; }
 .cat img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
 .cat:hover img { transform: scale(1.06); }
-.cat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(0,0,0,.78)); }
-.cat span { position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 1; font: 900 19px/1.1 var(--display); }
-.cat small { display: block; font: 500 12px var(--body); color: #e8e2d8; margin-top: 3px; }
-@media (max-width: 760px) { .cats { grid-template-columns: 1fr 1fr; gap: 10px; } .cat span { font-size: 16px; } }
+.cat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,.8)); }
+.cat span { position: absolute; left: 9px; right: 9px; bottom: 7px; z-index: 1; font: 900 15px/1.1 var(--display); }
+.cat small { display: block; font: 500 11px/1.2 var(--body); color: #e8e2d8; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1000px) { .cat small { display: none; } }
+@media (max-width: 760px) { .cats { grid-template-columns: repeat(3, 1fr); gap: 8px; padding-block: 14px 2px; } .cat { aspect-ratio: 1; border-radius: 10px; } .cat span { font-size: 13px; left: 7px; right: 7px; bottom: 6px; } }
+/* vitrine: impressora à esquerda, categorias 3x2 à direita */
+.vitrine { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; align-items: stretch; padding-block: 18px 6px; }
+.vitrine .promo { margin: 0; grid-template-columns: 150px 1fr; gap: 14px; }
+.vitrine .cats { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; padding: 0; gap: 8px; }
+.vitrine .cat { aspect-ratio: auto; min-height: 110px; }
+.vitrine .cat small { display: none; }
+.vitrine .pr-img .swipe { display: none; }
+@media (min-width: 981px) {
+  .vitrine .promo { grid-template-columns: 118px 1fr; gap: 14px; padding: 10px 12px; align-items: center; }
+  .vitrine .pr-img { aspect-ratio: 3/4; }
+  .vitrine .pr-img .flag { font-size: 9px; padding: 2px 5px; top: 5px; left: 5px; }
+  .vitrine .pr-img figcaption, .vitrine .pr-img .gnav { display: none; }
+  .vitrine .kick { font-size: 10px; margin-bottom: 2px; }
+  .vitrine .promo h2 { font-size: 17px; margin-bottom: 2px; }
+  .vitrine .pr-price { font-size: 22px; } .vitrine .pr-price small { font-size: 13px; } .vitrine .pr-pix { font-size: 13px; } .vitrine .pr-cc { font-size: 13px; }
+  .vitrine .pr-gift { margin-top: 4px; font-size: 12px; padding: 2px 8px 2px 3px; } .vitrine .pr-gift img { width: 30px; }
+  .vitrine .pr-more { display: inline-block; vertical-align: middle; margin: 4px 0 0 8px; font-size: 12.5px; }
+  .vitrine .pr-more[open] { display: block; margin-left: 0; }
+  .vitrine .promo .pr-pay { display: inline-flex; margin: 8px 6px 0 0; vertical-align: middle; } .vitrine .pr-pay small { display: none; }
+  .vitrine .promo .links { display: inline-flex; margin-top: 8px; vertical-align: middle; gap: 6px; }
+  .vitrine .promo .pill { font-size: 12.5px; padding: 6px 12px; }
+  .vitrine { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: stretch; }
+  .vitrine .cat { min-height: 0; }
+  .vitrine .cat img { position: absolute; inset: 0; }
+  .vitrine .promo .pill, .vitrine .promo .pill.pay { font-size: 12.5px; padding: 6px 12px; min-height: 0; }
+  .vitrine .pr-row { gap: 0 10px; }
+  .vitrine .promo h2 { font-size: 16px; }
+}
+@media (max-width: 980px) { .vitrine { grid-template-columns: 1fr; } .vitrine .cats { order: -1; } .vitrine .cat { aspect-ratio: 4/3; min-height: 0; } }
+@media (max-width: 760px) { .vitrine { padding-inline: 0; gap: 14px; padding-top: 14px; } .vitrine .cats { padding-inline: 16px; } .vitrine .promo { grid-template-columns: 100px 1fr; gap: 4px 12px; margin-inline: 16px; } .vitrine .cat { aspect-ratio: 1; } }
 /* destaque impressora */
-.promo { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: center; margin-top: 22px; margin-bottom: 6px; background: #fff; border: 2px solid var(--ink); border-radius: 18px; padding: 18px; box-shadow: 6px 6px 0 var(--orange); }
+.promo { display: grid; grid-template-columns: 170px 1fr; gap: 18px; align-items: center; margin-top: 16px; margin-bottom: 6px; background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 12px; box-shadow: 5px 5px 0 var(--orange); }
 .promo .wrap { padding: 0; }
 .pr-img { position: relative; }
-.pr-img { border-radius: 12px; overflow: hidden; aspect-ratio: 3/4; }
+.pr-img { border-radius: 10px; overflow: hidden; aspect-ratio: 1; }
 .pr-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pr-img .flag { z-index: 3; }
 .pr-img video { width: 100%; height: 100%; object-fit: cover; display: block; background: #111; }
 .flag { position: absolute; top: 10px; left: 10px; background: var(--orange); color: var(--ink); font: 800 12px var(--display); padding: 4px 10px; border-radius: 6px; text-transform: uppercase; letter-spacing: .06em; }
-.promo h2 { font: 900 clamp(22px, 3vw, 30px)/1.1 var(--display); margin: 0 0 8px; }
+.promo .kick { margin-bottom: 4px; }
+.promo h2 { font: 900 clamp(18px, 2.2vw, 22px)/1.15 var(--display); margin: 0 0 6px; }
+.pr-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.pr-more { font-size: 14px; margin-top: 6px; }
+.pr-more summary { cursor: pointer; font-weight: 800; color: var(--orange-ink); width: fit-content; }
+.pr-more[open] summary { margin-bottom: 6px; }
 .promo p { margin: 0 0 10px; color: var(--muted); }
 .promo ul { margin: 0 0 12px; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
-.pr-price { font: 900 34px var(--display); margin-bottom: 6px; }
-.pr-price small { font-size: 18px; margin-right: 3px; }
-.pr-cc { font-size: 15px; margin-bottom: 8px; }
+.pr-price { font: 900 26px var(--display); }
+.pr-price small { font-size: 15px; margin-right: 3px; }
+.pr-cc { font-size: 14px; }
 .pr-cc b { color: var(--orange-ink); }
 .pr-pix { font: 800 16px var(--body); color: var(--muted); }
-.pr-gift { display: flex; gap: 12px; align-items: center; max-width: 420px; background: #fff4e6; border: 1.5px dashed var(--orange); border-radius: 12px; padding: 8px 12px 8px 8px; font-size: 14px; margin-bottom: 10px; }
-.pr-gift img { width: 110px; height: auto; flex: none; border-radius: 10px; display: block; }
+.pr-gift { display: inline-flex; gap: 8px; align-items: center; background: #fff4e6; border: 1.5px dashed var(--orange); border-radius: 10px; padding: 3px 10px 3px 4px; font-size: 13px; margin: 6px 0 0; }
+.pr-gift img { width: 44px; height: auto; flex: none; border-radius: 10px; display: block; }
 .s-pics img.gift { width: 42%; aspect-ratio: 640/520; object-fit: contain; left: 26%; top: auto; bottom: -14px; z-index: 3; transform: rotate(-4deg); border-radius: 18px; }
 .pr-pay { display: grid; gap: 4px; max-width: 420px; margin: 4px 0 2px; }
 .pr-pay .pill.pay { background: var(--ink); color: #fff; border: 1.5px solid var(--ink); justify-content: center; font-weight: 800; font-size: 14px; cursor: pointer; }
 .pr-pay .pill.pay[disabled] { opacity: .6; cursor: wait; }
 .pr-pay small { color: var(--muted); font-size: 12.5px; }
 .pr-pay .pay-err { color: #b3261e; font-size: 12.5px; }
-@media (max-width: 760px) { .promo { grid-template-columns: 1fr; margin-inline: 16px; padding: 14px; box-shadow: 4px 4px 0 var(--orange); } .pr-img { aspect-ratio: 1; } }
+.promo .links { margin-top: 8px; }
+.promo .pr-pay { margin-top: 8px; max-width: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.promo .pr-pay .pill.pay { padding-inline: 18px; }
+@media (max-width: 760px) { .promo { grid-template-columns: 100px 1fr; gap: 4px 12px; align-items: start; margin-inline: 16px; padding: 10px; box-shadow: 4px 4px 0 var(--orange); } .promo .pr-img .flag { font-size: 9px; padding: 2px 5px; top: 5px; left: 5px; } .promo .pr-img .swipe, .promo .pr-img .gnav, .promo .pr-img figcaption { display: none; } .promo .pr-txt { display: contents; } .promo .pr-img { grid-row: span 3; } .promo .kick { font-size: 10px; letter-spacing: .08em; } .promo h2 { font-size: 16px; margin: 0; } .promo .pr-gift, .promo .pr-more, .promo .pr-pay, .promo .links { grid-column: 1 / -1; } .promo .pr-row { gap: 0 8px; } .promo .pr-pay .pill.pay { width: 100%; } .promo .links { margin-top: 6px; } .promo .links .pill { flex: 1; justify-content: center; } .pr-price { font-size: 22px; } .pr-cc { font-size: 13px; } .pr-pay small { font-size: 12px; } }
 /* rodapé */
 .site-foot { background: #fff; border-top: 4px solid var(--orange); padding: 30px 0 120px; font-size: 14px; }
 .f-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 22px; }
@@ -510,12 +575,28 @@ header.nav .toolbar .search input { padding-top: 8px; padding-bottom: 8px; }
   header.nav .toolbar .chip { font-size: 13px; padding: 5px 10px; }
   header.nav .toolbar .search { flex: 1 0 100%; max-width: none; }
 }
+/* chave de disponibilidade: Todos / Disponíveis / Chegando / Esgotados (pedido do Thiago, 21/12) */
+.estado { display: inline-flex; flex: none; background: #ecebe7; border-radius: 999px; padding: 3px; gap: 2px; }
+.estado button { font: 600 13px var(--body); border: 0; background: transparent; color: var(--muted); padding: 5px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.estado button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.estado button .n { opacity: .55; font-weight: 500; margin-left: 3px; font-size: 12px; }
+.estado button.av[aria-pressed="true"] { color: #1a7f3c; }
+.estado button.ch[aria-pressed="true"] { color: var(--orange-ink); }
+@media (min-width: 761px) {
+  header.nav .toolbar { flex-wrap: wrap; row-gap: 8px; }
+  header.nav .toolbar .chips { flex: 1 0 100%; }
+  header.nav .toolbar .search { flex: 0 1 320px; max-width: 320px; margin-left: auto; }
+}
+@media (max-width: 760px) {
+  header.nav .toolbar .estado { flex: 1 0 100%; display: flex; }
+  header.nav .toolbar .estado button { flex: 1 1 auto; padding: 4px 6px; font-size: 12.5px; }
+}
 </style>
 </head>
 <body>
 
 
-<div class="topbar" aria-label="Avisos"><div class="mq"><div class="mq-in"><span>Frete grátis em Montes Claros – MG acima de R$ 250</span><span>5% off no Pix a partir de R$ 200</span><span>Compre mais, pague menos: até 10% off em rolos pretos e brancos no Pix</span><span>Cartão de crédito em até 12x</span><span>Entrega R$ 10 em Montes Claros – MG</span><span>Filamentos PLA e PETG a pronta entrega</span><span>Peças personalizadas sob encomenda</span><span>Secamos seu filamento: R$ 10 por rolo</span><span>Frete grátis em Montes Claros – MG acima de R$ 250</span><span>5% off no Pix a partir de R$ 200</span><span>Compre mais, pague menos: até 10% off em rolos pretos e brancos no Pix</span><span>Cartão de crédito em até 12x</span><span>Entrega R$ 10 em Montes Claros – MG</span><span>Filamentos PLA e PETG a pronta entrega</span><span>Peças personalizadas sob encomenda</span><span>Secamos seu filamento: R$ 10 por rolo</span></div></div></div>
+<div class="topbar" aria-label="Avisos"><div class="mq"><div class="mq-in"><span>Frete grátis em Montes Claros – MG acima de R$ 250</span><span>5% off no Pix a partir de R$ 200</span><span>Cartão de crédito em até 12x</span><span>Entrega R$ 10 em Montes Claros – MG</span><span>Filamentos PLA e PETG a pronta entrega</span><span>Peças personalizadas sob encomenda</span><span>Secamos seu filamento: R$ 10 por rolo</span><span>Frete grátis em Montes Claros – MG acima de R$ 250</span><span>5% off no Pix a partir de R$ 200</span><span>Cartão de crédito em até 12x</span><span>Entrega R$ 10 em Montes Claros – MG</span><span>Filamentos PLA e PETG a pronta entrega</span><span>Peças personalizadas sob encomenda</span><span>Secamos seu filamento: R$ 10 por rolo</span></div></div></div>
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="TremD Impressões 3D, início"><svg xmlns="http://www.w3.org/2000/svg" viewBox="55 200 1160 420" role="img" aria-label="TremD Impressões 3D">
@@ -650,27 +731,14 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
   </div>
   <div class="wrap toolbar">
     <div class="chips" role="group" aria-label="Filtrar por categoria" id="chips"></div>
+    <div class="estado" role="group" aria-label="Mostrar por disponibilidade" id="estado"></div>
     <label class="search"><input id="q" type="search" placeholder="Buscar cor, marca…" aria-label="Buscar produto, cor ou marca"></label>
   </div>
 </header>
 
 <section class="hero" id="inicio" aria-roledescription="carrossel" aria-label="Destaques">
   <h1 class="sr">Filamento PLA e PETG em Montes Claros – MG | TremD Impressões 3D</h1>
-  <div class="slide on s-prog">
-    <div class="wrap s-in">
-      <div class="s-txt">
-        <span class="kick">Desconto progressivo · no Pix</span>
-        <h2 class="ht">Compre mais, pague menos.</h2>
-        <p>Junte rolos de <b>PLA e PETG preto e branco</b>, de qualquer marca, do jeito que quiser. Quanto mais rolos, maior o desconto no Pix, e o carrinho mostra quanto você já ganhou.</p>
-        <a class="cta" href="#produtos" data-chip="Kits">Montar meu pedido</a>
-      </div>
-      <div class="s-pics"><div class="pg-pics" aria-hidden="true">
-        <img src="img/FIL-021-real.jpg" alt="" class="q1"><img src="img/FIL-014-real.jpg" alt="" class="q2"><img src="img/FIL-057-real.jpg" alt="" class="q3">
-        <ol class="pg-tiers"><li><b>5%</b>2 rolos</li><li><b>7%</b>4 rolos</li><li><b>10%</b>6 ou mais</li></ol>
-      </div></div>
-    </div>
-  </div>
-  <div class="slide s-sec">
+  <div class="slide on s-sec">
     <div class="wrap s-in">
       <div class="s-txt">
         <span class="kick">Serviço · secagem de filamento</span>
@@ -765,20 +833,16 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
 
 <main id="produtos">
 
-<section class="cats wrap" aria-label="Compre por categoria">
-  <a href="#produtos" data-go="Filamentos" class="cat"><img src="img/FIL-047-real.jpg" alt=""><span>Filamentos<small>PLA, PETG, ABS e TPU</small></span></a>
-  <a href="#produtos" data-go="Acessórios" class="cat"><img src="img/ACE-003-real.jpg" alt=""><span>Acessórios<small>Placas, bicos, colas e mais</small></span></a>
-  <a href="#produtos" data-go="Tintas e pintura" class="cat"><img src="img/PIN-002.jpg" alt=""><span>Tintas e pintura<small>Tintas, pincéis, primer e verniz</small></span></a>
-  <a href="#produtos" data-go="Papelaria" class="cat"><img src="img/PAP-001.jpg" alt=""><span>Papelaria<small>Papel fotográfico, adesivo e sublimação</small></span></a>
-  <a href="#produtos" data-go="Impressos 3D" class="cat"><img src="img/PORT-2.jpg" alt=""><span>Impressos 3D<small>Peças prontas e sob encomenda</small></span></a>
-  <a href="#produtos" data-go="Serviços" class="cat"><img src="img/PORT-5.jpg" alt=""><span>Serviços<small>Secagem, ajuste e projetos</small></span></a>
-</section>
-
-<section class="promo wrap" aria-labelledby="promo-t">
-  <div class="pr-img"><span class="flag">Seminova</span><div class="slides" id="prslides"><figure class="vid"><video src="img/PRT-video.mp4" poster="img/PRT-002.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Flashforge AD5X imprimindo"></video><figcaption>Vídeo real</figcaption></figure><figure><img src="img/PRT-001.jpg" alt="Impressora 3D Flashforge AD5X com kit de fechamento amarelo" loading="lazy"></figure><figure><img src="img/PRT-002.jpg" alt="Flashforge AD5X imprimindo" loading="lazy"></figure></div><div class="dots" id="prdots"><i class="on"></i><i></i><i></i></div><span class="swipe">arraste ↔</span></div>
+<div class="vitrine wrap">
+<section class="promo" aria-labelledby="promo-t">
+  <div class="pr-img"><span class="flag">Seminova</span><div class="slides" id="prslides" tabindex="0" aria-label="Fotos da impressora"><figure class="vid"><video src="img/PRT-video.mp4" poster="img/PRT-002.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Flashforge AD5X imprimindo"></video><figcaption>Vídeo real</figcaption></figure><figure><img src="img/PRT-001.jpg" alt="Impressora 3D Flashforge AD5X com kit de fechamento amarelo" loading="lazy"></figure><figure><img src="img/PRT-002.jpg" alt="Flashforge AD5X imprimindo" loading="lazy"></figure></div><div class="dots" id="prdots"><i class="on"></i><i></i><i></i></div><span class="swipe">arraste ↔</span><button class="gnav prev" type="button" aria-label="Foto anterior">‹</button><button class="gnav next" type="button" aria-label="Próxima foto">›</button></div>
   <div class="pr-txt">
     <span class="kick">Oportunidade · impressora à venda</span>
     <h2 id="promo-t">Flashforge AD5X multicolor com só 2 meses de uso</h2>
+    <div class="pr-row"><div class="pr-price"><small>R$</small>3.500 <span class="pr-pix">no Pix</span></div>
+    <div class="pr-cc">ou <b>10x de R$&nbsp;403 sem juros</b> no cartão (R$&nbsp;4.030)</div></div>
+    <div class="pr-gift"><img src="img/BRINDE-PLA.svg" alt="2 rolos de PLA, um preto e um branco, com laço de presente" loading="lazy"><span><b>Brinde:</b> 2 PLA (preto + branco)</span></div>
+    <details class="pr-more"><summary>Ver detalhes e o que acompanha</summary>
     <p>Em perfeito estado, funcionando 100% e já montada com o kit de fechamento, pronta para imprimir. Vai com mais de R$ 500 em acessórios.</p>
     <ul>
       <li>Multicolor, até 4 cores (sistema IFS)</li>
@@ -786,16 +850,23 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
       <li>Até 600 mm/s e bico até 300 °C</li>
       <li>Acompanha: kit de fechamento instalado, plate original + plate extra, plate fria BIQU CryoGrip, bico reserva, kit de lubrificação, cola Flashforge e acessórios originais</li>
     </ul>
-    <div class="pr-price"><small>R$</small>3.500 <span class="pr-pix">no Pix</span></div>
-    <div class="pr-cc">ou <b>10x de R$&nbsp;403 sem juros</b> no cartão de crédito (R$&nbsp;4.030)</div>
-    <div class="pr-gift"><img src="img/BRINDE-PLA.svg" alt="2 rolos de PLA, um preto e um branco, com laço de presente" loading="lazy"><span><b>De presente:</b> 2 filamentos PLA, 1 preto + 1 branco, na compra da impressora.</span></div>
-    <div class="pr-pay" id="prt-pay" hidden><button class="pill pay" type="button" id="prt-go">💳 Pagar em até 10x sem juros</button><small>Link de pagamento seguro pelo Asaas: R$&nbsp;4.030 em até 10x de R$&nbsp;403 sem juros. Retirada na TremD ou entrega em Montes Claros, combinada no WhatsApp.</small><span class="pay-err" id="prt-err"></span></div>
+    </details>
+    <div class="pr-pay" id="prt-pay" hidden><button class="pill pay" type="button" id="prt-go">💳 Pagar em até 10x sem juros</button><small>Link seguro pelo Asaas. Retirada ou entrega em Montes Claros, combinada no WhatsApp.</small><span class="pay-err" id="prt-err"></span></div>
     <div class="links">
       <a class="pill wa" href="https://wa.me/5538999811981?text=Ol%C3%A1!%20Vi%20no%20site%20da%20TremD%20a%20impressora%20Flashforge%20AD5X%20%C3%A0%20venda%20(R%24%203.500%20no%20Pix%20ou%2010x%20de%20R%24%20403%20%2B%20brinde%20de%202%20PLA)%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Tenho interesse</a>
       <a class="pill ig" href="https://mg.olx.com.br/regiao-de-montes-claros-e-diamantina/informatica/perifericos-de-computador/impressora-3d-flashforge-ad5x-com-2-meses-de-uso-e-acessorios-1552199211" target="_blank" rel="noopener">Ver anúncio na OLX</a>
     </div>
   </div>
 </section>
+<section class="cats" aria-label="Compre por categoria">
+  <a href="#produtos" data-go="Filamentos" class="cat"><img src="img/FIL-047-real.jpg" alt=""><span>Filamentos<small>PLA, PETG, ABS e TPU</small></span></a>
+  <a href="#produtos" data-go="Acessórios" class="cat"><img src="img/ACE-003-real.jpg" alt=""><span>Acessórios<small>Placas, bicos, colas e mais</small></span></a>
+  <a href="#produtos" data-go="Tintas e pintura" class="cat"><img src="img/PIN-002.jpg" alt=""><span>Tintas e pintura<small>Tintas, pincéis, primer e verniz</small></span></a>
+  <a href="#produtos" data-go="Papelaria" class="cat"><img src="img/PAP-001.jpg" alt=""><span>Papelaria<small>Papel fotográfico, adesivo e sublimação</small></span></a>
+  <a href="#produtos" data-go="Impressos 3D" class="cat"><img src="img/PORT-2.jpg" alt=""><span>Impressos 3D<small>Peças prontas e sob encomenda</small></span></a>
+  <a href="#produtos" data-go="Serviços" class="cat"><img src="img/PORT-5.jpg" alt=""><span>Serviços<small>Secagem, ajuste e projetos</small></span></a>
+</section>
+</div>
   <div class="wrap">
     <div id="grid"></div>
     <p class="empty" id="empty" hidden>Nenhum produto com esse nome. Tenta outra cor ou me chama no WhatsApp.</p>
@@ -814,12 +885,15 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
         <div>
           <h2 id="revs-t">O que os clientes dizem</h2>
           <div class="revs-sum" id="revs-sum" hidden></div>
-          <p id="revs-sub">Comprou com a TremD? Conta como foi no Google, leva menos de um minuto.</p>
+          <div class="revs-dist" id="revs-dist" hidden></div>
+          <p class="revs-note" id="revs-note" hidden></p>
+          <p id="revs-sub">Comprou com a TremD? Conta como foi e ganhe 5% de desconto na próxima compra, qualquer que seja a nota.</p>
         </div>
-        <a class="pill gg" id="revs-btn" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.9 6.6-9.6 6.6-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.8-12.3-9H4.4v5.7C8 41.1 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.7 28.3c-.4-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3V14H4.4C2.9 17 2 20.4 2 24s.9 7 2.4 10z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.1 29.9 2 24 2 15.4 2 8 6.9 4.4 14l7.3 5.7c1.7-5.2 6.6-9 12.3-9z"/></svg>Avaliar no Google</a>
+        <div class="revs-acts"><a class="pill rate" id="revs-form" href="avaliar.html" hidden>★ Avaliar a TremD</a>
+        <a class="pill gg" id="revs-btn" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.9 6.6-9.6 6.6-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.8-12.3-9H4.4v5.7C8 41.1 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.7 28.3c-.4-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3V14H4.4C2.9 17 2 20.4 2 24s.9 7 2.4 10z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.1 29.9 2 24 2 15.4 2 8 6.9 4.4 14l7.3 5.7c1.7-5.2 6.6-9 12.3-9z"/></svg>Avaliar no Google</a></div>
       </div>
       <div class="revs-list" id="revs-list"></div>
-      <p class="revs-src" id="revs-src" hidden>Avaliações publicadas no Perfil da TremD no Google. <a id="revs-all" href="#" target="_blank" rel="noopener">Ver todas</a></p>
+      <p class="revs-src" id="revs-src" hidden>Avaliações do Perfil da TremD no Google. <a id="revs-all" href="#" target="_blank" rel="noopener">Ver todas</a></p>
     </section>
     <p class="note">Fotos de divulgação dos fabricantes; onde aparece “ilustração”, a imagem é só uma representação da cor. A cor real pode variar um pouco conforme a tela. Estoque sujeito a disponibilidade.</p>
   </div>
@@ -943,14 +1017,16 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
 297 210 492 11 229 -70 432 -231 582 -83 78 -170 125 -283 153 -74 19 -118 20
 -1450 20 l-1373 0 2 -227z"/></g></g>
 </svg>
-      <p>Impressões 3D, filamentos e acessórios em Montes Claros – MG. Atendimento pelo WhatsApp e Instagram.</p>
+      <p>Loja de filamento 3D e impressão 3D em Montes Claros – MG (MOC). Filamento PLA, PETG, ABS e TPU a pronta entrega, perto de você, com entrega na cidade. Atendimento pelo WhatsApp e Instagram.</p>
     </div>
     <div><h4>Fale com a gente</h4>
       <a href="https://wa.me/5538999811981" target="_blank" rel="noopener">WhatsApp (38) 99981-1981</a>
       <a href="https://wa.me/5538991922819" target="_blank" rel="noopener">WhatsApp (38) 99192-2819</a>
       <a href="https://www.instagram.com/tremd_impressoes3d/" target="_blank" rel="noopener">Instagram @tremd_impressoes3d</a>
+      <a href="avaliar.html">Avaliar a TremD</a>
     </div>
     <div><h4>Comprar</h4>
+      <a href="filamento/">Todos os filamentos (lista)</a>
       <a href="#produtos" data-go="Filamentos">Filamentos</a>
       <a href="#produtos" data-go="Acessórios">Acessórios</a>
       <a href="#produtos" data-go="Tintas e pintura">Tintas e pintura</a>
@@ -963,6 +1039,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
       <span>Chave Pix (CNPJ): 65.095.373/0001-39 · Banco Inter</span>
       <span>Cartão de crédito em até 12x (link de pagamento, simule no carrinho)</span>
       <span>Entrega em Montes Claros – MG: R$ 10, grátis acima de R$ 250</span>
+      <a href="politicas.html">Trocas, devoluções e entrega</a>
     </div>
   </div>
   <div class="wrap f-copy">© 2026 TremD Impressões 3D · Montes Claros – MG</div>
@@ -1023,7 +1100,7 @@ const F = [
   ["FIL-007","PETG","Masterprint","Prata Metálico","#C0C0C0","metalico",95,1],
   ["FIL-008","PETG","Masterprint","Bronze Metálico","#CD7F32","metalico",95,1],
   ["FIL-009","PETG","Masterprint","Verde Oliva","#9A9A6E","solido",95,0],
-  ["FIL-010","PETG","Masterprint","Dourado Metálico","#D4AF37","metalico",100,1],
+  ["FIL-010","PETG","Masterprint","Dourado Metálico","#D4AF37","metalico",110,1],
   ["FIL-011","PETG","Digital Qualy","Rainbow Translúcido (Arco-íris)","#FF69B4","rainbow",95,0,["#ff5f6d","#ffc371","#47e891","#3fa7ff","#b56bff"],1],
   ["FIL-012","PETG","Masterprint","Amarelo","#FFD700","solido",95,1],
   ["FIL-013","PETG","Masterprint","Branco","#FFFFFF","solido",90,1],
@@ -1045,7 +1122,7 @@ const F = [
   ["FIL-029","PLA","Digital Qualy","Madeira Natural","#A47449","madeira",110,0],
   ["FIL-030","PLA","Masterprint","Café","#6F4E37","solido",120,0],
   ["FIL-031","PLA","Masterprint","Dragon Fruit (Pitaia, Rosa Magenta)","#E0115F","solido",120,0],
-  ["FIL-032","PLA","Masterprint","Verde Fosco","#5FC08A","fosco",115,0],
+  ["FIL-032","PLA","Masterprint","Verde Fosco","#5FC08A","fosco",120,0],
   ["FIL-033","PLA","F3D","Neon Fluorescente Premium (Verde Limão)","#CCFF00","fluor",110,1],
   ["FIL-034","PLA","Masterprint","Madeira Hyper Speed","#966F33","madeira",125,1],
   ["FIL-035","PLA","Onyon 3D","Azul Claro","#87CEFA","solido",115,1],
@@ -1072,6 +1149,77 @@ const F = [
   ["FIL-056","PETG","Masterprint","Vermelho","#C62828","solido",85,1],
   ["FIL-057","PLA","Kilofi","Branco","#FFFFFF","solido",100,1],
   ["FIL-058","PETG","Importado","Granito Branco","#E6E6E3","granito",105,1],
+  ["FIL-059","PLA","3DX","HT Tons de Cinza (Protótipo)","#8A8C8E","solido",90,1],
+  ["FIL-060","PLA","Importado","Preto Aveludado (fosco) · carretel com visor de quantidade","#1C1C1C","fosco",115,1],
+  ["FIL-061","PLA","Masterprint","Peacock Blue (Azul Pavão)","#0E7C9A","solido",120,1],
+  ["FIL-062","PLA","Masterprint","Preto","#1C1C1C","solido",90,1],
+  ["FIL-063","PLA","Creality","Preto Hyper (alta velocidade)","#1C1C1C","solido",105,1],
+  ["FIL-064","PLA","Aven Tech","PLA+ Preto","#1C1C1C","solido",90,1],
+  ["FIL-065","PLA","Creality","Branco Fosco Soleyin Ultra","#F4F4F0","fosco",100,1],
+  ["FIL-066","PLA","Voolt","Branco Off White Velvet (aveludado)","#F3EFE6","fosco",95,1],
+  ["FIL-067","PLA","Masterprint","Skin (Cor de Pele) Hyper Speed","#E8B796","solido",105,1],
+  ["FIL-068","PETG","Masterprint","Transparente","#EAF4F7","translucido",85,1],
+  ["FIL-069","PETG","Masterprint","Branco Translúcido","#F2F2F2","translucido",90,1],
+  ["FIL-070","PETG","Digital Qualy","Marrom Café","#4B3621","solido",85,1],
+  ["FIL-071","PLA","XD3D","Preto","#1C1C1C","solido",90,1],
+  ["FIL-072","PETG","Print Pulse","Branco","#F2F2F2","solido",85,1],
+  ["FIL-073","PLA","XD3D","Azul","#1F4FB4","solido",90,1],
+  ["FIL-074","PLA","Digital Qualy","Dourado Hyper Speed","#D4AF37","metalico",90,0],
+  ["FIL-075","PLA","Digital Qualy","Roxo","#6A2C91","solido",85,0],
+  ["FIL-076","PLA","Digital Qualy","Transparente","#EAF4F7","translucido",95,0],
+  ["FIL-077","PLA","Digital Qualy","Amarelo Hyper Speed","#FFD200","solido",85,0],
+  ["FIL-078","PETG","Digital Qualy","Rosa","#FF69B4","solido",85,0],
+  ["FIL-079","PLA","Digital Qualy","Silk Laranja Hyper Speed","#FF7F00","silk",95,0],
+  ["FIL-080","PLA","Digital Qualy","Silk Vermelho Vivo Hyper Speed","#D10A0A","silk",95,0],
+  ["FIL-081","PLA","Kora Premium","Preto","#1C1C1C","solido",95,0],
+  ["FIL-082","PLA","Importado","Granito Branco Premium","#E6E6E3","granito",120,0],
+  ["FIL-083","PETG","Digital Qualy","Azul Escuro","#1B2A6B","solido",85,0],
+  ["FIL-084","PLA","Importado","Duo Color Silk Azul Shadow e Preto","#191970","tricolor",110,0,["#2a3fb8","#111111"]],
+  ["FIL-085","PLA","Voolt","Verde","#3DD63D","solido",105,0],
+  ["FIL-086","PLA","Voolt","Rosa","#EE5A7E","solido",105,0],
+  ["FIL-087","PLA","Importado","Rosa Claro","#F4B9C6","solido",90,0],
+  ["FIL-088","PLA","Importado","Duo Color Silk Dourado e Preto","#B8902E","tricolor",110,0,["#D4AF37","#111111"]],
+  ["FIL-089","PETG","Polimus","Azul Brilho","#1F5FD0","solido",85,0],
+  ["FIL-090","PETG","Masterprint","Rosa Chiclete","#FF5FA8","solido",85,0],
+  ["FIL-091","PLA","Importado","Cinza Médio-Claro","#B5B7B9","solido",90,0],
+  ["FIL-092","PLA","Importado","Amarelo","#F6B21B","solido",100,0],
+  ["FIL-093","PLA","Vida Buenas 3D","Silk Azul Celeste","#2F6FE0","silk",100,0],
+  ["FIL-094","PLA","Digital Qualy","Vermelho","#C8102E","solido",105,0],
+  ["FIL-095","PLA","Digital Qualy","Silk Amarelo","#F2C200","silk",100,0],
+  ["FIL-096","PLA","Digital Qualy","Silk Prata","#C0C4C8","silk",100,0],
+  ["FIL-097","PLA","Digital Qualy","Silk Azul","#1F5FBF","silk",100,0],
+  ["FIL-098","PLA","Digital Qualy","Silk Verde Escuro","#1E9E4A","silk",100,0],
+  ["FIL-099","PLA","Digital Qualy","Carvalho","#D8CB7A","madeira",100,0],
+  ["FIL-100","PLA","Digital Qualy","Magenta","#E0138C","solido",100,0],
+  ["FIL-101","PLA","Digital Qualy","Castanho Escuro","#6B4226","solido",100,0],
+  ["FIL-109","PETG","MZDY 3D","Verde","#1FA055","solido",90,0],
+  ["FIL-110","PETG","MZDY 3D","Cinza (foto com cor aproximada)","#8A8D91","solido",90,0],
+  ["FIL-111","PETG","MZDY 3D","Azul","#1F49B8","solido",90,0],
+  ["FIL-112","PETG","MZDY 3D","Marrom","#8B4A2B","solido",90,0],
+  ["FIL-113","PETG","MZDY 3D","Laranja","#F05A1A","solido",90,0],
+  ["FIL-114","PETG","MZDY 3D","Vermelho","#D0161E","solido",90,0],
+  ["FIL-115","PETG","Easy Print","Mármore","#E6E4E0","granito",120,0],
+  ["FIL-116","PETG","Easy Print","Vinho","#4A1650","solido",120,0],
+  ["FIL-117","PETG","Easy Print","Rosa","#F08AB4","solido",120,0],
+  ["FIL-118","PETG","Easy Print","Verde Menta","#3FD0D0","solido",120,0],
+  ["FIL-119","PETG","Easy Print","Azul Candy","#8EC3F0","solido",120,0],
+  ["FIL-120","PETG","Easy Print","Skin (Nude)","#F2C3B0","solido",120,0],
+  ["FIL-121","PETG","Easy Print","Amarelo Candy","#F0E59A","solido",120,0],
+  ["FIL-102","PLA","Importado","Rosa","#F27BAA","solido",125,0],
+  ["FIL-103","PLA","Masterprint","Mármore Branco","#E8E6E1","granito",165,0],
+  ["FIL-106","PLA","Kora Premium","Bege","#C9B48A","solido",125,0],
+  ["FIL-107","PLA","MCW3D","Marfim","#EDE3CC","solido",145,0],
+  ["FIL-108","PLA","MCW3D","Verde Fosco","#9DB07E","fosco",140,0],
+  ["FIL-122","PLA","Sól3D","Matte Branco","#F4F4F4","fosco",115,0],
+  ["FIL-123","PLA","Sól3D","Matte Preto","#1A1A1A","fosco",115,0],
+  ["FIL-124","PLA","Sól3D","Matte Cinza","#8E9094","fosco",115,0],
+  ["FIL-125","PLA","Sól3D","Matte Marrom","#5C3420","fosco",115,0],
+  ["FIL-126","PLA","Sól3D","Matte Pele","#F2B896","fosco",115,0],
+  ["FIL-127","PLA","Sól3D","Matte Vermelho","#E01B1B","fosco",115,0],
+  ["FIL-128","PLA","Sól3D","Matte Azul","#1F4FD8","fosco",115,0],
+  ["FIL-129","PLA","Sól3D","Matte Verde","#2E9E3A","fosco",115,0],
+  ["FIL-130","PLA","Sól3D","Matte Prata","#C9CBCF","fosco",115,0],
+  ["FIL-131","PLA","Sól3D","Matte Dourado","#E8A81C","fosco",115,0],
 ].map(([id,tipo,marca,nome,hex,acab,preco,foto,cores,transl,silk])=>({id,cat:"Filamentos",un:"rolo",tipo,marca,nome,hex,acab,preco,foto,cores,transl,silk}));
 // promoção por quantidade: aparece embaixo do preço e vai na mensagem do WhatsApp
 // {id: {min: a partir de quantas unidades, preco: preço de cada unidade na promoção}}
@@ -1137,7 +1285,7 @@ const P = [
   ["FRA-002","Fracionados","PLA","Masterprint","Hyper Speed Silk Branco · 463 g","<b>Rolo aberto, peso conferido na balança:</b> 637 g no total, menos 174 g de tara (carretel 148 g + plástico e sílica 26 g) = <b>463 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",50,"rolo"],
   ["FRA-003","Fracionados","PLA","Masterprint","Hyper Speed Orange (Laranja) · 154 g","<b>Rolo aberto, peso conferido na balança:</b> 328 g no total, menos 174 g de tara (carretel 148 g + plástico e sílica 26 g) = <b>154 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",15,"rolo"],
   ["FRA-005","Fracionados","PLA","F3D","Premium Verde Militar · 513 g","<b>Rolo aberto, peso conferido na balança:</b> 683 g no total, menos 170 g do carretel F3D (peso na etiqueta) = <b>513 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",70,"rolo"],
-  ["FRA-006","Fracionados","PLA","Cofape","Vermelho · 710 g","<b>Rolo aberto, peso conferido na balança:</b> 900 g no total, menos 190 g do carretel Cofape (peso na etiqueta) = <b>710 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",65,"rolo"],
+  ["FRA-006","Fracionados","PLA","Cofape","Vermelho","<b>Rolo aberto e em uso aqui na TremD.</b> Como o peso muda a cada impressão, chama no WhatsApp antes: a gente pesa na hora, desconta a tara e passa o valor proporcional ao filamento que sobrou. Passa na secadora e vai embalado a vácuo com sílica.",null,"rolo",{pede:"Quero saber o peso atual deste rolo"}],
   ["FRA-007","Fracionados","PLA","Cofape","Azul Royal · 336 g","<b>Rolo aberto, peso conferido na balança:</b> 552 g no total, menos 216 g de tara (carretel Cofape 190 g + plástico e sílica 26 g) = <b>336 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",30,"rolo"],
   ["FRA-008","Fracionados","PLA","Masterprint","Hyper Speed Verde Bambu · 206 g","<b>Rolo aberto, peso conferido na balança:</b> 380 g no total, menos 174 g de tara (carretel 148 g + plástico e sílica 26 g) = <b>206 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",20,"rolo"],
   ["FRA-010","Fracionados","PLA","Masterprint","Prata · 464 g","<b>Rolo aberto, peso conferido na balança:</b> 638 g no total, menos 174 g de tara (carretel 148 g + plástico e sílica 26 g) = <b>464 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",50,"rolo"],
@@ -1158,6 +1306,12 @@ const P = [
   ["FRA-023","Fracionados","PLA","Voolt","V-Silk Dourado · 812 g","<b>Rolo aberto, peso conferido na balança:</b> 946 g no total, menos 134 g do carretel = <b>812 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",110,"rolo"],
   ["FRA-025","Fracionados","PETG","Masterprint","Preto","<b>Rolo aberto e em uso aqui na TremD.</b> Como o peso muda a cada impressão, chama no WhatsApp antes: a gente pesa na hora, desconta a tara e passa o valor proporcional ao filamento que sobrou. Passa na secadora e vai embalado a vácuo com sílica.",null,"rolo",{pede:"Quero saber o peso atual deste rolo"}],
   ["FRA-026","Fracionados","PETG","Masterprint","Marrom","<b>Rolo aberto e em uso aqui na TremD.</b> Como o peso muda a cada impressão, chama no WhatsApp antes: a gente pesa na hora, desconta a tara e passa o valor proporcional ao filamento que sobrou. Passa na secadora e vai embalado a vácuo com sílica.",null,"rolo",{pede:"Quero saber o peso atual deste rolo"}],
+  ["FRA-027","Fracionados","PLA","Multfila","Bordô Matte (Vinho)","<b>Rolo aberto e em uso aqui na TremD.</b> Como o peso muda a cada impressão, chama no WhatsApp antes: a gente pesa na hora, desconta a tara e passa o valor proporcional ao filamento que sobrou. Passa na secadora e vai embalado a vácuo com sílica.",null,"rolo",{pede:"Quero saber o peso atual deste rolo"}],
+  ["FRA-028","Fracionados","PLA","F3D","Neon Verde Limão","<b>Rolo aberto e em uso aqui na TremD.</b> Como o peso muda a cada impressão, chama no WhatsApp antes: a gente pesa na hora, desconta a tara e passa o valor proporcional ao filamento que sobrou. Passa na secadora e vai embalado a vácuo com sílica.",null,"rolo",{pede:"Quero saber o peso atual deste rolo"}],
+  ["FRA-029","Fracionados","PETG","Masterprint","Bege Pele (Skin)","<b>Rolo aberto e em uso aqui na TremD.</b> Como o peso muda a cada impressão, chama no WhatsApp antes: a gente pesa na hora, desconta a tara e passa o valor proporcional ao filamento que sobrou. Passa na secadora e vai embalado a vácuo com sílica.",null,"rolo",{pede:"Quero saber o peso atual deste rolo"}],
+  ["FRA-030","Fracionados","PETG","Masterprint","Branco Outdoor","<b>Rolo aberto e em uso aqui na TremD.</b> Como o peso muda a cada impressão, chama no WhatsApp antes: a gente pesa na hora, desconta a tara e passa o valor proporcional ao filamento que sobrou. Passa na secadora e vai embalado a vácuo com sílica.",null,"rolo",{pede:"Quero saber o peso atual deste rolo"}],
+  ["FRA-031","Fracionados","PLA","Prisma","Marrom","<b>Rolo aberto e em uso aqui na TremD.</b> Como o peso muda a cada impressão, chama no WhatsApp antes: a gente pesa na hora, desconta a tara e passa o valor proporcional ao filamento que sobrou. Passa na secadora e vai embalado a vácuo com sílica.",null,"rolo",{pede:"Quero saber o peso atual deste rolo"}],
+  ["FRA-032","Fracionados","PLA","Masterprint","Madeira Hyper Speed","<b>Rolo aberto e em uso aqui na TremD.</b> Como o peso muda a cada impressão, chama no WhatsApp antes: a gente pesa na hora, desconta a tara e passa o valor proporcional ao filamento que sobrou. Passa na secadora e vai embalado a vácuo com sílica.",null,"rolo",{pede:"Quero saber o peso atual deste rolo"}],
   ["FRA-024","Fracionados","PLA","PolyFlow","HS Verde Neon · 910 g","<b>Rolo aberto, praticamente cheio:</b> 1.179 g na balança com carretel e embalagem; consideramos <b>910 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",125,"rolo"],
   ["PIN-001","Tintas e pintura","Tinta acrílica","60 ml","Tinta acrílica 60 ml (cores variadas)","Tinta acrílica de secagem rápida para pintar peças impressas em 3D (PLA, PETG), madeira, gesso e artesanato. Boa cobertura, mistura bem entre as cores. Frasco de 60 ml. <b>Preço por frasco:</b> fale a cor que você quer.",7,"frasco",{pede:"Cor(es): ______"}],
   ["PIN-002","Tintas e pintura","Tinta acrílica","Acrilex","Tinta acrílica fosca Acrilex 37 ml","Tinta acrílica <b>fosca</b> Acrilex, acabamento sem brilho, ideal para miniaturas, action figures e peças 3D. Seca rápido e pode ser diluída em água. Frasco de 37 ml. <b>Preço por frasco:</b> fale a cor que você quer.",9,"frasco",{pede:"Cor(es): ______"}],
@@ -1186,15 +1340,10 @@ const P = [
   ["IMP-001","Impressos 3D","Porta-lata","TremD","Porta-lata Garra","Suporte com alça em formato de garra para latão de 473 ml. <b>Foto meramente ilustrativa:</b> fale com a gente qual modelo e cores você deseja.",50,"un.",{pede:"Modelo/cores que eu quero: ______"}],
   ["IMP-002","Impressos 3D","Caneca","TremD","Caneca personalizada","Caneca com copo interno de metal e chaveiro abridor de garrafa, feita sob encomenda no tema que você quiser. <b>Foto meramente ilustrativa:</b> fale com a gente qual modelo e tema você deseja.",85,"un.",{pede:"Modelo/tema que eu quero: ______"}],
 ].map(([id,cat,tipo,marca,nome,desc,preco,un,x])=>({id,cat,tipo,marca,nome,desc,preco,un,...(x||{})}));
-// Desconto progressivo no Pix (17/12): conta juntos os rolos de PLA e PETG "Preto" ou "Branco" (nome exato, qualquer marca),
-// avulsos ou dentro de kits. [a partir de N rolos, % de desconto no Pix]. Não vale no cartão e não soma com os 5% do Pix acima de R$ 200.
-// Coloridos, silk, outdoor etc. ficam de fora (margem menor). O desconto sai do subtotal desses rolos, arredondado a favor do cliente.
-const PROG = [[2,5],[4,7],[6,10]];
-const progOk = f => f.cat==="Filamentos" && (f.tipo==="PLA"||f.tipo==="PETG") && /^(Preto|Branco)$/.test(f.nome);
-const progPct = r => PROG.reduce((p,[m,x])=>r>=m?x:p,0);
-// Kits: atalhos de 2 rolos. O preço da linha é o CHEIO (cartão e preço riscado); no Pix entram no desconto progressivo
-// (2 rolos = 5%, e sobe se juntar mais). O Worker de pagamento lê estas linhas: mantenha o formato
+// Kits: 2 rolos de 1 kg com 5% off no Pix (a partir de 2 rolos). O preço da linha é o CHEIO (cartão e preço riscado);
+// o preço no Pix sai sozinho (cheio − 5%, arredondado para baixo). O Worker de pagamento lê estas linhas: mantenha o formato
 // [id, tipo, marca, nome, cor, acabamento, preço cheio = soma dos rolos, {rolo: quantidade}]. Rolo esgotado = kit esgotado.
+const KIT_PIX = 0.95;
 const KITS = [
   ["KIT-001","PLA","Yugmcoce","Kit 2 Pretos","#1C1C1C","solido",190,{"FIL-021":2}],
   ["KIT-002","PLA","Digital Qualy","Kit 2 Brancos","#FFFFFF","solido",200,{"FIL-020":2}],
@@ -1202,33 +1351,44 @@ const KITS = [
   ["KIT-004","PETG","Masterprint","Kit 2 Pretos","#1C1C1C","solido",180,{"FIL-016":2}],
   ["KIT-005","PETG","Masterprint","Kit 2 Brancos","#FFFFFF","solido",180,{"FIL-013":2}],
   ["KIT-006","PETG","Masterprint","Kit 1 Branco + 1 Preto","#FFFFFF","solido",180,{"FIL-013":1,"FIL-016":1}],
-].map(([id,tipo,marca,nome,hex,acab,preco,rolos])=>({id,cat:"Kits",un:"kit",tipo,marca,nome,hex,acab,preco,rolos,pix:Math.floor(preco*(1-progPct(2)/100))}));
+  ["KIT-007","PLA","XD3D","Kit 2 Pretos","#1C1C1C","solido",180,{"FIL-071":2}],
+  ["KIT-008","PLA","Creality","Kit 2 Pretos Hyper (alta velocidade)","#1C1C1C","solido",210,{"FIL-063":2}],
+  ["KIT-009","PLA","Creality","Kit 2 Brancos Fosco Soleyin Ultra","#F4F4F0","fosco",200,{"FIL-065":2}],
+  ["KIT-010","PLA","Creality","Kit 1 Branco Fosco + 1 Preto Hyper","#F4F4F0","solido",205,{"FIL-065":1,"FIL-063":1}],
+  ["KIT-011","PETG","Hexa + Masterprint","Kit 2 Brancos (1 de cada marca)","#FFFFFF","solido",175,{"FIL-014":1,"FIL-013":1}],
+  ["KIT-012","PETG","Print Pulse","Kit 2 Brancos","#F2F2F2","solido",170,{"FIL-072":2}],
+].map(([id,tipo,marca,nome,hex,acab,preco,rolos])=>({id,cat:"Kits",un:"kit",tipo,marca,nome,hex,acab,preco,rolos,pix:Math.floor(preco*KIT_PIX)}));
 const ALL = F.concat(P).concat(KITS);
-const progRolos = (f,n) => f.rolos ? Object.values(f.rolos).reduce((s,x)=>s+x,0)*n : progOk(f) ? n : 0;
 const CARR = `<details class="carr"><summary>Peso dos carretéis (tara)</summary><p class="hint">O peso na balança inclui o carretel vazio e o plástico com sílica. A gente desconta essa tara para chegar ao peso do filamento.</p><div class="carr-g"><figure><img src="img/TARA-masterprint-165g.jpg" alt="Masterprint (etiqueta)" loading="lazy"><figcaption>Masterprint (etiqueta)<b>165 g</b></figcaption></figure><figure><img src="img/TARA-preto-furadinho-165g.jpg" alt="Preto furadinho" loading="lazy"><figcaption>Preto furadinho<b>165 g</b></figcaption></figure><figure><img src="img/TARA-preto-raios-124g.jpg" alt="Preto de raios" loading="lazy"><figcaption>Preto de raios<b>124 g</b></figcaption></figure><figure><img src="img/TARA-preto-liso-4janelas-148g.jpg" alt="Preto liso, 4 janelas" loading="lazy"><figcaption>Preto liso, 4 janelas<b>148 g</b></figcaption></figure><figure><img src="img/TARA-azul-furadinho-179g.jpg" alt="Azul-marinho furadinho" loading="lazy"><figcaption>Azul-marinho furadinho<b>179 g</b></figcaption></figure><figure><img src="img/TARA-plastico-silica-26g.jpg" alt="Plástico + sílica" loading="lazy"><figcaption>Plástico + sílica<b>26 g</b></figcaption></figure></div></details>`;
 // portfólio: fotos de trabalhos já feitos
 const PORT = [["img/PORT-4.jpg","Brinquedos educativos"],["img/PORT-5.jpg","Chaveiro com nome"],["img/PORT-6.jpg","Porta-óculos"],["img/PORT-7.jpg","Lembrancinhas"],["img/PORT-3.jpg","Suporte de caneta"],["img/PORT-1.jpg","Caixa mágica"],["img/PORT-2.jpg","Letreiro com logo"]];
 const PORTF = `<h3 class="sec2">Portfólio</h3><p class="hint">Alguns trabalhos feitos aqui (mais no <a href="https://www.instagram.com/tremd_impressoes3d/" target="_blank" rel="noopener">@tremd_impressoes3d</a>). Quer uma peça sob medida? Me chama no WhatsApp para um orçamento.</p><div class="port">${PORT.map(([src,t])=>`<figure><img src="${src}" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join("")}</div>`;
-const CATS = [["Kits","Kits de 2 rolos de 1 kg com <b>5% de desconto no Pix</b>: o valor riscado é o normal, o verde é o do kit no Pix. Junte mais rolos pretos e brancos e o desconto sobe: <b>4 rolos 7%, 6 ou mais 10%</b>. No cartão vale o valor normal."],["Filamentos","Preço por rolo."],["Fracionados","Rolos abertos com o peso conferido na balança. Preço proporcional ao filamento que sobrou."],["Acessórios","Preço por unidade."],["Tintas e pintura","Tintas acrílicas, metálicas, primer, verniz, massa e pincéis para pintar peças impressas em 3D, miniaturas e artesanato, com entrega em Montes Claros – MG."],["Papelaria","Papel fotográfico e itens de papelaria, com entrega em Montes Claros – MG. Preço por unidade."],["Impressos 3D","Peças impressas aqui na TremD. Preço por unidade."],["Serviços","Serviços feitos aqui na TremD."]];
+const CATS = [["Kits","Kits de 2 rolos de 1 kg com <b>5% de desconto no Pix</b>: o valor riscado é o normal, o verde é o do kit no Pix. No cartão vale o valor normal."],["Filamentos","Preço por rolo."],["Fracionados","Rolos abertos com o peso conferido na balança. Preço proporcional ao filamento que sobrou."],["Acessórios","Preço por unidade."],["Tintas e pintura","Tintas acrílicas, metálicas, primer, verniz, massa e pincéis para pintar peças impressas em 3D, miniaturas e artesanato, com entrega em Montes Claros – MG."],["Papelaria","Papel fotográfico e itens de papelaria, com entrega em Montes Claros – MG. Preço por unidade."],["Impressos 3D","Peças impressas aqui na TremD. Preço por unidade."],["Serviços","Serviços feitos aqui na TremD."]];
 // fotos reais do estoque (aparecem como 2ª foto, arrastando para o lado)
-const REAL = {"FIL-058":["img/FIL-058-real.jpg","img/FIL-058-real2.jpg"],"FIL-057":["img/FIL-057-real.jpg","img/FIL-057-real2.jpg"],"ACE-015":"img/ACE-015-real.jpg","FIL-020":["img/FIL-020-real.jpg","img/FIL-020-real2.jpg"],"FIL-037":["img/FIL-037-real.jpg","img/FIL-037-real2.jpg","img/FIL-037-real3.jpg"],"FIL-048":["img/FIL-048-real.jpg","img/FIL-048-real2.jpg"],"FIL-056":["img/FIL-056-real.jpg","img/FIL-056-real2.jpg"],"FIL-054":["img/FIL-054-real.jpg","img/FIL-054-real2.jpg"],"FIL-055":["img/FIL-055-real.jpg","img/FIL-055-real2.jpg"],"FRA-004":["img/FRA-004-real.jpg"],"FRA-009":["img/FRA-009-real.jpg"],"FRA-011":["img/FRA-011-real.jpg"],"FRA-014":["img/FRA-014-real.jpg","img/FRA-014-real2.jpg"],"FRA-015":["img/FRA-015-real3.jpg","img/FRA-015-real.jpg","img/FRA-015-real2.jpg"],"FRA-016":["img/FRA-016-real.jpg","img/FRA-016-real2.jpg"],"FRA-018":["img/FRA-018-real.jpg","img/FRA-018-real2.jpg"],"FRA-020":["img/FRA-020-real.jpg","img/FRA-020-real2.jpg"],"FRA-023":["img/FRA-023-balanca.jpg"],"FRA-024":["img/FRA-024-real.jpg","img/FRA-024-real2.jpg"],"FRA-022":["img/FRA-022-real.jpg","img/FRA-022-real2.jpg"],"FRA-021":["img/FRA-021-real.jpg","img/FRA-021-real2.jpg"],"FRA-019":["img/FRA-019-real.jpg"],"FRA-017":["img/FRA-017-real.jpg","img/FRA-017-real2.jpg"],"FRA-013":["img/FRA-013-real.jpg","img/FRA-013-real2.jpg"],"FRA-012":["img/FRA-012-real.jpg","img/FRA-012-real2.jpg"],"FRA-010":["img/FRA-010-real.jpg","img/FRA-010-real2.jpg"],"FRA-008":["img/FRA-008-real.jpg"],"FRA-007":["img/FRA-007-real.jpg"],"FRA-006":["img/FRA-006-balanca.jpg"],"FRA-005":["img/FRA-005-balanca.jpg"],"FRA-003":["img/FRA-003-real.jpg"],"FRA-001":["img/FRA-001-real.jpg"],"FRA-002":["img/FRA-002-real.jpg"],"FIL-049":["img/FIL-049-real.jpg","img/FIL-049-real2.jpg"],"FIL-052":["img/FIL-052-real.jpg","img/FIL-052-real2.jpg"],"FIL-053":["img/FIL-053-real.jpg","img/FIL-053-real2.jpg","img/FIL-053-real3.jpg"],"FIL-026":["img/FIL-026-real.jpg","img/FIL-026-real2.jpg","img/FIL-026-real3.jpg"],"ACE-010":"img/ACE-010-real.jpg","FIL-018":"img/FIL-018-real.jpg","FIL-024":"img/FIL-024-real.jpg","FIL-019":"img/FIL-019-real.jpg","FIL-021":"img/FIL-021-real.jpg","FIL-041":"img/FIL-041-real.jpg","FIL-027":"img/FIL-027-real.jpg","FIL-009":"img/FIL-009-real.jpg","FIL-017":"img/FIL-017-real.jpg","FIL-032":"img/FIL-032-real.jpg","FIL-014":["img/FIL-014-real.jpg","img/FIL-014-real2.jpg"],"FIL-043":["img/FIL-043-real.jpg","img/FIL-043-real2.jpg"],"IMP-002":["img/IMP-002-real.jpg","img/IMP-002-real2.jpg"],"IMP-001":["img/IMP-001-real.jpg","img/IMP-001-real2.jpg","img/IMP-001-real3.jpg"],"ACE-003":"img/ACE-003-real.jpg","ACE-002":["img/ACE-002-real.jpg","img/ACE-002-real2.jpg"],"FIL-047":["img/FIL-047-real.jpg","img/FIL-047-real2.jpg","img/FIL-047-real3.jpg"],"FIL-034":["img/FIL-034-real.jpg","img/FIL-034-real2.jpg"],"FIL-023":["img/FIL-023-real.jpg","img/FIL-023-real2.jpg"],"FIL-050":["img/FIL-050-real.jpg","img/FIL-050-real2.jpg"],"FIL-051":["img/FIL-051-real.jpg","img/FIL-051-real2.jpg"]};
-const IMG = {"FIL-058":"img/FIL-058.jpg","PAP-010":"img/PAP-010.jpg","PAP-009":"img/PAP-009.jpg","PAP-004":"img/PAP-004.jpg","PAP-005":"img/PAP-005.jpg","PAP-006":"img/PAP-006.jpg","PAP-007":"img/PAP-007.jpg","PAP-008":"img/PAP-008.jpg","PAP-003":"img/PAP-003.jpg","PAP-002":"img/PAP-002.jpg","PAP-001":"img/PAP-001.jpg","PIN-014":"img/PIN-014.jpg","PIN-001":"img/PIN-001.jpg","PIN-002":"img/PIN-002.jpg","PIN-003":"img/PIN-003.jpg","PIN-004":"img/PIN-004.jpg","PIN-005":"img/PIN-005.jpg","PIN-006":"img/PIN-006.jpg","PIN-007":"img/PIN-007.jpg","PIN-008":"img/PIN-008.jpg","PIN-009":"img/PIN-009.jpg","PIN-010":"img/PIN-010.jpg","PIN-011":"img/PIN-011.jpg","PIN-012":"img/PIN-012.jpg","PIN-013":"img/PIN-013.jpg","ACE-017":"img/ACE-017.svg","ACE-018":"img/ACE-018.svg","ACE-019":"img/ACE-019.jpg","ACE-020":"img/ACE-020.jpg","ACE-016":"img/ACE-016.jpg","FIL-057":"img/FIL-057.jpg","ACE-015":"img/ACE-015.jpg","FIL-056":"img/FRA-017.jpg","FIL-054":"img/FIL-054.jpg","FIL-055":"img/FIL-055.jpg","FIL-049":"img/FIL-049.jpg","FRA-001":"img/FRA-001.jpg","FRA-002":"img/FRA-002.jpg","FRA-003":"img/FRA-003.jpg","FRA-004":"img/FRA-004.jpg","FRA-006":"img/FRA-006.jpg","FRA-007":"img/FRA-007.jpg","FRA-008":"img/FRA-008.jpg","FRA-009":"img/FRA-009.jpg","FRA-010":"img/FRA-010.jpg","FRA-012":"img/FRA-012.jpg","FRA-013":"img/FRA-013.jpg","FRA-014":"img/FRA-014.jpg","FRA-015":"img/FRA-015.jpg","FRA-017":"img/FRA-017.jpg","FRA-018":"img/FRA-018.jpg","FRA-021":"img/FRA-021.jpg","FRA-023":"img/FRA-023.jpg","FRA-024":"img/FRA-024.jpg","FRA-005":"img/FIL-026.jpg","FRA-016":"img/FIL-005.jpg","FRA-020":"img/FIL-012.jpg","FRA-022":"img/FIL-008.jpg","FIL-052":"img/FIL-052.jpg","FIL-053":"img/FIL-053.jpg","FIL-050":"img/FIL-050.jpg","FIL-051":"img/FIL-051.jpg","FRA-025":"img/FIL-016.jpg","FRA-026":"img/FIL-050.jpg","ACE-013":"img/ACE-013.jpg","ACE-014":"img/ACE-014.jpg","ACE-011":"img/ACE-011.svg","ACE-012":"img/ACE-012.svg","SRV-003": "img/SRV-003.svg", "SRV-004": "img/SRV-004.svg", "SRV-002": ["img/PORT-5.jpg","img/PORT-4.jpg","img/PORT-6.jpg","img/PORT-3.jpg"], "SRV-001": "img/SRV-001.svg", "ACE-009": ["img/ACE-009.jpg","img/ACE-009b.jpg","img/ACE-009c.jpg"], "ACE-008": ["img/ACE-008.jpg","img/ACE-008b.jpg"], "ACE-007": ["img/ACE-007.jpg","img/ACE-007b.jpg"], "ACE-006": ["img/ACE-006.jpg","img/ACE-006b.jpg","img/ACE-006c.jpg"], "ACE-005": ["img/ACE-005.jpg","img/ACE-005b.jpg"], "ACE-004": "img/ACE-004.jpg", "ACE-001": "img/ACE-001.jpg", "FIL-001": "img/FIL-001.jpg", "FIL-002": "img/FIL-002.jpg", "FIL-003": "img/FIL-003.jpg", "FIL-004": "img/FIL-004.jpg", "FIL-005": "img/FIL-005.jpg", "FIL-006": "img/FIL-006.jpg", "FIL-007": "img/FIL-007.jpg", "FIL-008": "img/FIL-008.jpg", "FIL-010": "img/FIL-010.jpg", "FIL-011": "img/FIL-011.jpg", "FIL-012": "img/FIL-012.jpg", "FIL-013": "img/FIL-013.jpg", "FIL-015": "img/FIL-015.jpg", "FIL-016": "img/FIL-016.jpg", "FIL-018": "img/FIL-018.jpg", "FIL-020": "img/FIL-020.jpg", "FIL-022": "img/FIL-022.jpg", "FIL-023": "img/FIL-023.jpg", "FIL-024": "img/FIL-024.jpg", "FIL-025": "img/FIL-025.jpg", "FIL-026": "img/FIL-026.jpg", "FIL-027": "img/FIL-027.jpg", "FIL-028": "img/FIL-028.jpg", "FIL-029": "img/FIL-029.jpg", "FIL-030": "img/FIL-030.jpg", "FIL-031": "img/FIL-031.jpg", "FIL-033": "img/FIL-033.jpg", "FIL-034": "img/FIL-034.jpg", "FIL-035": "img/FIL-035.jpg", "FIL-036": "img/FIL-036.jpg", "FIL-037": "img/FIL-037.jpg", "FIL-038": "img/FIL-038.jpg", "FIL-039": "img/FIL-039.jpg", "FIL-040": "img/FIL-040.jpg", "FIL-042": "img/FIL-042.jpg", "FIL-044": "img/FIL-044.jpg", "FIL-045": "img/FIL-045.jpg", "FIL-046": "img/FIL-046.jpg"};
+const REAL = {"FIL-065":["img/FIL-065-real.jpg"],"FIL-010":["img/FIL-010-real.jpg","img/FIL-010-real2.jpg"],"FIL-062":["img/FIL-062-real.jpg","img/FIL-062-real2.jpg"],"FIL-070":["img/FIL-070-real.jpg"],"FIL-064":["img/FIL-064-real.jpg"],"FIL-068":["img/FIL-068-real.jpg","img/FIL-068-real2.jpg"],"FIL-069":["img/FIL-069-real.jpg"],"FRA-032":["img/FIL-034-real.jpg","img/FIL-034-real2.jpg"],"FRA-031":["img/FRA-031-real.jpg"],"FIL-060":["img/FIL-060-real.jpg","img/FIL-060-real2.jpg","img/FIL-060-real3.jpg"],"FIL-059":["img/FIL-059-real.jpg","img/FIL-059-real2.jpg","img/FIL-059-real3.jpg"],"FIL-058":["img/FIL-058-real.jpg","img/FIL-058-real2.jpg"],"FIL-057":["img/FIL-057-real.jpg","img/FIL-057-real2.jpg"],"ACE-015":"img/ACE-015-real.jpg","FIL-020":["img/FIL-020-real.jpg","img/FIL-020-real2.jpg"],"FIL-037":["img/FIL-037-real.jpg","img/FIL-037-real2.jpg","img/FIL-037-real3.jpg"],"FIL-048":["img/FIL-048-real.jpg","img/FIL-048-real2.jpg"],"FIL-056":["img/FIL-056-real.jpg","img/FIL-056-real2.jpg","img/FIL-056-real3.jpg","img/FIL-056-real4.jpg"],"FIL-054":["img/FIL-054-real3.jpg","img/FIL-054-real.jpg","img/FIL-054-real2.jpg"],"FIL-055":["img/FIL-055-real.jpg","img/FIL-055-real2.jpg"],"FRA-004":["img/FRA-004-real.jpg"],"FRA-009":["img/FRA-009-real.jpg"],"FRA-011":["img/FRA-011-real.jpg"],"FRA-014":["img/FRA-014-real.jpg","img/FRA-014-real2.jpg"],"FRA-015":["img/FRA-015-real3.jpg","img/FRA-015-real.jpg","img/FRA-015-real2.jpg"],"FRA-016":["img/FRA-016-real.jpg","img/FRA-016-real2.jpg"],"FRA-018":["img/FRA-018-real.jpg","img/FRA-018-real2.jpg"],"FRA-020":["img/FRA-020-real.jpg","img/FRA-020-real2.jpg"],"FRA-023":["img/FRA-023-balanca.jpg"],"FRA-024":["img/FRA-024-real.jpg","img/FRA-024-real2.jpg"],"FRA-022":["img/FRA-022-real.jpg","img/FRA-022-real2.jpg"],"FRA-021":["img/FRA-021-real.jpg","img/FRA-021-real2.jpg"],"FRA-019":["img/FRA-019-real.jpg"],"FRA-017":["img/FRA-017-real.jpg","img/FRA-017-real2.jpg"],"FRA-013":["img/FRA-013-real.jpg","img/FRA-013-real2.jpg"],"FRA-012":["img/FRA-012-real.jpg","img/FRA-012-real2.jpg"],"FRA-010":["img/FRA-010-real.jpg","img/FRA-010-real2.jpg"],"FRA-008":["img/FRA-008-real.jpg"],"FRA-007":["img/FRA-007-real.jpg"],"FRA-005":["img/FRA-005-balanca.jpg"],"FRA-003":["img/FRA-003-real.jpg"],"FRA-001":["img/FRA-001-real.jpg"],"FRA-002":["img/FRA-002-real.jpg"],"FIL-049":["img/FIL-049-real.jpg","img/FIL-049-real2.jpg"],"FIL-052":["img/FIL-052-real.jpg","img/FIL-052-real2.jpg"],"FIL-053":["img/FIL-053-real.jpg","img/FIL-053-real2.jpg","img/FIL-053-real3.jpg"],"FIL-026":["img/FIL-026-real.jpg","img/FIL-026-real2.jpg","img/FIL-026-real3.jpg"],"ACE-010":"img/ACE-010-real.jpg","FIL-018":"img/FIL-018-real.jpg","FIL-024":"img/FIL-024-real.jpg","FIL-019":"img/FIL-019-real.jpg","FIL-021":"img/FIL-021-real.jpg","FIL-041":"img/FIL-041-real.jpg","FIL-027":"img/FIL-027-real.jpg","FIL-009":"img/FIL-009-real.jpg","FIL-017":"img/FIL-017-real.jpg","FIL-032":"img/FIL-032-real.jpg","FIL-014":["img/FIL-014-real.jpg","img/FIL-014-real2.jpg"],"FIL-043":["img/FIL-043-real.jpg","img/FIL-043-real2.jpg"],"IMP-002":["img/IMP-002-real.jpg","img/IMP-002-real2.jpg"],"IMP-001":["img/IMP-001-real.jpg","img/IMP-001-real2.jpg","img/IMP-001-real3.jpg"],"ACE-003":"img/ACE-003-real.jpg","ACE-002":["img/ACE-002-real.jpg","img/ACE-002-real2.jpg"],"FIL-047":["img/FIL-047-real.jpg","img/FIL-047-real2.jpg","img/FIL-047-real3.jpg"],"FIL-034":["img/FIL-034-real.jpg","img/FIL-034-real2.jpg"],"FIL-023":["img/FIL-023-real.jpg","img/FIL-023-real2.jpg"],"FIL-050":["img/FIL-050-real.jpg","img/FIL-050-real2.jpg"],"FIL-051":["img/FIL-051-real.jpg","img/FIL-051-real2.jpg"]};
+const IMG = {"FIL-088":"img/FIL-088.jpg","FIL-089":"img/FIL-089.jpg","FIL-090":"img/FIL-090.jpg","FIL-091":"img/FIL-091.jpg","FIL-092":"img/FIL-092.jpg","FIL-093":"img/FIL-093.jpg","FIL-095":"img/FIL-095.jpg","FIL-096":"img/FIL-096.jpg","FIL-097":"img/FIL-097.jpg","FIL-098":"img/FIL-098.jpg","FIL-099":"img/FIL-099.jpg","FIL-100":"img/FIL-100.jpg","FIL-101":"img/FIL-101.jpg","FIL-109":"img/FIL-109.jpg","FIL-110":"img/FIL-110.jpg","FIL-111":"img/FIL-111.jpg","FIL-112":"img/FIL-112.jpg","FIL-113":"img/FIL-113.jpg","FIL-114":"img/FIL-114.jpg","FIL-115":"img/FIL-115.jpg","FIL-116":"img/FIL-116.jpg","FIL-117":"img/FIL-117.jpg","FIL-118":"img/FIL-118.jpg","FIL-119":"img/FIL-119.jpg","FIL-120":"img/FIL-120.jpg","FIL-121":"img/FIL-121.jpg","FIL-102":"img/FIL-102.jpg","FIL-103":"img/FIL-103.jpg","FIL-106":"img/FIL-106.jpg","FIL-107":"img/FIL-107.jpg","FIL-108":"img/FIL-108.jpg","FIL-122":"img/FIL-122.jpg","FIL-123":"img/FIL-123.jpg","FIL-124":"img/FIL-124.jpg","FIL-125":"img/FIL-125.jpg","FIL-126":"img/FIL-126.jpg","FIL-127":"img/FIL-127.jpg","FIL-128":"img/FIL-128.jpg","FIL-129":"img/FIL-129.jpg","FIL-130":"img/FIL-130.jpg","FIL-131":"img/FIL-131.jpg","FIL-081":["img/FIL-081.jpg","img/FIL-081b.jpg"],"FIL-074":"img/FIL-074.jpg","FIL-075":"img/FIL-075.jpg","FIL-076":"img/FIL-076.jpg","FIL-077":"img/FIL-077.jpg","FIL-078":"img/FIL-078.jpg","FIL-079":"img/FIL-079.jpg","FIL-080":"img/FIL-080.jpg","FIL-082":"img/FIL-082.jpg","FIL-083":"img/FIL-083.jpg","FIL-084":"img/FIL-084.jpg","FIL-085":"img/FIL-085.jpg","FIL-086":"img/FIL-086.jpg","FIL-087":"img/FIL-087.jpg","FRA-032":"img/FIL-034.jpg","FIL-064":"img/FIL-064.jpg","FIL-070":"img/FIL-070.jpg","FIL-071":"img/FIL-071.jpg","FIL-072":"img/FIL-072.jpg","FIL-073":"img/FIL-073.jpg","FIL-061":"img/FIL-061.jpg","FIL-065":"img/FIL-065.jpg","FIL-069":"img/FIL-069.jpg","FIL-062":"img/FIL-062.jpg","FIL-063":"img/FIL-063.jpg","FIL-066":"img/FIL-066.jpg","FIL-067":"img/FIL-067.jpg","FIL-068":"img/FIL-068.jpg","FRA-027":"img/FIL-027.jpg","FRA-028":"img/FIL-033.jpg","FRA-029":"img/FIL-004.jpg","FRA-030":"img/FIL-015.jpg","FIL-060":"img/FIL-060.jpg","FIL-059":"img/FIL-059.jpg","FIL-058":"img/FIL-058.jpg","PAP-010":"img/PAP-010.jpg","PAP-009":"img/PAP-009.jpg","PAP-004":"img/PAP-004.jpg","PAP-005":"img/PAP-005.jpg","PAP-006":"img/PAP-006.jpg","PAP-007":"img/PAP-007.jpg","PAP-008":"img/PAP-008.jpg","PAP-003":"img/PAP-003.jpg","PAP-002":"img/PAP-002.jpg","PAP-001":"img/PAP-001.jpg","PIN-014":"img/PIN-014.jpg","PIN-001":"img/PIN-001.jpg","PIN-002":"img/PIN-002.jpg","PIN-003":"img/PIN-003.jpg","PIN-004":"img/PIN-004.jpg","PIN-005":"img/PIN-005.jpg","PIN-006":"img/PIN-006.jpg","PIN-007":"img/PIN-007.jpg","PIN-008":"img/PIN-008.jpg","PIN-009":"img/PIN-009.jpg","PIN-010":"img/PIN-010.jpg","PIN-011":"img/PIN-011.jpg","PIN-012":"img/PIN-012.jpg","PIN-013":"img/PIN-013.jpg","ACE-017":"img/ACE-017.svg","ACE-018":"img/ACE-018.svg","ACE-019":"img/ACE-019.jpg","ACE-020":"img/ACE-020.jpg","ACE-016":"img/ACE-016.jpg","FIL-057":"img/FIL-057.jpg","ACE-015":"img/ACE-015.jpg","FIL-056":"img/FRA-017.jpg","FIL-054":"img/FIL-054.jpg","FIL-055":"img/FIL-055.jpg","FIL-049":"img/FIL-049.jpg","FRA-001":"img/FRA-001.jpg","FRA-002":"img/FRA-002.jpg","FRA-003":"img/FRA-003.jpg","FRA-004":"img/FRA-004.jpg","FRA-006":"img/FRA-006.jpg","FRA-007":"img/FRA-007.jpg","FRA-008":"img/FRA-008.jpg","FRA-009":"img/FRA-009.jpg","FRA-010":"img/FRA-010.jpg","FRA-012":"img/FRA-012.jpg","FRA-013":"img/FRA-013.jpg","FRA-014":"img/FRA-014.jpg","FRA-015":"img/FRA-015.jpg","FRA-017":"img/FRA-017.jpg","FRA-018":"img/FRA-018.jpg","FRA-021":"img/FRA-021.jpg","FRA-023":"img/FRA-023.jpg","FRA-024":"img/FRA-024.jpg","FRA-005":"img/FIL-026.jpg","FRA-016":"img/FIL-005.jpg","FRA-020":"img/FIL-012.jpg","FRA-022":"img/FIL-008.jpg","FIL-052":"img/FIL-052.jpg","FIL-053":"img/FIL-053.jpg","FIL-050":"img/FIL-050.jpg","FIL-051":"img/FIL-051.jpg","FRA-025":"img/FIL-016.jpg","FRA-026":"img/FIL-050.jpg","ACE-013":"img/ACE-013.jpg","ACE-014":"img/ACE-014.jpg","ACE-011":"img/ACE-011.svg","ACE-012":"img/ACE-012.svg","SRV-003": "img/SRV-003.svg", "SRV-004": "img/SRV-004.svg", "SRV-002": ["img/PORT-5.jpg","img/PORT-4.jpg","img/PORT-6.jpg","img/PORT-3.jpg"], "SRV-001": "img/SRV-001.svg", "ACE-009": ["img/ACE-009.jpg","img/ACE-009b.jpg","img/ACE-009c.jpg"], "ACE-008": ["img/ACE-008.jpg","img/ACE-008b.jpg"], "ACE-007": ["img/ACE-007.jpg","img/ACE-007b.jpg"], "ACE-006": ["img/ACE-006.jpg","img/ACE-006b.jpg","img/ACE-006c.jpg"], "ACE-005": ["img/ACE-005.jpg","img/ACE-005b.jpg"], "ACE-004": "img/ACE-004.jpg", "ACE-001": "img/ACE-001.jpg", "FIL-001": "img/FIL-001.jpg", "FIL-002": "img/FIL-002.jpg", "FIL-003": "img/FIL-003.jpg", "FIL-004": "img/FIL-004.jpg", "FIL-005": "img/FIL-005.jpg", "FIL-006": "img/FIL-006.jpg", "FIL-007": "img/FIL-007.jpg", "FIL-008": "img/FIL-008.jpg", "FIL-010": "img/FIL-010.jpg", "FIL-011": "img/FIL-011.jpg", "FIL-012": "img/FIL-012.jpg", "FIL-013": "img/FIL-013.jpg", "FIL-015": "img/FIL-015.jpg", "FIL-016": "img/FIL-016.jpg", "FIL-018": "img/FIL-018.jpg", "FIL-020": "img/FIL-020.jpg", "FIL-022": "img/FIL-022.jpg", "FIL-023": "img/FIL-023.jpg", "FIL-024": "img/FIL-024.jpg", "FIL-025": "img/FIL-025.jpg", "FIL-026": "img/FIL-026.jpg", "FIL-027": "img/FIL-027.jpg", "FIL-028": "img/FIL-028.jpg", "FIL-029": "img/FIL-029.jpg", "FIL-030": "img/FIL-030.jpg", "FIL-031": "img/FIL-031.jpg", "FIL-033": "img/FIL-033.jpg", "FIL-034": "img/FIL-034.jpg", "FIL-035": "img/FIL-035.jpg", "FIL-036": "img/FIL-036.jpg", "FIL-037": "img/FIL-037.jpg", "FIL-038": "img/FIL-038.jpg", "FIL-039": "img/FIL-039.jpg", "FIL-040": "img/FIL-040.jpg", "FIL-042": "img/FIL-042.jpg", "FIL-044": "img/FIL-044.jpg", "FIL-045": "img/FIL-045.jpg", "FIL-046": "img/FIL-046.jpg"};
 
 // esgotados: faixa sobre a foto, vão para o fim da seção e não entram na lista
-const ESG = new Set(["FIL-022","PIN-012","FIL-050","FIL-006","FIL-040","FIL-041","FIL-019","FIL-057","FIL-051","FRA-017","FRA-002","FRA-010","FRA-007","FRA-012"]);
+const ESG = new Set(["FIL-021","FIL-027","FIL-033","FIL-046","FIL-015","FIL-029","FIL-060","FIL-022","PIN-012","FIL-050","FIL-006","FIL-040","FIL-041","FIL-019","FIL-051","FRA-017","FRA-002","FRA-010","FRA-007","FRA-012","FRA-026","FRA-022"]);
 // estoque limitado por item (unidades); ao chegar a 0 o item vira "Esgotado"
-const ESTOQUE = {"ACE-015":8,"ACE-016":0,"ACE-019":100,"ACE-020":100};
+const ESTOQUE = {"FIL-001":1,"FIL-002":0,"FIL-003":1,"FIL-004":1,"FIL-005":1,"FIL-007":1,"FIL-008":1,"FIL-009":1,"FIL-010":1,"FIL-011":2,"FIL-012":1,"FIL-013":3,"FIL-014":1,"FIL-016":11,"FIL-017":1,"FIL-018":1,"FIL-020":1,"FIL-023":1,"FIL-024":1,"FIL-025":1,"FIL-026":1,"FIL-028":1,"FIL-030":1,"FIL-031":1,"FIL-032":1,"FIL-034":0,"FIL-035":1,"FIL-036":1,"FIL-037":0,"FIL-038":1,"FIL-039":0,"FIL-042":1,"FIL-043":0,"FIL-044":0,"FIL-045":0,"FIL-047":1,"FIL-048":0,"FIL-049":0,"FIL-054":0,"FIL-055":1,"FIL-056":2,"FIL-057":1,"FIL-058":1,"FIL-059":2,"FIL-061":1,"FIL-062":0,"FIL-063":8,"FIL-064":3,"FIL-065":8,"FIL-066":1,"FIL-067":1,"FIL-068":1,"FIL-069":2,"FIL-070":1,"FIL-071":4,"FIL-072":6,"FIL-073":2,"FIL-074":1,"FIL-075":1,"FIL-076":2,"FIL-077":2,"FIL-078":1,"FIL-079":1,"FIL-080":1,"FIL-081":2,"FIL-082":1,"FIL-083":1,"FIL-084":1,"FIL-085":1,"FIL-086":1,"FIL-087":1,"FIL-088":1,"FIL-089":1,"FIL-090":1,"FIL-091":1,"FIL-092":1,"FIL-093":1,"FIL-094":1,"FIL-095":1,"FIL-096":1,"FIL-097":1,"FIL-098":1,"FIL-099":1,"FIL-100":1,"FIL-101":2,"FIL-109":1,"FIL-110":1,"FIL-111":1,"FIL-112":2,"FIL-113":1,"FIL-114":1,"FIL-115":1,"FIL-116":1,"FIL-117":1,"FIL-118":1,"FIL-119":1,"FIL-120":1,"FIL-121":1,"FIL-102":1,"FIL-103":1,"FIL-106":1,"FIL-107":1,"FIL-108":1,"FIL-122":1,"FIL-123":1,"FIL-124":1,"FIL-125":1,"FIL-126":1,"FIL-127":1,"FIL-128":1,"FIL-129":1,"FIL-130":1,"FIL-131":1,"FIL-020":1,"FIL-059":2,"ACE-015":8,"ACE-016":0,"ACE-019":100,"ACE-020":100};
 // Pedido mínimo por item: {id: unidades}. O carrinho já começa nesse número e, abaixo dele, remove o item.
 const MINQ = {"ACE-019":10,"ACE-020":10};
 for (const [id,q] of Object.entries(ESTOQUE)) if (q<=0) ESG.add(id);
-KITS.forEach(k=>{ if(Object.keys(k.rolos).some(id=>ESG.has(id))) ESG.add(k.id); });
+KITS.forEach(k=>{ if(Object.entries(k.rolos).some(([id,n])=>ESG.has(id)||(id in ESTOQUE&&ESTOQUE[id]<n))) ESG.add(k.id); });
 // fracionados são peça única: aparecem como "Vendido" em vez de "Esgotado"
 const esgTxt = f => f.cat==="Fracionados" ? "Vendido" : "Esgotado";
 // chegando: faixa laranja, dá para reservar pelo WhatsApp
-const CHEG = new Set(["FIL-054"]);
+// chegando: previsão = 1º dia do prazo do vendedor + 1 dia (regra do Thiago, 18/12). "" = sem data
+const CHEG_ATE = {"FIL-067":"23/12","FIL-066":"27/12","FIL-004":"28/12","FIL-063":"28/12","FIL-071":"","FIL-072":"","FIL-073":"","FIL-076":"23/12","FIL-077":"23/12","FIL-078":"28/12","FIL-079":"28/12","FIL-080":"28/12","FIL-074":"04/01","FIL-075":"04/01","FIL-081":"","FIL-058":"24/12","FIL-082":"24/12","FIL-083":"","FIL-084":"27/12","FIL-085":"24/12","FIL-086":"27/12","FIL-087":"27/12","FIL-088":"24/12","FIL-089":"27/12","FIL-090":"27/12","FIL-091":"27/12","FIL-092":"27/12","FIL-093":"24/12","FIL-094":"","FIL-095":"27/12","FIL-096":"27/12","FIL-097":"27/12","FIL-098":"27/12","FIL-099":"27/12","FIL-100":"27/12","FIL-101":"27/12","FIL-109":"27/12","FIL-110":"27/12","FIL-111":"27/12","FIL-112":"27/12","FIL-113":"27/12","FIL-114":"27/12","FIL-115":"28/12","FIL-116":"28/12","FIL-117":"28/12","FIL-118":"28/12","FIL-119":"28/12","FIL-120":"28/12","FIL-121":"28/12","FIL-102":"27/12","FIL-103":"30/12","FIL-106":"27/12","FIL-107":"27/12","FIL-108":"27/12","FIL-122":"27/12","FIL-123":"27/12","FIL-124":"27/12","FIL-125":"27/12","FIL-126":"27/12","FIL-127":"27/12","FIL-128":"27/12","FIL-129":"27/12","FIL-130":"27/12","FIL-131":"27/12"};
+// kit segue o rolo: se algum rolo está chegando, o kit também (vale a previsão mais tardia; sem data se algum rolo não tiver)
+KITS.forEach(k=>{ const ch=Object.keys(k.rolos).filter(id=>id in CHEG_ATE); if(!ch.length) return;
+  const ds=ch.map(id=>CHEG_ATE[id]); const dm=d=>{const [a,b]=d.split("/").map(Number); return (b<12?b+12:b)*100+a;};
+  CHEG_ATE[k.id]=ds.includes("")?"":ds.reduce((a,b)=>dm(b)>dm(a)?b:a); });
+const CHEG = new Set(Object.keys(CHEG_ATE));
 const NOVO = new Set(["FRA-004","FRA-011","FRA-018"]);
 // rolos em uso: peso muda, cliente confirma no WhatsApp
-const PESO = new Set(["FRA-025","FRA-026"]);
+const PESO = new Set(["FRA-006","FRA-025","FRA-027","FRA-028","FRA-029","FRA-030","FRA-031","FRA-032"]);
 const LABEL = {solido:"Sólido",fosco:"Fosco",silk:"Silk",metalico:"Metálico",translucido:"Translúcido",madeira:"Madeira",rainbow:"Multicor",fluor:"Neon",tricolor:"Silk multicor",granito:"Granito"};
 const SHEEN_SILK = "linear-gradient(135deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 58%, rgba(255,255,255,.35) 72%, rgba(255,255,255,0) 88%)";
 const SHEEN_SOFT = "linear-gradient(135deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,0) 40%)";
@@ -1257,7 +1417,7 @@ const brl = v => "R$ " + num(v);
 ALL.forEach(f=>{ const fx=FAIXAS[f.id]; if(fx) f.parc=fx.map(([m,p])=>m>=50?`${m} por ${brl(Math.round(m*p*100)/100)}`:`${m}+ folhas: ${brl(p)} cada`).join(" · "); });
 
 // carrinho: {id: quantidade}, salvo no navegador do cliente
-let tipo="Todos", cart={};
+let tipo="Todos", cart={}, estado="Todos";
 try { tipo = localStorage.getItem("tremd-tipo") || "Todos";
   const c=localStorage.getItem("tremd-cart");
   if (c) cart=JSON.parse(c)||{}; else JSON.parse(localStorage.getItem("tremd-pick")||"[]").forEach(id=>cart[id]=1);
@@ -1265,7 +1425,7 @@ try { tipo = localStorage.getItem("tremd-tipo") || "Todos";
 const BYID=Object.fromEntries(ALL.map(f=>[f.id,f]));
 for (const id of Object.keys(cart)) { const n=Math.floor(+cart[id]); if (!BYID[id]||ESG.has(id)||!(n>0)) delete cart[id]; else cart[id]=Math.min(Math.max(n,MINQ[id]||1),maxq(BYID[id])); }
 // rolo fracionado é peça única
-function maxq(f){ return f.id in ESTOQUE ? Math.max(0,ESTOQUE[f.id]) : f.cat==="Fracionados"?1:99; }
+function maxq(f){ if(f.rolos) return Math.min(99,...Object.entries(f.rolos).map(([id,n])=>id in ESTOQUE?Math.floor(Math.max(0,ESTOQUE[id])/n):99)); return f.id in ESTOQUE ? Math.max(0,ESTOQUE[f.id]) : f.cat==="Fracionados"?1:99; }
 // Cartão (link de pagamento Asaas): o cliente paga as taxas. Edite só aqui.
 // taxa = % por faixa de parcelas; fixa = R$ por cobrança; antecip = % ao mês da antecipação (Thiago sempre antecipa e repassa; 0 = não antecipa).
 // Antecipação: cada parcela k chega em ~k meses, então o custo médio é antecip × (n+1)/2 meses.
@@ -1279,12 +1439,15 @@ const IMPRESSORA = { id: "PRT-001", preco: 4030, parcelas: 10 };
 const PAGAMENTO_URL = "https://tremd-pagamento.tremd-impressoes3d.workers.dev";
 const entregaMOC = t => t>=250 ? 0 : 10;
 let payLink=null; // {key,url,ref,teste}
+// contato do cliente para o pagamento no cartão (vai no e-mail da venda; fica salvo neste navegador)
+const escH=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cli=(()=>{ try{ return JSON.parse(localStorage.getItem("tremd-cli"))||{}; }catch(e){ return {}; } })();
 let rec=(()=>{ try{ return localStorage.getItem("tremd-rec")||"entrega"; }catch(e){ return "entrega"; } })(); // entrega | retirar
 const taxaEnt=base=>rec==="retirar"?0:entregaMOC(base);
 const payKey=()=>JSON.stringify([cart,pg,rec]);
 let pg=(()=>{ try{ return localStorage.getItem("tremd-pg")||"pix"; }catch(e){ return "pix"; } })();
 const pgTxt=(base)=>{ if(pg==="pix"||!base) return ""; const c=cartao(base,+pg); return `Cartão de crédito ${c.n}x de ${brl(c.par)} (total ${brl(c.tot)}, simulação)`; };
-function unit(f,n,modo=pg){ if(f.rolos) return f.preco; const fx=FAIXAS[f.id]; if(fx){ let u=f.preco; for(const [m,p] of fx) if(n>=m) u=p; return u; } return f.promo&&n>=f.promo.min?f.promo.preco:f.preco; }
+function unit(f,n,modo=pg){ if(f.rolos) return modo==="pix"?f.pix:f.preco; const fx=FAIXAS[f.id]; if(fx){ let u=f.preco; for(const [m,p] of fx) if(n>=m) u=p; return u; } return f.promo&&n>=f.promo.min?f.promo.preco:f.preco; }
 function setQ(id,n){ const f=BYID[id]; if(!f||ESG.has(id)) return; const mn=MINQ[id]||1; if(n>0&&n<mn) n=(cart[id]||0)>=mn?0:mn; n=Math.max(0,Math.min(n,maxq(f))); if(n) cart[id]=n; else delete cart[id]; refresh(); }
 const picked={ has:id=>id in cart };
 function stepper(f){ const n=cart[f.id]; return `<div class="qty" data-id="${f.id}"><button type="button" data-d="-1" aria-label="${n>1?"Diminuir":"Remover"} ${f.nome}">−</button><b aria-live="polite">${n}</b><button type="button" data-d="1" aria-label="Aumentar ${f.nome}"${n>=maxq(f)?" disabled":""}>+</button></div>`; }
@@ -1298,12 +1461,20 @@ function renderChips(){
   const FK=F.concat(KITS), opts=[["Todos",ALL.length],["Kits",KITS.length],["PLA",FK.filter(f=>f.tipo==="PLA").length],["PETG",FK.filter(f=>f.tipo==="PETG").length],["ABS",F.filter(f=>f.tipo==="ABS").length],["TPU",F.filter(f=>f.tipo==="TPU").length]].concat(CATS.filter(([c])=>c!=="Kits"&&c!=="Filamentos").map(([c])=>[c,P.filter(f=>f.cat===c).length]));
   chips.innerHTML=opts.map(([t,n])=>`<button class="chip" type="button" data-t="${t}" aria-pressed="${t===tipo}">${t}<span class="n">${n}</span></button>`).join("");
 }
+// disponibilidade: 0 = disponível, 1 = chegando, 2 = esgotado/vendido
+const st=f=>ESG.has(f.id)?2:CHEG.has(f.id)?1:0;
+const ESTADOS=[["Todos","Todos",""],["Disponíveis","Disponíveis","av"],["Chegando","Chegando","ch"],["Esgotados","Esgotados","es"]];
+const naCat=f=>tipo==="Todos"||f.tipo===tipo||f.cat===tipo;
+function renderEstado(){
+  const it=ALL.filter(naCat), n=[it.length,...[0,1,2].map(k=>it.filter(f=>st(f)===k).length)];
+  $("estado").innerHTML=ESTADOS.map(([v,l,c],i)=>`<button type="button" class="${c}" data-e="${v}" aria-pressed="${v===estado}">${l}<span class="n">${n[i]}</span></button>`).join("");
+}
 function stage(f){
   if (f.rolos) { const ph=id=>[].concat(IMG[id]||[]).concat(REAL[id]||[])[0]; const ims=Object.entries(f.rolos).flatMap(([id,n])=>Array(n).fill(ph(id)));
     return `<div class="stage kitst"><span class="badge ${f.tipo.toLowerCase()}">${f.tipo}</span><span class="kit-tag">KIT</span>${ims.map(src=>`<img src="${src}" alt="Rolo ${f.tipo} do ${f.nome}" loading="lazy">`).join("")}</div>`; }
   const im=[].concat(IMG[f.id]||[]).concat([].concat(REAL[f.id]||[]).map(src=>({src,real:1}))).map(x=>typeof x==="string"?{src:x}:x);
   if (im.length===1) return `<div class="stage"><span class="badge ${f.tipo.toLowerCase()}">${f.tipo}</span><img src="${im[0].src}" alt="${f.cat==="Filamentos"?"Rolo de filamento ":""}${f.tipo} ${f.marca} ${f.nome}" loading="lazy">${im[0].real?'<span class="ilus">foto real</span>':''}</div>`;
-  if (im.length>1) return `<div class="stage"><span class="badge ${f.tipo.toLowerCase()}">${f.tipo}</span><span class="swipe">${im.some(x=>x.real)?"+ fotos reais ↔":"arraste ↔"}</span><div class="slides">${im.map((x,k)=>`<figure><img src="${x.src}" alt="${x.real?"Foto real":"Foto do fabricante"} ${f.nome}" loading="lazy">${x.real?"<figcaption>Foto real</figcaption>":""}</figure>`).join("")}</div><div class="dots">${im.map((x,k)=>`<i class="${k?"":"on"}"></i>`).join("")}</div></div>`;
+  if (im.length>1) return `<div class="stage"><span class="badge ${f.tipo.toLowerCase()}">${f.tipo}</span><span class="swipe">${im.some(x=>x.real)?"+ fotos reais ↔":"arraste ↔"}</span><div class="slides" tabindex="0" aria-label="Fotos de ${f.nome}">${im.map((x,k)=>`<figure><img src="${x.src}" alt="${x.real?"Foto real":"Foto do fabricante"} ${f.nome}" loading="lazy">${x.real?"<figcaption>Foto real</figcaption>":""}</figure>`).join("")}</div><div class="dots">${im.map((x,k)=>`<i class="${k?"":"on"}"></i>`).join("")}</div><button class="gnav prev" type="button" aria-label="Foto anterior">‹</button><button class="gnav next" type="button" aria-label="Próxima foto">›</button></div>`;
   const s=spoolStyle(f), cls=["spool",(f.acab==="translucido"||f.transl)?"transl":"",f.acab==="fluor"?"fluor":""].join(" ");
   return `<div class="stage draw"><span class="badge ${f.tipo.toLowerCase()}">${f.tipo}</span><div class="${cls}" style="--fill:${s.fill};--sheen:${s.sheen};--glow:${s.glow}" role="img" aria-label="Ilustração do rolo ${f.nome}"><div class="fil"></div><div class="hub"></div></div><span class="ilus">ilustração</span></div>`;
 }
@@ -1311,60 +1482,49 @@ function stage(f){
 const pb = f => f.cat==="Filamentos" && /^(Preto|Branco)\b/.test(f.nome) ? 1 : 0;
 function render(){
   const terms=norm(q.value.trim()).split(/\s+/).filter(Boolean);
-  const list=ALL.filter(f=>(tipo==="Todos"||f.tipo===tipo||f.cat===tipo) && (!terms.length || (h=>terms.every(w=>h.includes(w)))(norm(`${f.nome} ${f.marca} ${LABEL[f.acab]||""} ${f.tipo} ${f.cat} ${f.desc||""}${SINON(f)}`))))
-    .sort((a,b)=>ESG.has(a.id)-ESG.has(b.id)||pb(b)-pb(a)||a.tipo.localeCompare(b.tipo)||a.preco-b.preco||a.nome.localeCompare(b.nome,"pt-BR"));
+  renderEstado();
+  const ek=ESTADOS.findIndex(e=>e[0]===estado)-1;
+  const list=ALL.filter(f=>naCat(f) && (ek<0||st(f)===ek) && (!terms.length || (h=>terms.every(w=>h.includes(w)))(norm(`${f.nome} ${f.marca} ${LABEL[f.acab]||""} ${f.tipo} ${f.cat} ${f.desc||""} ${cod(f)}${SINON(f)}`))))
+    .sort((a,b)=>st(a)-st(b)||pb(b)-pb(a)||a.tipo.localeCompare(b.tipo)||a.preco-b.preco||a.nome.localeCompare(b.nome,"pt-BR"));
   const ccTxt=f=>{ if(f.preco==null||f.preco<20||ESG.has(f.id)||/sem juros/.test(f.parc||"")) return ""; const a=cartao(f.preco,1), b=cartao(f.preco,CARTAO.max);
     return `<span class="parc cred">💳 Crédito ${brl(a.tot)}<br>ou até <b>${b.n}x de ${brl(b.par)}</b></span>`; };
   const card=f=>`<article class="card${picked.has(f.id)?" sel":""}${ESG.has(f.id)?" esg":""}" data-id="${f.id}">
-      ${stage(f)}${ESG.has(f.id)?`<span class="esg-tag">${esgTxt(f)}</span>`:CHEG.has(f.id)?'<span class="cheg-tag">Chegando</span>':NOVO.has(f.id)?'<span class="cheg-tag novo-tag">Praticamente novo</span>':PESO.has(f.id)?'<span class="cheg-tag novo-tag peso-tag">Consultar peso</span>':""}
+      ${ESTOQUE[f.id]>0&&!ESG.has(f.id)?stage(f).replace(/<\/div>$/,`<span class="un-tag">${String(ESTOQUE[f.id]).padStart(2,"0")} un.</span></div>`):stage(f)}${ESG.has(f.id)?`<span class="esg-tag">${esgTxt(f)}</span>`:CHEG.has(f.id)?`<span class="cheg-tag">Chegando${CHEG_ATE[f.id]?`<small>previsão até ${CHEG_ATE[f.id]}</small>`:""}</span>`:NOVO.has(f.id)?'<span class="cheg-tag novo-tag">Praticamente novo</span>':PESO.has(f.id)?'<span class="cheg-tag novo-tag peso-tag">Consultar peso</span>':""}
       <div class="info">
         <div class="nm">${f.nome}</div>
-        <div class="meta">${f.tipo} · ${f.marca}</div>
+        <div class="meta">${f.tipo} · ${f.marca}${cod(f)?` · <span class="cod">${cod(f)}</span>`:""}</div>
         ${f.rolos?`<div class="hexrow">${Object.keys(f.rolos).map(id=>`<span class="sw" style="background:${BYID[id].hex}"></span>`).join("")}2 rolos de 1 kg<span class="tag">−5% no Pix</span></div>`:f.hex?`<div class="hexrow"><span class="sw" style="background:${f.hex}"></span>${f.hex}<span class="tag">${LABEL[f.acab]}</span></div>`:`<div class="desc">${f.desc||""}</div>`}
         ${f.info?`<details class="det"><summary>Ver especificações e vantagens</summary><ul>${f.info.map(t=>`<li>${t}</li>`).join("")}</ul></details>`:""}
       </div>
-      <div class="foot"><div class="price${ccTxt(f)||f.rolos?" pixp":""}">${f.preco==null?`<span class="comb">A combinar</span>`:f.rolos?`<s class="de">${brl(f.preco)}</s><small>R$</small>${num(f.pix)}<span class="no-pix">no Pix</span>`:`<small>R$</small>${num(f.preco)}${ccTxt(f)?'<span class="no-pix">no Pix</span>':""}`}${ccTxt(f)}${f.parc?`<span class="parc">${f.parc}</span>`:""}${progOk(f)&&!ESG.has(f.id)?`<span class="parc progp">🔥 Junte pretos e brancos: até 10% off no Pix</span>`:""}${ESTOQUE[f.id]>0?`<span class="parc">${ESTOQUE[f.id]} em estoque</span>`:""}</div>
+      <div class="foot"><div class="price${ccTxt(f)||f.rolos?" pixp":""}">${f.preco==null?`<span class="comb">A combinar</span>`:f.rolos?`<s class="de">${brl(f.preco)}</s><small>R$</small>${num(f.pix)}<span class="no-pix">no Pix</span>`:`<small>R$</small>${num(f.preco)}${ccTxt(f)?'<span class="no-pix">no Pix</span>':""}`}${ccTxt(f)}${f.parc?`<span class="parc">${f.parc}</span>`:""}</div>
         ${ESG.has(f.id)?`<button class="pick" type="button" disabled>${esgTxt(f)}</button>`:picked.has(f.id)?stepper(f):`<button class="pick" type="button">${CHEG.has(f.id)?"Reservar":"Quero"}</button>`}</div>
         ${(CHEG.has(f.id)||ESG.has(f.id))&&f.cat!=="Fracionados"?`<button class="avise" type="button">Avise-me quando chegar</button>`:""}
     </article>`;
   grid.innerHTML=CATS.map(([c,h])=>{ const it=list.filter(f=>f.cat===c); return it.length?`<h2 class="sec">${c}</h2><p class="hint">${h} Toque em <b>Quero</b> para montar seu pedido.</p>${c==="Fracionados"&&!terms.length?CARR:""}<div class="grid">${it.map(card).join("")}</div>${c==="Serviços"&&!terms.length?PORTF:""}`:""; }).join("");
   empty.hidden=list.length>0;
+  if(!list.length) empty.textContent=terms.length?"Nenhum produto com esse nome. Tenta outra cor ou me chama no WhatsApp.":`Nenhum item ${estado==="Chegando"?"chegando":estado==="Esgotados"?"esgotado":"disponível"} nesta categoria. Toque em Todos para ver tudo.`;
 }
 function items(modo=pg){ return ALL.filter(f=>f.id in cart).map(f=>{ const n=cart[f.id], u=unit(f,n,modo); return {f,n,u,sub:u==null?0:u*n,off:u==null?0:(f.preco-u)*n}; }); }
-function totals(it,modo=pg){ const rolos=it.reduce((s,x)=>s+progRolos(x.f,x.n),0), pct=progPct(rolos), elig=it.reduce((s,x)=>s+(progRolos(x.f,x.n)?x.sub:0),0);
-  const prog=modo==="pix"&&pct?Math.round((elig-Math.floor(elig*(1-pct/100)))*100)/100:0;
-  return {total:it.reduce((s,x)=>s+x.sub,0)-prog, off:it.reduce((s,x)=>s+x.off,0), prog, pct, rolos, elig, un:it.reduce((s,x)=>s+x.n,0), comb:it.some(x=>x.u==null)}; }
-// economia do desconto progressivo se pagar no Pix (para mostrar a quem escolheu cartão)
-const pixProg=()=>totals(items("pix"),"pix").prog;
-// barra do carrinho: quanto falta para a próxima faixa e para a entrega grátis
-function progBox(t,curto=false){
-  const nx=PROG.find(([m])=>t.rolos<m), falta=nx?nx[0]-t.rolos:0, ganhou=t.pct?(pg==="pix"?`Você ganhou <b>${t.pct}% no Pix</b> (−${brl(t.prog)})`:`No Pix você ganharia <b>${t.pct}%</b> (−${brl(pixProg())})`):"";
-  const prox=nx?`Falta${falta>1?"m":""} <b>${falta} rolo${falta>1?"s":""}</b> PLA/PETG preto ou branco para <b>${nx[1]}% de desconto</b>`:"Desconto máximo de 10% garantido!";
-  const fr=rec==="retirar"?"":t.total>=250?"🚚 Entrega grátis em Montes Claros garantida!":`🚚 Faltam <b>${brl(250-t.total)}</b> para a entrega grátis em Montes Claros`;
-  if(curto) return t.rolos?`${ganhou?ganhou+". ":""}${prox}`.replace(/([^!])$/,"$1."):"";
-  const w=Math.min(t.rolos/PROG[PROG.length-1][0],1)*100;
-  return `<div class="prog"><div class="prog-t">${t.rolos?[ganhou,prox].filter(Boolean).join(". ").replace(/([^!])$/,"$1."):"<b>Desconto progressivo no Pix:</b> junte rolos PLA ou PETG preto e branco, de qualquer marca. 2 rolos 5%, 4 rolos 7%, 6 ou mais 10%."}</div>
-    <div class="prog-bar"><i style="width:${w}%"></i>${PROG.map(([m,x])=>`<span class="${t.rolos>=m?"on":""}" style="left:${m/PROG[PROG.length-1][0]*100}%"><b>${x}%</b>${m} rolos</span>`).join("")}</div>${fr?`<div class="prog-f">${fr}</div>`:""}</div>`;
-}
+function totals(it){ return {total:it.reduce((s,x)=>s+x.sub,0), off:it.reduce((s,x)=>s+x.off,0), un:it.reduce((s,x)=>s+x.n,0), comb:it.some(x=>x.u==null), kit:it.reduce((s,x)=>s+(x.f.rolos?x.sub:0),0)}; }
 // base do cartão: kits pelo valor cheio (os 5% do kit são só no Pix)
 const cardBase=()=>totals(items("1")).total;
 function qtd(it){ const n=it.reduce((s,x)=>s+x.n,0), r=it.every(x=>x.f.cat==="Filamentos"||x.f.cat==="Fracionados"); return r?`${n} rolo${n>1?"s":""}`:`${n} ${n>1?"itens":"item"}`; }
-const label=f=>`${norm(f.nome).startsWith(norm(f.tipo))?"":f.tipo+" "}${f.nome} (${f.marca})`;
+// código de referência: PLA-021, PET-016, ABS-052, TPU-053; fracionados PLA*-001, PET*-014 (pedido do Thiago, 18/12)
+const cod=f=>{ if(f.cat!=="Filamentos"&&f.cat!=="Fracionados") return ""; const p=f.tipo==="PETG"?"PET":f.tipo; return p+(f.cat==="Fracionados"?"*":"")+"-"+f.id.slice(4); };
+const label=f=>`${norm(f.nome).startsWith(norm(f.tipo))?"":f.tipo+" "}${f.nome} (${f.marca})${cod(f)?` [${cod(f)}]`:""}`;
 function message(){
   const it=items();
   if(!it.length) return "Olá! Vi o catálogo da TremD e quero saber mais.";
   const t=totals(it);
-  return "Olá! Vi o catálogo da TremD e quero:\n"+it.map(({f,n,u,sub,off})=>`• ${n}x ${label(f)} - ${u==null?"valor a combinar":n>1?`${brl(u)} cada = ${brl(sub)}`:brl(u)}${off?" (promoção)":""}${CHEG.has(f.id)?" [reserva, chegando]":""}${f.pede?"\n   "+f.pede:""}`).join("\n")
-    +`\n\nTotal: ${brl(t.total)}${t.comb?" + itens a combinar":""} (${qtd(it)})`+(t.off?`\nDescontos (quantidade): ${brl(t.off)}`:"")+(t.prog?`\nDesconto progressivo no Pix (${t.rolos} rolos preto/branco, ${t.pct}%): ${brl(t.prog)}`:"")
+  return "Olá! Vi o catálogo da TremD e quero:\n"+it.map(({f,n,u,sub,off})=>`• ${n}x ${label(f)} - ${u==null?"valor a combinar":n>1?`${brl(u)} cada = ${brl(sub)}`:brl(u)}${off?f.rolos?" (kit, 5% off no Pix)":" (promoção)":""}${CHEG.has(f.id)?" [reserva, chegando]":""}${f.pede?"\n   "+f.pede:""}`).join("\n")
+    +`\n\nTotal: ${brl(t.total)}${t.comb?" + itens a combinar":""} (${qtd(it)})`+(t.off?`\nDescontos (kits e quantidade): ${brl(t.off)}`:"")
     +`\nPagamento: ${pg==="pix"||!t.total?"Pix":payLink&&payLink.key===payKey()?`Cartão de crédito ${pg}x, link gerado no site (pedido ${payLink.ref}): ${payLink.url}\nRecebimento: ${rec==="retirar"?"vou retirar na TremD":"entrega em Montes Claros"}`:pgTxt(t.total)+". Pode mandar o link de pagamento?"}`;
 }
-// os 5% do Pix acima de R$ 200 valem só sobre o que NÃO ganhou desconto progressivo (não somam)
-function cond(t){ const px=totals(items("pix"),"pix"), resto=px.total+px.prog-(px.pct?px.elig:0);
-  return `${t.total>=250?"Frete grátis em Montes Claros – MG! ":"Entrega em Montes Claros – MG: R$ 10, grátis acima de R$ 250. "}${resto>=200?"Pix com 5% off nos demais itens.":""}`; }
+function cond(total,kit=0){ return `${total>=250?"Frete grátis em Montes Claros – MG! ":"Entrega em Montes Claros – MG: R$ 10, grátis acima de R$ 250. "}${total-kit>=200?"Pix com 5% off.":""}`; }
 function updateBar(){
   const it=items(), t=totals(it);
   $("sum").innerHTML = it.length
-    ? `${qtd(it)} · <span>${brl(t.total)}</span>${t.off+t.prog?` <em style="font-style:normal;color:#8fd19e;font-size:12px">(−${brl(t.off+t.prog)})</em>`:""}<small>${t.rolos?progBox(t,true):cond(t)}</small>${t.total?`<button type="button" class="sim" id="sim">💳 ou ${CARTAO.max}x de ${brl(cartao(cardBase(),CARTAO.max).par)} no cartão · <u>simular parcelas</u></button>`:""}`
+    ? `${qtd(it)} · <span>${brl(t.total)}</span>${t.off?` <em style="font-style:normal;color:#8fd19e;font-size:12px">(−${brl(t.off)})</em>`:""}<small>${cond(t.total,t.kit)}</small>${t.total?`<button type="button" class="sim" id="sim">💳 ou ${CARTAO.max}x de ${brl(cartao(cardBase(),CARTAO.max).par)} no cartão · <u>simular parcelas</u></button>`:""}`
     : `Nenhum item escolhido<small>Toque em Quero nos produtos que você quer</small>`;
   $("open-cart").hidden=!it.length;
   $("cart-n").hidden=!t.un; $("cart-n").textContent=t.un; $("cart-top").setAttribute("aria-label",t.un?`Abrir carrinho, ${t.un} ${t.un>1?"itens":"item"}`:"Abrir carrinho");
@@ -1379,14 +1539,14 @@ function renderCart(){
   const it=items(), t=totals(it);
   $("cart-list").innerHTML = it.length ? it.map(({f,n,u,sub,off})=>`<div class="cart-it">
       <div><div class="nm2">${label(f)}</div>
-        <div class="pr">${u==null?"Valor a combinar":`${brl(u)} / ${f.un||"un."}`}${off?` <span class="ok">promoção (era ${brl(f.preco)})</span>`:f.promo?` · ${f.parc}`:""}${CHEG.has(f.id)?" · reserva, chegando":""}${f.cat==="Fracionados"?" · peça única":""}${progRolos(f,1)?' · <span class="ok">conta no desconto progressivo</span>':""}</div>
+        <div class="pr">${u==null?"Valor a combinar":`${brl(u)} / ${f.un||"un."}`}${off?` <span class="ok">promoção (era ${brl(f.preco)})</span>`:f.promo?` · ${f.parc}`:""}${CHEG.has(f.id)?" · reserva, chegando":""}${f.cat==="Fracionados"?" · peça única":""}</div>
         ${f.pede?`<div class="mt">Na mensagem: ${f.pede}</div>`:""}</div>
       <div class="lt">${u==null?"a combinar":brl(sub)}</div>
       <div class="row">${stepper(f)}<button class="cart-rm" type="button" data-rm="${f.id}">Excluir</button></div>
     </div>`).join("") : `<p class="cart-empty">Seu pedido está vazio.<br>Toque em <b>Quero</b> nos produtos.</p>`;
   $("cart-f").hidden=!it.length;
   renderPg(cardBase());
-  $("cart-tot").innerHTML = it.length ? `${progBox(t)}${t.off+t.prog?`<div class="ln"><span>Subtotal</span><span>${brl(t.total+t.off+t.prog)}</span></div>`:""}${t.off?`<div class="ln dsc"><span>Descontos (quantidade)</span><span>−${brl(t.off)}</span></div>`:""}${t.prog?`<div class="ln dsc"><span>Desconto progressivo Pix (${t.rolos} rolos, ${t.pct}%)</span><span>−${brl(t.prog)}</span></div>`:""}<div class="ln tot"><span>Total (${qtd(it)})</span><span>${brl(t.total)}${t.comb?" + a combinar":""}</span></div><small>${cond(t)} O WhatsApp abre com o pedido pronto, é só tocar em enviar.</small>` : "";
+  $("cart-tot").innerHTML = it.length ? `${t.off?`<div class="ln"><span>Subtotal</span><span>${brl(t.total+t.off)}</span></div><div class="ln dsc"><span>Descontos (kits e quantidade)</span><span>−${brl(t.off)}</span></div>`:""}<div class="ln tot"><span>Total (${qtd(it)})</span><span>${brl(t.total)}${t.comb?" + a combinar":""}</span></div><small>${cond(t.total,t.kit)} O WhatsApp abre com o pedido pronto, é só tocar em enviar.</small>` : "";
 }
 function renderPg(base){
   if(!base){ $("cc").hidden=true; return; } $("cc").hidden=false;
@@ -1406,15 +1566,20 @@ function renderPay(base){
   const op=(v,t)=>`<option value="${v}"${rec===v?" selected":""}>${t}</option>`;
   box.innerHTML=`<label for="rec" style="font-size:12.5px;color:var(--muted)">Como você vai receber?</label>
     <select id="rec">${op("entrega",`Entrega em Montes Claros (${entregaMOC(base)?brl(entregaMOC(base)):"grátis"})`)}${op("retirar","Vou retirar na TremD (sem taxa)")}</select>
+    <div class="cli"><label for="cli-nome">Seu nome</label><input id="cli-nome" autocomplete="name" maxlength="80" value="${escH(cli.nome||"")}">
+    <label for="cli-whats">Seu WhatsApp (com DDD)</label><input id="cli-whats" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(38) 99999-9999" value="${escH(cli.whats||"")}">
+    ${rec==="retirar"?"":`<label for="cli-end">Endereço de entrega (rua, número, bairro e um ponto de referência)</label><textarea id="cli-end" rows="2" maxlength="300" autocomplete="street-address">${escH(cli.endereco||"")}</textarea>`}</div>
     <button class="pill pay" type="button" id="pay-go">${payTxt(c)}</button>
     <small>Total ${brl(c.tot)}, com ${rec==="retirar"?"retirada na TremD (sem entrega)":ent?`entrega em Montes Claros (${brl(ent)})`:"entrega grátis em Montes Claros"} e taxas do cartão. Pagamento seguro pelo Asaas. Fora de Montes Claros? Combine o frete no WhatsApp antes.</small><span class="pay-err" id="pay-err"></span>`;
 }
 const payTxt=c=>`Pagar agora: ${c.n}x de ${brl(c.par)}${rec==="retirar"?"":" com entrega"}`;
 async function gerarLink(){
   const b=$("pay-go"), base=cardBase(), ent=taxaEnt(base), c=cartao(base+ent,+pg), key=payKey();
+  const falta=!cli.nome||cli.nome.trim().length<3?"cli-nome":(cli.whats||"").replace(/\D/g,"").length<10?"cli-whats":rec!=="retirar"&&(cli.endereco||"").trim().length<8?"cli-end":"";
+  if(falta){ $("pay-err").textContent=falta==="cli-nome"?"Digite seu nome.":falta==="cli-whats"?"Digite seu WhatsApp com DDD.":"Digite o endereço de entrega."; $(falta).focus(); return; }
   b.disabled=true; b.textContent="Gerando link…"; $("pay-err").textContent="";
   try{
-    const r=await fetch(PAGAMENTO_URL.replace(/\/$/,"")+"/link",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({itens:Object.entries(cart).map(([id,q])=>({id,q})),parcelas:+pg,entrega:rec!=="retirar",total:c.tot})});
+    const r=await fetch(PAGAMENTO_URL.replace(/\/$/,"")+"/link",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({itens:Object.entries(cart).map(([id,q])=>({id,q})),parcelas:+pg,entrega:rec!=="retirar",total:c.tot,cliente:{nome:cli.nome,whats:cli.whats,endereco:rec==="retirar"?"":cli.endereco}})});
     const d=await r.json().catch(()=>({}));
     if(!r.ok||!/^https:\/\/[^"<>\s]+$/.test(d.url||"")) throw new Error(d.erro||"Não consegui gerar o link agora.");
     payLink={key,url:d.url,ref:d.ref,teste:d.teste}; renderCart(); updateBar();
@@ -1432,6 +1597,7 @@ $("cart-bg").addEventListener("click",e=>{ if(e.target===e.currentTarget) return
   const r=e.target.closest("[data-rm]"); if(r){ setQ(r.dataset.rm,0); if(!Object.keys(cart).length) closeCart(); } });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("cart-bg").hidden) closeCart(); });
 $("clear").addEventListener("click",()=>{ cart={}; refresh(); closeCart(); });
+$("estado").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; estado=b.dataset.e; render(); toGrid(); });
 chips.addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return; tipo=b.dataset.t; try{localStorage.setItem("tremd-tipo",tipo)}catch(e){} renderChips(); render(); toGrid(); });
 grid.addEventListener("click",e=>{ const q=e.target.closest(".qty button"); if(q){ const id=q.closest(".qty").dataset.id; setQ(id,(cart[id]||0)+ +q.dataset.d); return; }
   const av=e.target.closest(".avise"); if(av) return abrirAvise(av.closest(".card").dataset.id);
@@ -1452,12 +1618,23 @@ $("avise-f").addEventListener("submit",async e=>{ e.preventDefault(); const f=BY
       body:JSON.stringify({_subject:`Avise-me: ${item}`,_template:"table",_captcha:"false",item,email:$("avise-em").value,situacao:CHEG.has(f.id)?"Chegando":"Esgotado"})});
     if(!r.ok) throw 0; msg.className="ok"; msg.textContent="Pronto! Vamos te avisar por e-mail assim que chegar."; setTimeout(()=>$("avise-dlg").close(),2500);
   } catch { go.disabled=false; msg.className=""; msg.innerHTML=`Não deu para enviar agora. Chama no <a href="https://wa.me/5538999811981?text=${encodeURIComponent("Me avisa quando chegar: "+item)}" target="_blank" rel="noopener">WhatsApp</a>.`; } }); });
-q.addEventListener("input",()=>{ render(); if($("grid").getBoundingClientRect().top>window.innerHeight*.6) toGrid(); });
+// busca: no celular, a página pulava a cada letra (re-render + rolagem suave repetida + página encolhendo). Agora:
+// espera a pessoa parar de digitar, rola até a lista uma vez só (sem animação) e segura a altura da lista enquanto busca
+let qT=null, qRolou=false;
+q.addEventListener("focus",()=>{ qRolou=false; });
+q.addEventListener("input",()=>{ clearTimeout(qT); qT=setTimeout(()=>{
+  grid.style.minHeight=q.value.trim()?(Math.max(window.innerHeight,screen.height||0)+"px"):"";
+  render();
+  if(!qRolou && q.value.trim()){ qRolou=true; const h=document.querySelector("header.nav").offsetHeight, top=grid.getBoundingClientRect().top;
+    if(top>h+40||top<h-40) window.scrollTo({top: top+window.scrollY-h-8, behavior:"instant"}); }
+}, 250); });
 grid.addEventListener("scroll",e=>{ const sl=e.target; if(!sl.classList||!sl.classList.contains("slides")) return; const k=Math.round(sl.scrollLeft/sl.clientWidth); sl.parentElement.querySelectorAll(".dots i").forEach((d,n)=>d.classList.toggle("on",n===k)); }, true);
 function copyTxt(txt,ok,ok2){ const t=$("toast"); const show=m=>{t.textContent=m;t.hidden=false;setTimeout(()=>t.hidden=true,1800)};
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>show(ok)).catch(()=>{ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");show(ok2)}catch(e){show("Não deu para copiar")} ta.remove(); }); }
 $("copy").addEventListener("click",()=>copyTxt(message(),"Lista copiada. Cole no WhatsApp ou no direct.","Lista copiada"));
 $("cc").addEventListener("click",e=>{ if(e.target.closest("#pay-go")) gerarLink(); });
+$("cc").addEventListener("input",e=>{ const k={"cli-nome":"nome","cli-whats":"whats","cli-end":"endereco"}[e.target.id]; if(!k) return;
+  cli[k]=e.target.value; $("pay-err").textContent=""; try{localStorage.setItem("tremd-cli",JSON.stringify(cli))}catch(er){} });
 $("cc").addEventListener("change",e=>{ if(e.target.id!=="rec") return; rec=e.target.value; try{localStorage.setItem("tremd-rec",rec)}catch(er){} renderCart(); updateBar(); });
 $("pg").addEventListener("change",e=>{ pg=e.target.value; try{localStorage.setItem("tremd-pg",pg)}catch(er){} renderCart(); updateBar(); });
 if(PAGAMENTO_URL&&IMPRESSORA.preco){ $("prt-pay").hidden=false;
@@ -1475,6 +1652,8 @@ if(PAGAMENTO_URL&&IMPRESSORA.preco){ $("prt-pay").hidden=false;
 $("pix-copy").addEventListener("click",()=>copyTxt("65095373000139","Chave Pix copiada. Cole no app do banco.","Chave Pix copiada"));
 function toGrid(){ const h=document.querySelector("header.nav").offsetHeight; window.scrollTo({top: $("grid").getBoundingClientRect().top+window.scrollY-h-8, behavior:"smooth"}); }
 renderChips(); render(); updateBar();
+// vindo da página de um filamento (botão Comprar): põe 1 no carrinho e abre o carrinho
+(()=>{ const id=new URLSearchParams(location.search).get("comprar"); if(!id||!BYID[id]||ESG.has(id)) return; if(!cart[id]) setQ(id,1); history.replaceState(null,"",location.pathname); openCart(); })();
 $("leadf").addEventListener("submit",e=>{ e.preventDefault(); const f=e.target, nome=f.nome.value.trim(), int=f.interesse.value.trim();
   const txt=`Olá! Quero receber novidades e promoções da TremD no WhatsApp.\nNome: ${nome}${int?`\nInteresse: ${int}`:""}`;
   window.open(`https://wa.me/5538999811981?text=${encodeURIComponent(txt)}`,"_blank","noopener"); });
@@ -1492,7 +1671,6 @@ $("leadf").addEventListener("submit",e=>{ e.preventDefault(); const f=e.target, 
   box.innerHTML=`<div class="wrap s-in"><div class="s-txt"><span class="kick">Acessório da semana</span><h2 class="ht">${p.nome}</h2><p>${curto}</p><a class="cta" href="#produtos" data-item="${p.id}">Ver o acessório</a></div><div class="s-pics"><img class="wk-img" src="${foto(p.id)}" alt="${p.nome}" loading="lazy"><span class="wk-price"><small>R$</small>${num(p.preco)}</span></div></div>`;
   box.hidden=false; })();
 document.querySelector(".h-dots").innerHTML=[...document.querySelectorAll(".hero .slide")].map((s,i)=>`<button type="button" aria-label="Destaque ${i+1}"${i?"":" class=\"on\""}></button>`).join("");
-document.addEventListener("click",e=>{ const a=e.target.closest("[data-chip]"); if(!a) return; e.preventDefault(); tipo=a.dataset.chip; renderChips(); render(); toGrid(); });
 document.addEventListener("click",e=>{ const a=e.target.closest("[data-item]"); if(!a) return; e.preventDefault(); const p=ALL.find(x=>x.id===a.dataset.item); if(!p) return;
   tipo=p.cat; q.value=p.nome; try{localStorage.setItem("tremd-tipo",tipo)}catch(er){} renderChips(); render(); toGrid(); });
 (()=>{ const sl=[...document.querySelectorAll(".hero .slide")], dots=[...document.querySelectorAll(".h-dots button")]; let k=0, tm;
@@ -1505,6 +1683,14 @@ document.addEventListener("click",e=>{ const a=e.target.closest("[data-item]"); 
 document.addEventListener("click",e=>{ const a=e.target.closest("[data-go]"); if(!a) return; e.preventDefault(); tipo=a.dataset.go; try{localStorage.setItem("tremd-tipo",tipo)}catch(er){} renderChips(); render();
   toGrid(); });
 
+// trocar foto pelo computador: setas, bolinhas e teclado (no celular continua o deslize)
+const goFoto=(sl,n)=>{ const t=sl.children.length; if(!t) return; n=(n+t)%t; sl.scrollTo({left:n*sl.clientWidth,behavior:"smooth"}); };
+const fotoAtual=sl=>Math.round(sl.scrollLeft/sl.clientWidth);
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".gnav"); if(b){ e.preventDefault(); const sl=b.parentElement.querySelector(".slides"); if(sl) goFoto(sl,fotoAtual(sl)+(b.classList.contains("next")?1:-1)); return; }
+  const d=e.target.closest(".dots i"); if(d){ const sl=d.closest(".dots").parentElement.querySelector(".slides"); if(sl) goFoto(sl,[...d.parentElement.children].indexOf(d)); }
+});
+document.addEventListener("keydown",e=>{ if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight") return; const el=e.target.closest&&e.target.closest(".slides, .gnav"); if(!el) return; const sl=el.classList.contains("slides")?el:el.parentElement.querySelector(".slides"); if(!sl) return; e.preventDefault(); goFoto(sl,fotoAtual(sl)+(e.key==="ArrowRight"?1:-1)); });
 (()=>{ const sl=$("prslides"); if(!sl) return; sl.addEventListener("scroll",()=>{ const k=Math.round(sl.scrollLeft/sl.clientWidth); $("prdots").querySelectorAll("i").forEach((d,n)=>d.classList.toggle("on",n===k)); }); })();
 /* Avaliações do Google (avaliacoes.json) */
 (function(){
@@ -1514,11 +1700,22 @@ document.addEventListener("click",e=>{ const a=e.target.closest("[data-go]"); if
   const okUrl=u=>/^https:\/\//.test(u||"");
   fetch("avaliacoes.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{
     if(!d) return;
+    // Destaques: comentários autorizados com nota 4 ou 5, mais novos primeiro. A média e as barras usam TODAS as notas ("notas").
     const revs=(d.avaliacoes||[]).filter(a=>a&&a.texto&&a.nota>=4).slice(0,6);
     const link=okUrl(d.link_avaliar)?d.link_avaliar:"";
-    if(!link && !revs.length) return;
+    const form=/^[\w.-]+\.html$/.test(d.link_form||"")?d.link_form:"";
+    const notas=(d.notas||[]).map(Number).filter(n=>n>=1&&n<=5);
+    if(!link && !form && !revs.length && !notas.length) return;
     if(link){ const b=document.getElementById("revs-btn"); b.href=link; b.hidden=false; }
-    if(d.nota && d.total){ const s=document.getElementById("revs-sum"); s.innerHTML=`${String(d.nota).replace(".",",")} ${st(d.nota)} <small>${d.total} ${d.total==1?"avaliação":"avaliações"} no Google</small>`; s.hidden=false; }
+    if(form){ const b=document.getElementById("revs-form"); b.href=form; b.hidden=false; }
+    if(notas.length){
+      const n=notas.length, media=Math.round(notas.reduce((a,b)=>a+b,0)/n*10)/10, mx=Math.max(...[5,4,3,2,1].map(k=>notas.filter(x=>x===k).length));
+      const s=document.getElementById("revs-sum"); s.innerHTML=`${media.toFixed(1).replace(".",",")} ${st(media)} <small>média de ${n} ${n==1?"avaliação":"avaliações"}</small>`; s.hidden=false;
+      const dist=document.getElementById("revs-dist");
+      dist.innerHTML=[5,4,3,2,1].map(k=>{ const c=notas.filter(x=>x===k).length; return `<div><em aria-hidden="true">${k}★</em><span><i style="width:${mx?c/mx*100:0}%"></i></span><b>${c}</b></div>`; }).join("");
+      dist.setAttribute("aria-label",[5,4,3,2,1].map(k=>`${notas.filter(x=>x===k).length} com ${k} estrela${k>1?"s":""}`).join(", ")); dist.hidden=false;
+      const nt=document.getElementById("revs-note"); nt.textContent="A média conta todas as avaliações recebidas, inclusive as que não foram publicadas."; nt.hidden=false;
+    } else if(d.nota && d.total){ const s=document.getElementById("revs-sum"); s.innerHTML=`${String(d.nota).replace(".",",")} ${st(d.nota)} <small>${d.total} ${d.total==1?"avaliação":"avaliações"} no Google</small>`; s.hidden=false; }
     const list=document.getElementById("revs-list");
     if(revs.length){
       list.innerHTML=revs.map(a=>{
@@ -1544,5 +1741,52 @@ document.addEventListener("click",e=>{ const a=e.target.closest("[data-go]"); if
   <p id="avise-msg" style="margin:10px 0 0" hidden></p>
   <div class="row"><button type="button" id="avise-x">Fechar</button><button type="submit" id="avise-go">Quero ser avisado</button></div>
 </form></dialog>
+<aside id="origem" hidden aria-labelledby="origem-t">
+  <button type="button" class="x" id="origem-x" aria-label="Pular por agora">&times;</button>
+  <h3 id="origem-t">Como você conheceu a TremD?</h3>
+  <p class="sub">Só um toque. Respondendo uma vez, essa pergunta não aparece mais.</p>
+  <div class="ops" id="origem-ops">
+    <button type="button" data-v="OLX">OLX</button>
+    <button type="button" data-v="Indicação">Indicação</button>
+    <button type="button" data-v="Instagram">Instagram</button>
+    <button type="button" data-v="Google">Google</button>
+    <button type="button" data-v="WhatsApp">WhatsApp</button>
+    <button type="button" data-v="Shopee / Mercado Livre">Shopee / Mercado Livre</button>
+    <button type="button" data-v="Outro">Outro</button>
+  </div>
+  <form class="outro" id="origem-of" hidden><input id="origem-oi" maxlength="80" placeholder="Onde? (opcional)" aria-label="Onde conheceu"><button type="submit">Enviar</button></form>
+  <div class="pe"><span>Se pular, perguntamos na próxima visita.</span><button type="button" class="pular" id="origem-p">Pular</button></div>
+</aside>
+<script>
+(() => {
+  // Não trava nada: aparece uns segundos depois de abrir o site, no canto. Só no domínio oficial é que envia.
+  const URL_ = "https://formsubmit.co/ajax/tremd.impressoes3d@gmail.com";
+  const REAL = /(^|\.)tremd3d\.com\.br$/.test(location.hostname);
+  const PREVIA = new URLSearchParams(location.search).has("origem");
+  let ls, ss; try { ls = localStorage; ss = sessionStorage; } catch (e) { return; }
+  if (!PREVIA && (ls.getItem("tremd-origem") || ss.getItem("tremd-origem-pulou"))) return;
+  const box = document.getElementById("origem"), bar = document.querySelector(".bar");
+  const ajusta = () => { const h = bar && getComputedStyle(bar).display !== "none" && !bar.hidden ? bar.getBoundingClientRect().height : 0; box.style.setProperty("--orig-b", (h ? h + 12 : 16) + "px"); };
+  const fecha = () => { box.hidden = true; removeEventListener("resize", ajusta); };
+  const pular = () => { try { ss.setItem("tremd-origem-pulou", "1"); } catch (e) {} fecha(); };
+  function envia(v) {
+    try { ls.setItem("tremd-origem", v); } catch (e) {}
+    box.innerHTML = '<p class="ok">Obrigado! Valeu por contar. 🧡</p>'; setTimeout(fecha, 1800);
+    if (!REAL) return;
+    fetch(URL_, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ _subject: "Como conheceu a TremD: " + v, _template: "table", _captcha: "false", como_conheceu: v, pagina: location.pathname, aparelho: matchMedia("(max-width: 560px)").matches ? "Celular" : "Computador" }) }).catch(() => {});
+  }
+  document.getElementById("origem-ops").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.v === "Outro") { document.getElementById("origem-of").hidden = false; document.getElementById("origem-oi").focus(); return; }
+    envia(b.dataset.v);
+  });
+  document.getElementById("origem-of").addEventListener("submit", e => { e.preventDefault(); const t = document.getElementById("origem-oi").value.trim(); envia(t ? "Outro: " + t : "Outro"); });
+  document.getElementById("origem-x").addEventListener("click", pular);
+  document.getElementById("origem-p").addEventListener("click", pular);
+  const mostra = () => { if (document.querySelector("dialog[open], .cart-bg:not([hidden])")) return setTimeout(mostra, 4000); ajusta(); box.hidden = false; addEventListener("resize", ajusta); };
+  setTimeout(mostra, PREVIA ? 300 : 4000);
+})();
+</script>
 </body>
 </html>

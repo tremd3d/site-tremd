@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Avalie sua compra | TremD Impressões 3D</title>
+<meta name="description" content="Conte como foi sua compra na TremD Impressões 3D. São 8 perguntas rápidas e leva cerca de 1 minuto.">
+<link rel="canonical" href="https://tremd3d.com.br/avaliar.html">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7931e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="TremD Impressões 3D">
+<meta property="og:title" content="Como foi sua compra na TremD? Avalie em 1 minuto">
+<meta property="og:description" content="8 perguntas rápidas sobre atendimento, preço, qualidade e entrega. Sua opinião ajuda a TremD a melhorar.">
+<meta property="og:url" content="https://tremd3d.com.br/avaliar.html">
+<meta property="og:image" content="https://tremd3d.com.br/img/PRT-001.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23f7931e'%3ETD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Formulário de avaliação de clientes. Envio por e-mail ao Gmail da TremD (FormSubmit, o mesmo do "Avise-me"). */
+:root {
+  --bg: #fafaf8; --card: #fff; --ink: #111; --muted: #5d5a55; --line: #e7e4df;
+  --orange: #f7931e; --orange-ink: #a85500; --orange-soft: #fff1e0; --wa: #1fa855; --bad: #b3261e;
+  --display: "Archivo", "Arial Black", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, label:focus-within { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+header.nav { background: #fff; border-bottom: 1px solid var(--line); }
+header.nav .wrap { max-width: 1120px; padding-block: 12px; display: flex; align-items: center; gap: 12px 22px; flex-wrap: wrap; }
+header.nav .brand svg { width: clamp(120px, 30vw, 170px); height: auto; display: block; }
+.back { font: 700 14px var(--display); color: var(--ink); text-decoration: none; border-bottom: 2.5px solid transparent; padding: 6px 0; }
+.back:hover { border-color: var(--orange); }
+.pill { display: inline-flex; align-items: center; gap: 7px; font: 700 13px var(--body); padding: 8px 13px; border-radius: 999px; text-decoration: none; border: 0; cursor: pointer; }
+.pill.wa { background: var(--wa); color: #fff; margin-left: auto; }
+.pill svg { width: 16px; height: 16px; fill: currentColor; }
+
+.intro { background: var(--ink); color: #fff; }
+.intro .wrap { padding-block: 30px 26px; }
+.intro .kick { font: 800 12px var(--display); letter-spacing: .18em; text-transform: uppercase; color: var(--orange); }
+.intro h1 { font: 900 clamp(26px, 5vw, 38px)/1.08 var(--display); margin: 6px 0 10px; text-wrap: balance; }
+.intro p { margin: 0; color: #d6d3ce; }
+.intro .gift { margin-top: 14px; display: inline-block; background: var(--orange); color: var(--ink); border-radius: 12px; padding: 10px 14px; font-size: 14.5px; }
+.intro .gift b { font-family: var(--display); }
+
+main.wrap { padding-block: 22px 60px; }
+.q { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px 18px; margin: 0 0 14px; }
+.q legend, .q .lg { float: left; width: 100%; padding: 0; font: 800 16px/1.3 var(--display); margin: 0 0 12px; display: flex; gap: 10px; align-items: flex-start; }
+.q legend + *, .q .lg + * { clear: both; }
+.q .n { flex: none; width: 26px; height: 26px; border-radius: 8px; background: var(--ink); color: var(--orange); display: grid; place-items: center; font-size: 13px; }
+.q .opt { font: 400 13px var(--body); color: var(--muted); display: block; margin-top: 2px; }
+.q.err { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+.q .msg { color: var(--bad); font-size: 13px; font-weight: 600; margin: 8px 0 0; }
+
+/* opções em "botões" (rádio escondido) */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips label { position: relative; cursor: pointer; }
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips span { display: inline-block; padding: 9px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font-weight: 600; font-size: 14px; transition: background .15s, border-color .15s; }
+.chips label:hover span { border-color: var(--ink); }
+.chips input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
+.chips input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+/* escala 1 a 5 */
+.scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.scale label { cursor: pointer; position: relative; }
+.scale input { position: absolute; opacity: 0; pointer-events: none; }
+.scale span { display: grid; place-items: center; gap: 2px; padding: 10px 2px 8px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; text-align: center; font: 900 20px var(--display); }
+.scale span small { font: 500 11px/1.15 var(--body); color: var(--muted); }
+.scale label:hover span { border-color: var(--ink); }
+.scale input:checked + span { background: var(--orange); border-color: var(--orange); }
+.scale input:checked + span small { color: var(--ink); }
+.scale input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* estrelas da nota geral */
+.stars-in { display: inline-flex; flex-direction: row-reverse; gap: 4px; }
+.stars-in input { position: absolute; opacity: 0; pointer-events: none; }
+.stars-in label { cursor: pointer; font-size: 44px; line-height: 1; color: #d9d5ce; transition: color .1s, transform .1s; }
+.stars-in label:hover, .stars-in label:hover ~ label, .stars-in input:checked ~ label { color: #f5a623; }
+.stars-in input:focus-visible + label { outline: 3px solid var(--orange); border-radius: 6px; }
+.stars-in label:active { transform: scale(.9); }
+.star-txt { font-weight: 700; margin: 6px 0 0; min-height: 1.5em; }
+
+.sub { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.sub p { font-weight: 700; margin: 0 0 10px; font-size: 14.5px; }
+.field { display: grid; gap: 5px; margin-top: 12px; }
+.field:first-child { margin-top: 0; }
+.field label { font-weight: 600; font-size: 13.5px; }
+.field small { color: var(--muted); font-size: 12px; }
+input[type=text], input[type=email], textarea { font: 400 15px var(--body); padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); width: 100%; }
+textarea { min-height: 110px; resize: vertical; }
+.ck { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 14px; cursor: pointer; }
+.ck input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--orange); flex: none; }
+.priv { color: var(--muted); font-size: 12.5px; margin: 12px 0 0; }
+
+.send { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin-top: 6px; }
+.send button { font: 800 17px var(--display); background: var(--orange); color: var(--ink); border: 0; border-radius: 999px; padding: 15px 22px; cursor: pointer; }
+.send button:disabled { opacity: .6; cursor: wait; }
+.send .st { margin: 0; font-size: 14px; text-align: center; }
+.send .st.bad { color: var(--bad); font-weight: 600; }
+
+.done { text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 30px 20px; }
+.done .big { font-size: 54px; line-height: 1; }
+.done h2 { font: 900 26px var(--display); margin: 10px 0 6px; }
+.done p { color: var(--muted); margin: 0 auto 16px; max-width: 460px; }
+.done .cupom { background: var(--orange-soft); color: var(--ink); border: 2px dashed var(--orange); border-radius: 14px; padding: 14px 16px; margin: 0 auto 16px; max-width: 460px; display: grid; gap: 6px; }
+.done .cupom .c-tit { font: 800 17px/1.3 var(--display); }
+.done .cupom .c-em { font-size: 14px; overflow-wrap: anywhere; }
+.done .cupom small { color: var(--muted); font-size: 12.5px; }
+.done .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.done .pill { font-size: 14px; padding: 10px 16px; }
+.done .pill.dark { background: var(--ink); color: #fff; }
+.done .pill.wa { margin: 0; }
+.prev { margin-top: 18px; text-align: left; background: var(--orange-soft); border: 1px dashed var(--orange-ink); border-radius: 12px; padding: 12px 14px; font-size: 13px; }
+.prev pre { white-space: pre-wrap; margin: 6px 0 0; font: 12.5px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+
+footer { border-top: 4px solid var(--orange); background: #fff; padding: 22px 0 40px; color: var(--muted); font-size: 13px; }
+footer a { color: var(--orange-ink); }
+@media (max-width: 520px) {
+  .pill.wa span { display: none; }
+  header .pill.wa { padding: 9px; }
+  .scale span { font-size: 18px; padding-inline: 0; }
+  .scale span small { font-size: 10px; }
+  .stars-in label { font-size: 46px; }
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="TremD Impressões 3D, voltar ao catálogo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="55 200 1160 420" role="img" aria-label="TremD Impressões 3D">
+<defs>
+<clipPath id="md"><rect x="590" y="358" width="640" height="270"/><rect x="986" y="300" width="244" height="70"/></clipPath>
+<clipPath id="nm"><rect x="0" y="0" width="1300" height="300"/><rect x="0" y="300" width="986" height="58"/><rect x="0" y="358" width="590" height="300"/></clipPath>
+<clipPath id="tip"><rect x="899" y="330" width="34" height="132"/></clipPath>
+</defs>
+<g clip-path="url(#nm)"><g transform="translate(0.000000,848.000000) scale(0.100000,-0.100000)" fill="var(--logo-ink,#111)"><path d="M8516 6337 c-10 -7 -21 -29 -25 -47 l-7 -35 -3927 -3 -3927 -2 0 -65
+0 -65 3930 0 3931 0 -3 -87 -3 -88 -3927 -3 -3928 -2 0 -60 0 -60 3927 -2
+3928 -3 3 -31 c4 -45 344 -498 380 -508 10 -2 29 -7 45 -10 l27 -6 0 -104 c0
+-112 8 -131 60 -138 25 -3 25 -4 28 -118 3 -116 14 -150 49 -150 10 0 13 -42
+13 -217 l0 -218 -36 59 c-75 126 -208 270 -317 344 -121 84 -276 143 -437 167
+-441 67 -833 -125 -1015 -496 -23 -48 -45 -96 -48 -108 -6 -24 5 -35 -348 337
+l-164 173 -349 -2 c-192 -1 -358 -4 -368 -7 -17 -4 -18 -49 -18 -1108 l0
+-1104 445 0 445 0 0 428 0 427 258 -263 c141 -145 262 -263 267 -262 10 0 576
+248 584 255 2 2 -7 41 -19 87 -18 64 -23 112 -24 208 -1 144 12 211 56 271 34
+48 79 69 145 69 83 0 143 -54 179 -160 28 -82 26 -327 -5 -470 -31 -146 -93
+-325 -157 -454 -30 -60 -53 -111 -50 -114 10 -9 890 -102 898 -94 4 4 24 37
+43 73 l35 64 0 -98 0 -98 758 4 c652 3 771 6 857 20 399 68 703 213 923 441
+134 139 223 288 286 477 131 392 103 884 -72 1234 -165 331 -465 560 -880 669
+-210 55 -335 68 -729 73 l-363 5 0 -86 0 -86 313 0 c173 0 363 -5 423 -11 796
+-77 1224 -523 1224 -1276 0 -648 -352 -1093 -986 -1244 -205 -49 -253 -52
+-936 -56 l-648 -5 -2 294 -3 293 -95 0 -95 0 -16 -95 c-9 -52 -26 -131 -38
+-175 -22 -80 -76 -224 -89 -237 -7 -7 -539 46 -548 55 -3 2 9 42 26 88 32 86
+80 265 101 379 19 101 17 372 -4 447 -37 138 -113 239 -212 285 -73 33 -217
+33 -293 -1 -94 -43 -170 -147 -203 -281 -13 -55 -18 -235 -9 -344 l5 -58 -165
+-74 c-91 -40 -169 -73 -175 -73 -5 -1 -172 166 -370 371 l-360 371 -3 -552 -2
+-551 -275 0 -275 0 0 935 0 935 249 0 249 0 79 -84 c101 -110 596 -620 604
+-624 3 -1 12 46 19 105 22 187 56 289 133 403 75 109 178 194 301 250 94 43
+170 60 291 67 392 20 725 -193 886 -567 20 -47 47 -124 59 -172 l23 -88 104 0
+103 0 0 425 c0 414 0 425 19 425 39 0 51 36 51 157 l0 113 28 0 c50 0 61 24
+64 140 l3 105 35 3 c19 2 45 13 58 25 46 43 337 448 348 484 l10 37 875 3
+c481 2 956 3 1057 3 l182 0 0 60 0 60 -1060 0 -1060 0 0 90 0 90 1058 2 1057
+3 3 63 3 62 -1061 0 -1060 0 0 28 c0 17 -10 37 -23 50 l-23 22 -645 0 c-513 0
+-649 -3 -663 -13z m1224 -302 l0 -185 -290 0 -290 0 0 185 0 185 290 0 290 0
+0 -185z m-70 -321 c0 -4 -52 -78 -116 -166 l-116 -159 -96 3 -95 3 -118 155
+c-65 85 -118 158 -119 163 0 4 149 7 330 7 182 0 330 -3 330 -6z m-380 -521
+l0 -73 -55 0 -55 0 0 76 0 75 55 -3 55 -3 0 -72z"/></g></g>
+<g clip-path="url(#md)"><g transform="translate(0.000000,848.000000) scale(0.100000,-0.100000)" fill="#F7931E"><path d="M8516 6337 c-10 -7 -21 -29 -25 -47 l-7 -35 -3927 -3 -3927 -2 0 -65
+0 -65 3930 0 3931 0 -3 -87 -3 -88 -3927 -3 -3928 -2 0 -60 0 -60 3927 -2
+3928 -3 3 -31 c4 -45 344 -498 380 -508 10 -2 29 -7 45 -10 l27 -6 0 -104 c0
+-112 8 -131 60 -138 25 -3 25 -4 28 -118 3 -116 14 -150 49 -150 10 0 13 -42
+13 -217 l0 -218 -36 59 c-75 126 -208 270 -317 344 -121 84 -276 143 -437 167
+-441 67 -833 -125 -1015 -496 -23 -48 -45 -96 -48 -108 -6 -24 5 -35 -348 337
+l-164 173 -349 -2 c-192 -1 -358 -4 -368 -7 -17 -4 -18 -49 -18 -1108 l0
+-1104 445 0 445 0 0 428 0 427 258 -263 c141 -145 262 -263 267 -262 10 0 576
+248 584 255 2 2 -7 41 -19 87 -18 64 -23 112 -24 208 -1 144 12 211 56 271 34
+48 79 69 145 69 83 0 143 -54 179 -160 28 -82 26 -327 -5 -470 -31 -146 -93
+-325 -157 -454 -30 -60 -53 -111 -50 -114 10 -9 890 -102 898 -94 4 4 24 37
+43 73 l35 64 0 -98 0 -98 758 4 c652 3 771 6 857 20 399 68 703 213 923 441
+134 139 223 288 286 477 131 392 103 884 -72 1234 -165 331 -465 560 -880 669
+-210 55 -335 68 -729 73 l-363 5 0 -86 0 -86 313 0 c173 0 363 -5 423 -11 796
+-77 1224 -523 1224 -1276 0 -648 -352 -1093 -986 -1244 -205 -49 -253 -52
+-936 -56 l-648 -5 -2 294 -3 293 -95 0 -95 0 -16 -95 c-9 -52 -26 -131 -38
+-175 -22 -80 -76 -224 -89 -237 -7 -7 -539 46 -548 55 -3 2 9 42 26 88 32 86
+80 265 101 379 19 101 17 372 -4 447 -37 138 -113 239 -212 285 -73 33 -217
+33 -293 -1 -94 -43 -170 -147 -203 -281 -13 -55 -18 -235 -9 -344 l5 -58 -165
+-74 c-91 -40 -169 -73 -175 -73 -5 -1 -172 166 -370 371 l-360 371 -3 -552 -2
+-551 -275 0 -275 0 0 935 0 935 249 0 249 0 79 -84 c101 -110 596 -620 604
+-624 3 -1 12 46 19 105 22 187 56 289 133 403 75 109 178 194 301 250 94 43
+170 60 291 67 392 20 725 -193 886 -567 20 -47 47 -124 59 -172 l23 -88 104 0
+103 0 0 425 c0 414 0 425 19 425 39 0 51 36 51 157 l0 113 28 0 c50 0 61 24
+64 140 l3 105 35 3 c19 2 45 13 58 25 46 43 337 448 348 484 l10 37 875 3
+c481 2 956 3 1057 3 l182 0 0 60 0 60 -1060 0 -1060 0 0 90 0 90 1058 2 1057
+3 3 63 3 62 -1061 0 -1060 0 0 28 c0 17 -10 37 -23 50 l-23 22 -645 0 c-513 0
+-649 -3 -663 -13z m1224 -302 l0 -185 -290 0 -290 0 0 185 0 185 290 0 290 0
+0 -185z m-70 -321 c0 -4 -52 -78 -116 -166 l-116 -159 -96 3 -95 3 -118 155
+c-65 85 -118 158 -119 163 0 4 149 7 330 7 182 0 330 -3 330 -6z m-380 -521
+l0 -73 -55 0 -55 0 0 76 0 75 55 -3 55 -3 0 -72z"/><path d="M9967 4663 c-4 -3 -7 -350 -7 -771 l0 -764 258 5 c295 5 363 17 512
+89 159 77 277 228 325 416 34 136 37 358 6 494 -32 138 -83 232 -180 328 -159
+158 -343 210 -752 210 -86 0 -159 -3 -162 -7z m563 -193 c213 -62 331 -186
+376 -400 19 -90 14 -304 -10 -390 -41 -145 -123 -253 -236 -310 -104 -52 -195
+-71 -377 -77 l-163 -6 0 608 0 608 168 -6 c130 -4 183 -10 242 -27z"/></g></g>
+<g clip-path="url(#tip)"><g transform="translate(0.000000,848.000000) scale(0.100000,-0.100000)" fill="var(--logo-ink,#111)"><path d="M8516 6337 c-10 -7 -21 -29 -25 -47 l-7 -35 -3927 -3 -3927 -2 0 -65
+0 -65 3930 0 3931 0 -3 -87 -3 -88 -3927 -3 -3928 -2 0 -60 0 -60 3927 -2
+3928 -3 3 -31 c4 -45 344 -498 380 -508 10 -2 29 -7 45 -10 l27 -6 0 -104 c0
+-112 8 -131 60 -138 25 -3 25 -4 28 -118 3 -116 14 -150 49 -150 10 0 13 -42
+13 -217 l0 -218 -36 59 c-75 126 -208 270 -317 344 -121 84 -276 143 -437 167
+-441 67 -833 -125 -1015 -496 -23 -48 -45 -96 -48 -108 -6 -24 5 -35 -348 337
+l-164 173 -349 -2 c-192 -1 -358 -4 -368 -7 -17 -4 -18 -49 -18 -1108 l0
+-1104 445 0 445 0 0 428 0 427 258 -263 c141 -145 262 -263 267 -262 10 0 576
+248 584 255 2 2 -7 41 -19 87 -18 64 -23 112 -24 208 -1 144 12 211 56 271 34
+48 79 69 145 69 83 0 143 -54 179 -160 28 -82 26 -327 -5 -470 -31 -146 -93
+-325 -157 -454 -30 -60 -53 -111 -50 -114 10 -9 890 -102 898 -94 4 4 24 37
+43 73 l35 64 0 -98 0 -98 758 4 c652 3 771 6 857 20 399 68 703 213 923 441
+134 139 223 288 286 477 131 392 103 884 -72 1234 -165 331 -465 560 -880 669
+-210 55 -335 68 -729 73 l-363 5 0 -86 0 -86 313 0 c173 0 363 -5 423 -11 796
+-77 1224 -523 1224 -1276 0 -648 -352 -1093 -986 -1244 -205 -49 -253 -52
+-936 -56 l-648 -5 -2 294 -3 293 -95 0 -95 0 -16 -95 c-9 -52 -26 -131 -38
+-175 -22 -80 -76 -224 -89 -237 -7 -7 -539 46 -548 55 -3 2 9 42 26 88 32 86
+80 265 101 379 19 101 17 372 -4 447 -37 138 -113 239 -212 285 -73 33 -217
+33 -293 -1 -94 -43 -170 -147 -203 -281 -13 -55 -18 -235 -9 -344 l5 -58 -165
+-74 c-91 -40 -169 -73 -175 -73 -5 -1 -172 166 -370 371 l-360 371 -3 -552 -2
+-551 -275 0 -275 0 0 935 0 935 249 0 249 0 79 -84 c101 -110 596 -620 604
+-624 3 -1 12 46 19 105 22 187 56 289 133 403 75 109 178 194 301 250 94 43
+170 60 291 67 392 20 725 -193 886 -567 20 -47 47 -124 59 -172 l23 -88 104 0
+103 0 0 425 c0 414 0 425 19 425 39 0 51 36 51 157 l0 113 28 0 c50 0 61 24
+64 140 l3 105 35 3 c19 2 45 13 58 25 46 43 337 448 348 484 l10 37 875 3
+c481 2 956 3 1057 3 l182 0 0 60 0 60 -1060 0 -1060 0 0 90 0 90 1058 2 1057
+3 3 63 3 62 -1061 0 -1060 0 0 28 c0 17 -10 37 -23 50 l-23 22 -645 0 c-513 0
+-649 -3 -663 -13z m1224 -302 l0 -185 -290 0 -290 0 0 185 0 185 290 0 290 0
+0 -185z m-70 -321 c0 -4 -52 -78 -116 -166 l-116 -159 -96 3 -95 3 -118 155
+c-65 85 -118 158 -119 163 0 4 149 7 330 7 182 0 330 -3 330 -6z m-380 -521
+l0 -73 -55 0 -55 0 0 76 0 75 55 -3 55 -3 0 -72z"/></g></g>
+<g><g transform="translate(0.000000,848.000000) scale(0.100000,-0.100000)" fill="var(--logo-ink,#111)"><path d="M9622 6084 c-46 -32 -17 -114 40 -114 26 0 58 36 58 65 0 29 -32 65
+-58 65 -10 0 -28 -7 -40 -16z"/><path d="M832 4543 l3 -228 288 -3 287 -2 0 -870 0 -870 295 0 295 0 0 869 0
+869 625 7 c771 9 784 9 855 -32 75 -42 100 -90 100 -192 0 -94 -26 -152 -85
+-194 -52 -35 -125 -47 -307 -47 l-138 0 0 160 0 160 -88 0 c-49 0 -177 3 -285
+7 l-197 6 0 -806 0 -807 285 0 285 0 0 415 0 415 143 0 143 0 52 -122 c49
+-118 179 -422 264 -615 l40 -93 1048 0 1048 0 7 53 c4 28 18 129 31 224 13 94
+24 179 24 187 0 14 -54 16 -510 16 l-510 0 0 205 0 205 458 2 457 3 0 235 0
+235 -457 3 -458 2 0 175 0 175 478 2 477 3 3 238 2 237 -760 0 -760 0 -2 -602
+c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
+-123 247 -183 365 -60 118 -110 221 -112 228 -2 7 32 50 75 95 133 139 200
+297 210 492 11 229 -70 432 -231 582 -83 78 -170 125 -283 153 -74 19 -118 20
+-1450 20 l-1373 0 2 -227z"/></g></g>
+</svg></a>
+    <a class="back" href="./#produtos">← Ver o catálogo</a>
+    <a class="pill wa" href="https://wa.me/5538999811981" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg><span>Fale com a gente</span></a>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <div class="kick">Sua opinião</div>
+    <h1>Como foi sua compra na TremD?</h1>
+    <p>São 8 perguntas rápidas, leva cerca de 1 minuto. Pode ser sincero: é assim que a gente melhora.</p>
+    <p class="gift"><b>Ganhe 5% de desconto na próxima compra.</b> Vale para qualquer avaliação, boa ou ruim. O desconto fica ligado ao seu e-mail.</p>
+  </div>
+</section>
+
+<main class="wrap">
+<form id="av" novalidate>
+  <fieldset class="q" data-req="comprou">
+    <legend><span class="n">1</span><span>O que você comprou na TremD?<span class="opt">Pode marcar mais de um.</span></span></legend>
+    <div class="chips">
+      <label><input type="checkbox" name="comprou" value="Filamento"><span>Filamento</span></label>
+      <label><input type="checkbox" name="comprou" value="Peça impressa em 3D"><span>Peça impressa em 3D</span></label>
+      <label><input type="checkbox" name="comprou" value="Serviço"><span>Serviço (modelagem, conserto…)</span></label>
+      <label><input type="checkbox" name="comprou" value="Acessório"><span>Acessório para impressora</span></label>
+      <label><input type="checkbox" name="comprou" value="Tintas e pintura"><span>Tintas e pintura</span></label>
+      <label><input type="checkbox" name="comprou" value="Papelaria"><span>Papelaria</span></label>
+      <label><input type="checkbox" name="comprou" value="Outro"><span>Outro</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="q" data-req="origem">
+    <legend><span class="n">2</span><span>Onde você conheceu a TremD?</span></legend>
+    <div class="chips">
+      <label><input type="radio" name="origem" value="Instagram"><span>Instagram</span></label>
+      <label><input type="radio" name="origem" value="Indicação"><span>Indicação</span></label>
+      <label><input type="radio" name="origem" value="WhatsApp"><span>WhatsApp</span></label>
+      <label><input type="radio" name="origem" value="Google"><span>Google</span></label>
+      <label><input type="radio" name="origem" value="Marketplace"><span>Shopee / Mercado Livre</span></label>
+      <label><input type="radio" name="origem" value="Outro"><span>Outro</span></label>
+    </div>
+    <div class="field" id="origem-outro-w" hidden style="margin-top:12px"><label for="origem-outro">Onde?</label><input type="text" id="origem-outro" name="origem_outro" maxlength="80" placeholder="Ex.: feira, loja parceira, vi uma peça"></div>
+  </fieldset>
+
+  <fieldset class="q" data-req="atendimento">
+    <legend><span class="n">3</span><span>Como foi a experiência de compra e o atendimento?</span></legend>
+    <div class="scale"><label><input type="radio" name="atendimento" value="1"><span>1<small>Muito ruim</small></span></label><label><input type="radio" name="atendimento" value="2"><span>2<small>Ruim</small></span></label><label><input type="radio" name="atendimento" value="3"><span>3<small>Ok</small></span></label><label><input type="radio" name="atendimento" value="4"><span>4<small>Bom</small></span></label><label><input type="radio" name="atendimento" value="5"><span>5<small>Excelente</small></span></label></div>
+  </fieldset>
+
+  <fieldset class="q" data-req="preco">
+    <legend><span class="n">4</span><span>O que achou do preço?</span></legend>
+    <div class="chips">
+      <label><input type="radio" name="preco" value="Barato"><span>Barato</span></label>
+      <label><input type="radio" name="preco" value="Justo"><span>Justo</span></label>
+      <label><input type="radio" name="preco" value="Caro"><span>Caro</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="q" data-req="qualidade">
+    <legend><span class="n">5</span><span>Qualidade do produto ou serviço e da entrega</span></legend>
+    <div class="scale"><label><input type="radio" name="qualidade" value="1"><span>1<small>Muito ruim</small></span></label><label><input type="radio" name="qualidade" value="2"><span>2<small>Ruim</small></span></label><label><input type="radio" name="qualidade" value="3"><span>3<small>Ok</small></span></label><label><input type="radio" name="qualidade" value="4"><span>4<small>Bom</small></span></label><label><input type="radio" name="qualidade" value="5"><span>5<small>Excelente</small></span></label></div>
+  </fieldset>
+
+  <fieldset class="q" data-req="usou_site">
+    <legend><span class="n">6</span><span>Você usou nosso site para ver ou pedir?</span></legend>
+    <div class="chips">
+      <label><input type="radio" name="usou_site" value="Sim"><span>Sim</span></label>
+      <label><input type="radio" name="usou_site" value="Não"><span>Não</span></label>
+    </div>
+    <div class="sub" id="site-w" hidden data-req="site_facil">
+      <p>Foi fácil de usar?</p>
+      <div class="scale"><label><input type="radio" name="site_facil" value="1"><span>1<small>Muito difícil</small></span></label><label><input type="radio" name="site_facil" value="2"><span>2<small>Difícil</small></span></label><label><input type="radio" name="site_facil" value="3"><span>3<small>Ok</small></span></label><label><input type="radio" name="site_facil" value="4"><span>4<small>Fácil</small></span></label><label><input type="radio" name="site_facil" value="5"><span>5<small>Muito fácil</small></span></label></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="q" data-req="nota">
+    <legend><span class="n">7</span><span>Nota geral para a TremD</span></legend>
+    <div class="stars-in" role="radiogroup" aria-label="Nota geral de 1 a 5 estrelas">
+      <input type="radio" name="nota" id="n5" value="5"><label for="n5" title="5 estrelas">★</label>
+      <input type="radio" name="nota" id="n4" value="4"><label for="n4" title="4 estrelas">★</label>
+      <input type="radio" name="nota" id="n3" value="3"><label for="n3" title="3 estrelas">★</label>
+      <input type="radio" name="nota" id="n2" value="2"><label for="n2" title="2 estrelas">★</label>
+      <input type="radio" name="nota" id="n1" value="1"><label for="n1" title="1 estrela">★</label>
+    </div>
+    <p class="star-txt" id="star-txt" aria-live="polite"></p>
+  </fieldset>
+
+  <fieldset class="q">
+    <legend><span class="n">8</span><span>Comentário ou sugestão<span class="opt">Opcional. Conte o que gostou, o que pode melhorar ou o que você queria encontrar na TremD.</span></span></legend>
+    <textarea name="comentario" id="comentario" maxlength="800" placeholder="Escreva aqui…"></textarea>
+  </fieldset>
+
+  <fieldset class="q">
+    <legend><span class="n">✓</span><span>Para terminar</span></legend>
+    <div class="field"><label for="apelido">Seu nome ou apelido</label><input type="text" id="apelido" name="apelido" maxlength="40" autocomplete="given-name" placeholder="Ex.: Ana, Zé da oficina"><small>É assim que você aparece se o comentário for publicado.</small></div>
+    <div class="field" data-req="email"><label for="email">Seu e-mail <span style="font-weight:400;color:var(--muted)">(para garantir os 5%)</span></label><input type="email" id="email" name="email" maxlength="120" autocomplete="email" placeholder="seu@email.com"><small>Nunca aparece no site. É por ele que a TremD confere o seu desconto.</small></div>
+    <label class="ck"><input type="checkbox" id="autoriza" name="autoriza"><span>Autorizo a TremD a publicar no site meu comentário, com meu apelido e a nota que dei.</span></label>
+    <p class="priv">Sem marcar, sua avaliação conta na média do site, mas o comentário não é publicado.</p>
+  </fieldset>
+
+  <input type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+  <div class="send">
+    <button type="submit" id="go">Enviar avaliação</button>
+    <p class="st" id="st" aria-live="polite"></p>
+  </div>
+</form>
+
+<section class="done" id="done" hidden tabindex="-1">
+  <div class="big">🧡</div>
+  <h2>Obrigado pela avaliação!</h2>
+  <p id="done-txt">Sua opinião chegou para a TremD. Ela ajuda a gente a melhorar e a escolher os próximos produtos.</p>
+  <div class="cupom"><div class="c-tit">🎁 Você ganhou <b>5% de desconto</b> na próxima compra</div><div class="c-em">Cupom ligado ao e-mail <b id="cupom-em"></b></div><small>Na próxima compra, avise no WhatsApp que avaliou e informe este e-mail. Se quiser, tire um print desta tela. Vale para uma compra.</small></div>
+  <div class="row">
+    <a class="pill dark" href="./#produtos">Ver o catálogo</a>
+    <a class="pill wa" href="https://wa.me/5538999811981" target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div>
+  <div class="prev" id="prev" hidden><b>Modo prévia:</b> nesta cópia nada foi enviado. No site de verdade, este e-mail chegaria no Gmail da TremD:<pre id="prev-pre"></pre></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">TremD Impressões 3D · Montes Claros – MG · <a href="./">Catálogo</a> · <a href="https://www.instagram.com/tremd_impressoes3d/" target="_blank" rel="noopener">@tremd_impressoes3d</a><br>Seu e-mail nunca é publicado. Só publicamos comentários de quem autorizou. Todo cliente que avalia ganha 5% na próxima compra, qualquer que seja a nota.</div>
+</footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  // Mesmo endereço do "Avise-me" (FormSubmit AJAX, sem tela de robô). Thiago decidiu (18/12): sem e-mail automático; o cupom aparece na tela final.
+  const ENVIO_URL = "https://formsubmit.co/ajax/tremd.impressoes3d@gmail.com";
+  // Fora do site oficial (prévia, teste local) nada é enviado.
+  const REAL = /(^|\.)tremd3d\.com\.br$/.test(location.hostname);
+  const form = $("av");
+  const marcados = n => [...form.querySelectorAll(`input[name="${n}"]:checked`)].map(i => i.value);
+  const val = n => (form.querySelector(`input[name="${n}"]:checked`) || {}).value || "";
+  const STAR = ["", "Poxa, que pena. Conta o que deu errado?", "Dá para melhorar. O que faltou?", "Ok. O que faria virar 5?", "Que bom! Valeu!", "Uau, obrigado demais!"];
+
+  function obrigado(nota, email) {
+    if (email) $("cupom-em").textContent = email; else $("cupom-em").closest(".c-em").hidden = true;
+    if (nota && nota <= 3) $("done-txt").textContent = "Sua opinião chegou para a TremD. Obrigado pela sinceridade: vamos olhar com carinho o que você contou. Se quiser resolver algo agora, chama no WhatsApp.";
+    form.hidden = true; $("done").hidden = false; $("done").focus(); window.scrollTo({ top: 0 });
+  }
+
+  function faltando() {
+    const req = ["comprou", "origem", "atendimento", "preco", "qualidade", "usou_site", "nota"];
+    if (val("usou_site") === "Sim") req.push("site_facil");
+    const em = $("email"); if (!em.value.trim() || !em.checkValidity()) req.push("email");
+    return req.filter(n => n === "email" || !(n === "comprou" ? marcados("comprou").length : val(n)));
+  }
+
+  const limpa = box => { box.classList.remove("err"); box.querySelector(":scope > .msg")?.remove(); };
+  form.addEventListener("change", e => {
+    const t = e.target;
+    if (t.name === "origem") { $("origem-outro-w").hidden = t.value !== "Outro"; if (t.value === "Outro") $("origem-outro").focus(); }
+    if (t.name === "usou_site") $("site-w").hidden = t.value !== "Sim";
+    if (t.name === "nota") $("star-txt").textContent = STAR[+t.value];
+    const q = t.closest("[data-req]"); if (q) limpa(q);
+    if (!form.querySelector(".err")) $("st").textContent = "";
+  });
+
+  // E-mail: tira o aviso enquanto digita (se tirasse só ao sair do campo, a tela pularia no meio do clique seguinte).
+  $("email").addEventListener("input", e => { if (e.target.value.trim() && e.target.checkValidity()) { limpa(e.target.closest("[data-req]")); if (!form.querySelector(".err")) $("st").textContent = ""; } });
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if ($("hp").value) return;
+    form.querySelectorAll(".err").forEach(limpa);
+    const falta = faltando();
+    if (falta.length) {
+      falta.forEach(n => {
+        const box = form.querySelector(`[data-req="${n}"]`);
+        box.classList.add("err");
+        const p = document.createElement("p"); p.className = "msg";
+        p.textContent = n === "email" ? "Coloque um e-mail válido para receber o cupom de 5%." : "Escolha uma opção aqui.";
+        box.appendChild(p);
+      });
+      form.querySelector(".err").scrollIntoView({ behavior: "smooth", block: "center" });
+      $("st").className = "st bad"; $("st").textContent = falta.length === 1 ? "Falta 1 resposta." : `Faltam ${falta.length} respostas.`;
+      return;
+    }
+    const nota = +val("nota");
+    const apelido = $("apelido").value.trim() || "Anônimo";
+    const comentario = $("comentario").value.trim();
+    const autoriza = $("autoriza").checked;
+    const email = $("email").value.trim();
+    const origem = val("origem") === "Outro" ? `Outro: ${$("origem-outro").value.trim() || "(não disse)"}` : val("origem");
+    const mes = new Date().toLocaleDateString("pt-BR", { month: "short", year: "numeric" }).replace(".", "").replace(" de ", "/");
+    const dados = {
+      _subject: `Avaliação ${"★".repeat(nota)}${"☆".repeat(5 - nota)} de ${apelido}${autoriza && comentario ? " (pode publicar)" : ""}`,
+      _template: "table",
+      _captcha: "false",
+      _replyto: email,
+      "O que comprou": marcados("comprou").join(", "),
+      "Onde conheceu": origem,
+      "Compra e atendimento (1 a 5)": val("atendimento"),
+      "Preço": val("preco"),
+      "Qualidade e entrega (1 a 5)": val("qualidade"),
+      "Usou o site": val("usou_site") === "Sim" ? `Sim, facilidade ${val("site_facil")} de 5` : "Não",
+      "Nota geral (1 a 5)": String(nota),
+      "Comentário": comentario || "(sem comentário)",
+      "Apelido": apelido,
+      "email": email,
+      "Autorizou publicar": autoriza ? `Sim (${mes})` : "Não",
+      "Cupom": "5% na próxima compra"
+    };
+    const go = $("go"), st = $("st");
+    go.disabled = true; st.className = "st"; st.textContent = "Enviando…";
+    try {
+      if (REAL) {
+        const r = await fetch(ENVIO_URL, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(dados) });
+        if (!r.ok) throw 0;
+      } else {
+        await new Promise(r => setTimeout(r, 500));
+        $("prev-pre").textContent = Object.entries(dados).filter(([k]) => !k.startsWith("_") || k === "_subject").map(([k, v]) => `${k === "_subject" ? "Assunto" : k}: ${v}`).join("\n");
+        $("prev").hidden = false;
+      }
+    } catch {
+      go.disabled = false; st.className = "st bad";
+      st.innerHTML = `Não deu para enviar agora. Tente de novo ou mande pelo <a href="https://wa.me/5538999811981?text=${encodeURIComponent("Olá! Quero deixar minha avaliação da TremD: nota " + nota + " de 5. " + comentario)}" target="_blank" rel="noopener">WhatsApp</a>.`;
+      return;
+    }
+    obrigado(nota, email);
+  });
+})();
+</script>
+</body>
+</html>
