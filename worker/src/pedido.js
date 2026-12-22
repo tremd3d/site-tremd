@@ -17,7 +17,7 @@ const REPO = "tremd3d/site-tremd";
 // Itens anunciados na OLX (id do site → anúncio). Ao vender, o e-mail avisa para editar/pausar lá.
 // Atualize quando criar ou tirar anúncio (ver memória olx-tremd).
 export const OLX = {
-  "KIT-002": "Kit 2 PLA Brancos Digital Qualy", "KIT-004": "Kit PLA", "KIT-005": "Kit PETG", "KIT-006": "Kit PETG",
+  "FIL-020": "PLA branco Digital Qualy (1 rolo)", "KIT-004": "Kit PLA", "KIT-005": "Kit PETG", "KIT-006": "Kit PETG",
   "KIT-007": "Kit 2 PLA Pretos XD3D", "KIT-008": "Kit 2 PLA Pretos Creality Hyper", "KIT-009": "Kit 2 PLA Brancos Fosco Creality",
   "KIT-010": "Kit PLA Creality branco + preto", "KIT-011": "Kit 2 PETG Brancos (Hexa + Masterprint)", "KIT-012": "Kit 2 PETG Brancos Print Pulse",
 };
