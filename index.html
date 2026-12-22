@@ -614,7 +614,7 @@ header.nav .toolbar .search input { padding-top: 8px; padding-bottom: 8px; }
 <body>
 
 
-<div class="topbar" aria-label="Avisos"><div class="mq"><div class="mq-in"><span>Frete grátis em Montes Claros – MG acima de R$ 250</span><span>5% off no Pix a partir de R$ 200</span><span>Compre mais, pague menos: 5% off no Pix levando 2 ou mais rolos pretos e brancos</span><span>Cartão de crédito em até 12x</span><span>Entrega R$ 10 em Montes Claros – MG</span><span>Filamentos PLA e PETG a pronta entrega</span><span>Peças personalizadas sob encomenda</span><span>Secamos seu filamento: R$ 10 por rolo</span><span>Frete grátis em Montes Claros – MG acima de R$ 250</span><span>5% off no Pix a partir de R$ 200</span><span>Compre mais, pague menos: 5% off no Pix levando 2 ou mais rolos pretos e brancos</span><span>Cartão de crédito em até 12x</span><span>Entrega R$ 10 em Montes Claros – MG</span><span>Filamentos PLA e PETG a pronta entrega</span><span>Peças personalizadas sob encomenda</span><span>Secamos seu filamento: R$ 10 por rolo</span></div></div></div>
+<div class="topbar" aria-label="Avisos"><div class="mq"><div class="mq-in"><span>Frete grátis em Montes Claros – MG acima de R$ 250</span><span>Pix: 3% off a partir de R$ 200 e 5% a partir de R$ 300</span><span>Compre mais, pague menos: 5% off no Pix levando 2 ou mais rolos pretos e brancos</span><span>Cartão de crédito em até 12x</span><span>Entrega R$ 10 em Montes Claros – MG</span><span>Filamentos PLA e PETG a pronta entrega</span><span>Peças personalizadas sob encomenda</span><span>Secamos seu filamento: R$ 10 por rolo</span><span>Frete grátis em Montes Claros – MG acima de R$ 250</span><span>Pix: 3% off a partir de R$ 200 e 5% a partir de R$ 300</span><span>Compre mais, pague menos: 5% off no Pix levando 2 ou mais rolos pretos e brancos</span><span>Cartão de crédito em até 12x</span><span>Entrega R$ 10 em Montes Claros – MG</span><span>Filamentos PLA e PETG a pronta entrega</span><span>Peças personalizadas sob encomenda</span><span>Secamos seu filamento: R$ 10 por rolo</span></div></div></div>
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="TremD Impressões 3D, início"><svg xmlns="http://www.w3.org/2000/svg" viewBox="55 200 1160 420" role="img" aria-label="TremD Impressões 3D">
@@ -857,7 +857,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
 
 <section class="conds" aria-label="Condições de pagamento e entrega">
   <div class="wrap">
-    <div class="cond"><div class="ic">PIX</div><div><b>5% off no Pix</b><small>Em compras a partir de R$ 200.</small></div></div>
+    <div class="cond"><div class="ic">PIX</div><div><b>Até 5% off no Pix</b><small>3% a partir de R$ 200 e 5% a partir de R$ 300. Rolos pretos e brancos: 5% a partir de 2.</small></div></div>
     <div class="cond"><div class="ic">💳</div><div><b>Cartão de crédito em até 12x</b><small>Simule as parcelas no carrinho. Enviamos o link de pagamento seguro.</small></div></div>
     <div class="cond"><div class="ic">R$</div><div><b>Entrega em Montes Claros – MG</b><small>R$ 10. Frete grátis em compras acima de R$ 250.</small></div></div>
   </div>
@@ -1067,7 +1067,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
       <a href="#produtos" data-go="Serviços">Serviços</a>
     </div>
     <div><h4>Pagamento e entrega</h4>
-      <span>Pix com 5% off a partir de R$ 200</span>
+      <span>Pix: 3% off a partir de R$ 200 e 5% a partir de R$ 300</span>
       <span>Chave Pix (CNPJ): 65.095.373/0001-39 · Banco Inter</span>
       <span>Cartão de crédito em até 12x (link de pagamento, simule no carrinho)</span>
       <span>Entrega em Montes Claros – MG: R$ 10, grátis acima de R$ 250</span>
@@ -1375,7 +1375,7 @@ const P = [
 // Compre mais, pague menos (22/12): no Pix, 2 ou mais rolos PLA/PETG preto ou branco (avulsos ou em kit, qualquer marca) = 5% off nesses rolos.
 // Com 6 ou mais desses rolos, ganha 1 BRINDE. "restam" = brindes que ainda podem sair (Thiago: só os 4 primeiros pedidos, 22/12).
 // Deu um brinde? Diminua "restam". Com 0 (ou o item esgotado), a promessa some sozinha do site.
-// Não vale no cartão. Não soma com os 5% do Pix acima de R$ 200 (esses ficam só para os outros itens).
+// Não vale no cartão. Não soma com o desconto do Pix dos demais itens (PIXD: 3% a partir de R$ 200, 5% a partir de R$ 300), que fica só para os outros itens.
 const PB = {min: 2, pct: 5};
 const BRINDE = {rolos: 6, id: "ACE-014", nome: "termo-higrômetro digital", restam: 4};
 // Kits: atalhos de 2 rolos. O preço da linha é o CHEIO (cartão e preço riscado); no Pix entram na regra acima (5%). O Worker de pagamento lê estas linhas: mantenha o formato
@@ -1548,10 +1548,12 @@ function items(modo=pg){ return ALL.filter(f=>f.id in cart).map(f=>{ const n=car
 const brindeOk = () => BRINDE.restam > 0 && !ESG.has(BRINDE.id);
 function totals(it,modo=pg){ const rolos=it.reduce((s,x)=>s+pbRolos(x.f,x.n),0), pct=rolos>=PB.min?PB.pct:0, elig=it.reduce((s,x)=>s+(pbRolos(x.f,x.n)?x.sub:0),0);
   const prog=modo==="pix"&&pct?Math.round((elig-Math.floor(elig*(1-pct/100)))*100)/100:0, brinde=modo==="pix"&&rolos>=BRINDE.rolos&&brindeOk();
-  // 5% no Pix nos DEMAIS itens (22/12, automático): soma o que não ganhou os 5% de preto/branco nem outra promoção; de R$ 200 para cima, 5% off neles
-  const resto=it.reduce((s,x)=>s+((pct&&pbRolos(x.f,x.n))||x.off?0:x.sub),0), pix5=modo==="pix"&&resto>=PIX5.min?Math.round((resto-Math.floor(resto*(1-PIX5.pct/100)))*100)/100:0;
-  return {total:it.reduce((s,x)=>s+x.sub,0)-prog-pix5, off:it.reduce((s,x)=>s+x.off,0), prog, pix5, resto, pct, rolos, elig, brinde, un:it.reduce((s,x)=>s+x.n,0), comb:it.some(x=>x.u==null)}; }
-const PIX5 = {min: 200, pct: 5};
+  // Pix nos DEMAIS itens (22/12, automático): soma o que não ganhou os 5% de preto/branco nem outra promoção; aplica a faixa de PIXD
+  const resto=it.reduce((s,x)=>s+((pct&&pbRolos(x.f,x.n))||x.off?0:x.sub),0), pixPct=PIXD.reduce((p,[m,x])=>resto>=m?x:p,0);
+  const pix5=modo==="pix"&&pixPct?Math.round((resto-Math.floor(resto*(1-pixPct/100)))*100)/100:0;
+  return {total:it.reduce((s,x)=>s+x.sub,0)-prog-pix5, off:it.reduce((s,x)=>s+x.off,0), prog, pix5, pixPct, resto, pct, rolos, elig, brinde, un:it.reduce((s,x)=>s+x.n,0), comb:it.some(x=>x.u==null)}; }
+// Desconto no Pix dos demais itens (Thiago, 22/12): [a partir de R$, %]. Se mudar, ajuste também os textos "3% ... R$ 200 e 5% ... R$ 300" do site.
+const PIXD = [[200,3],[300,5]];
 const pixProg=()=>{ const t=totals(items("pix"),"pix"); return t.prog+t.pix5; };
 // caixa do carrinho: o que já ganhou, quantos rolos faltam e quanto falta para a entrega grátis
 function progBox(t,curto=false){
@@ -1577,12 +1579,13 @@ function message(){
   if(!it.length) return "Olá! Vi o catálogo da TremD e quero saber mais.";
   const t=totals(it);
   return "Olá! Vi o catálogo da TremD e quero:\n"+it.map(({f,n,u,sub,off})=>`• ${n}x ${label(f)} - ${u==null?"valor a combinar":n>1?`${brl(u)} cada = ${brl(sub)}`:brl(u)}${off?" (promoção)":""}${CHEG.has(f.id)?" [reserva, chegando]":""}${f.pede?"\n   "+f.pede:""}`).join("\n")
-    +`\n\nTotal: ${brl(t.total)}${t.comb?" + itens a combinar":""} (${qtd(it)})`+(t.off?`\nDescontos (quantidade): ${brl(t.off)}`:"")+(t.prog?`\n5% off no Pix (${t.rolos} rolos preto/branco): ${brl(t.prog)}`:"")+(t.pix5?`\n5% off no Pix nos demais itens (acima de R$ 200): ${brl(t.pix5)}`:"")+(t.brinde?`\nBrinde: 1 ${BRINDE.nome} (${BRINDE.rolos}+ rolos no Pix)`:"")
+    +`\n\nTotal: ${brl(t.total)}${t.comb?" + itens a combinar":""} (${qtd(it)})`+(t.off?`\nDescontos (quantidade): ${brl(t.off)}`:"")+(t.prog?`\n5% off no Pix (${t.rolos} rolos preto/branco): ${brl(t.prog)}`:"")+(t.pix5?`\n${t.pixPct}% off no Pix nos demais itens: ${brl(t.pix5)}`:"")+(t.brinde?`\nBrinde: 1 ${BRINDE.nome} (${BRINDE.rolos}+ rolos no Pix)`:"")
     +`\nPagamento: ${pg==="pix"||!t.total?"Pix":payLink&&payLink.key===payKey()?`Cartão de crédito ${pg}x, link gerado no site (pedido ${payLink.ref}): ${payLink.url}\nRecebimento: ${rec==="retirar"?"vou retirar na TremD":"entrega em Montes Claros"}`:pgTxt(t.total)+". Pode mandar o link de pagamento?"}`;
 }
-// os 5% do Pix acima de R$ 200 valem só sobre o que NÃO entrou nos 5% dos rolos preto/branco (não somam). Já saem no total do Pix.
-function cond(t){ const px=totals(items("pix"),"pix"), falta=PIX5.min-px.resto;
-  return `${t.total>=250?"Frete grátis em Montes Claros – MG! ":"Entrega em Montes Claros – MG: R$ 10, grátis acima de R$ 250. "}${px.pix5?(pg==="pix"?"":`No Pix, os demais itens saem com 5% off (−${brl(px.pix5)}).`):px.resto>0&&falta<=100?`Faltam ${brl(falta)} nos demais itens para 5% off no Pix.`:""}`; }
+// o desconto do Pix dos demais itens (PIXD) vale só sobre o que NÃO entrou nos 5% dos rolos preto/branco (não somam). Já sai no total do Pix.
+function cond(t){ const px=totals(items("pix"),"pix"), nx=PIXD.find(([m])=>px.resto<m), falta=nx?nx[0]-px.resto:0;
+  const prox=nx&&px.resto>0&&falta<=100?`Faltam ${brl(falta)} nos demais itens para ${nx[1]}% off no Pix.`:"";
+  return `${t.total>=250?"Frete grátis em Montes Claros – MG! ":"Entrega em Montes Claros – MG: R$ 10, grátis acima de R$ 250. "}${px.pix5&&pg!=="pix"?`No Pix, os demais itens saem com ${px.pixPct}% off (−${brl(px.pix5)}). `:""}${prox}`; }
 function updateBar(){
   const it=items(), t=totals(it);
   $("sum").innerHTML = it.length
@@ -1608,7 +1611,7 @@ function renderCart(){
     </div>`).join("") : `<p class="cart-empty">Seu pedido está vazio.<br>Toque em <b>Quero</b> nos produtos.</p>`;
   $("cart-f").hidden=!it.length;
   renderPg(cardBase());
-  $("cart-tot").innerHTML = it.length ? `${progBox(t)}${t.off+t.prog+t.pix5?`<div class="ln"><span>Subtotal</span><span>${brl(t.total+t.off+t.prog+t.pix5)}</span></div>`:""}${t.off?`<div class="ln dsc"><span>Descontos (quantidade)</span><span>−${brl(t.off)}</span></div>`:""}${t.prog?`<div class="ln dsc"><span>5% off no Pix (${t.rolos} rolos preto/branco)</span><span>−${brl(t.prog)}</span></div>`:""}${t.pix5?`<div class="ln dsc"><span>5% off no Pix nos demais itens</span><span>−${brl(t.pix5)}</span></div>`:""}${t.brinde?`<div class="ln dsc"><span>🎁 Brinde: ${BRINDE.nome}</span><span>grátis</span></div>`:""}<div class="ln tot"><span>Total (${qtd(it)})</span><span>${brl(t.total)}${t.comb?" + a combinar":""}</span></div><small>${cond(t)} O WhatsApp abre com o pedido pronto, é só tocar em enviar.</small>` : "";
+  $("cart-tot").innerHTML = it.length ? `${progBox(t)}${t.off+t.prog+t.pix5?`<div class="ln"><span>Subtotal</span><span>${brl(t.total+t.off+t.prog+t.pix5)}</span></div>`:""}${t.off?`<div class="ln dsc"><span>Descontos (quantidade)</span><span>−${brl(t.off)}</span></div>`:""}${t.prog?`<div class="ln dsc"><span>5% off no Pix (${t.rolos} rolos preto/branco)</span><span>−${brl(t.prog)}</span></div>`:""}${t.pix5?`<div class="ln dsc"><span>${t.pixPct}% off no Pix nos demais itens</span><span>−${brl(t.pix5)}</span></div>`:""}${t.brinde?`<div class="ln dsc"><span>🎁 Brinde: ${BRINDE.nome}</span><span>grátis</span></div>`:""}<div class="ln tot"><span>Total (${qtd(it)})</span><span>${brl(t.total)}${t.comb?" + a combinar":""}</span></div><small>${cond(t)} O WhatsApp abre com o pedido pronto, é só tocar em enviar.</small>` : "";
 }
 function renderPg(base){
   if(!base){ $("cc").hidden=true; return; } $("cc").hidden=false;
