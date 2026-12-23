@@ -10,7 +10,7 @@ const html = fs.readFileSync(path.join(RAIZ, "index.html"), "utf8");
 const ini = html.indexOf("const F = [");
 const fim = html.indexOf("// Link de pagamento automático", ini);
 if (ini < 0 || fim < 0) throw new Error("Não achei os dados (const F / // Link de pagamento automático) no index.html");
-const codigo = html.slice(ini, fim) + "\n;({F,P,KITS,ESG,ESTOQUE,CHEG,CHEG_ATE,IMG,REAL,LABEL,cartao,CARTAO})";
+const codigo = html.slice(ini, fim) + "\n;({F,P,KITS,ESG,ESTOQUE,CHEG,CHEG_ATE,IMG,REAL,REAL_PRIMEIRO,LABEL,cartao,CARTAO})";
 const nada = () => null;
 const ctx = vm.createContext({ document: { querySelector: nada, getElementById: nada, querySelectorAll: () => [] }, console, Date, Math, JSON, Object, Array, Set, Number, String });
 const D = vm.runInContext(codigo, ctx);
@@ -21,7 +21,7 @@ const num = v => v.toLocaleString("pt-BR", { minimumFractionDigits: Number.isInt
 const brl = v => "R$ " + num(v);
 const slug = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const cod = f => (f.tipo === "PETG" ? "PET" : f.tipo) + "-" + f.id.slice(4);
-const fotos = id => [].concat(D.IMG[id] || []).concat(D.REAL[id] || []).filter(s => /\.(jpe?g|png|webp)$/i.test(s));
+const fotos = id => (D.REAL_PRIMEIRO.has(id) ? [D.REAL[id], D.IMG[id]] : [D.IMG[id], D.REAL[id]]).flatMap(x => x || []).filter(s => /\.(jpe?g|png|webp)$/i.test(s));
 // peso/diâmetro só onde temos certeza (TPU fica sem, até conferir)
 const medida = f => f.tipo === "TPU" ? "" : " 1,75 mm 1 kg";
 const url = f => `${SITE}/filamento/${slug(`${f.tipo} ${f.nome} ${f.marca}`)}-${f.id.toLowerCase()}.html`;
