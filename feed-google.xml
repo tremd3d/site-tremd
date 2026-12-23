@@ -607,12 +607,6 @@
 <g:availability>out_of_stock</g:availability><g:price>100.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Digital Qualy</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Silk Prata</g:color><g:material>PLA</g:material>
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
-<item><g:id>FIL-036</g:id><g:title>Filamento PLA Silk Rainbow (Arco-íris) 3D Fila 1,75 mm 1 kg</g:title>
-<g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento multicor. Pronta entrega em Montes Claros – MG.</g:description>
-<g:link>https://tremd3d.com.br/filamento/pla-silk-rainbow-arco-iris-3d-fila-fil-036.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-036.jpg</g:image_link>
-<g:availability>in_stock</g:availability><g:price>135.00 BRL</g:price><g:condition>new</g:condition>
-<g:brand>3D Fila</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Silk Rainbow (Arco-íris)</g:color><g:material>PLA</g:material>
-<g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-098</g:id><g:title>Filamento PLA Silk Verde Escuro Digital Qualy 1,75 mm 1 kg</g:title>
 <g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento silk. Pronta entrega em Montes Claros – MG.</g:description>
 <g:link>https://tremd3d.com.br/filamento/pla-silk-verde-escuro-digital-qualy-fil-098.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-098.jpg</g:image_link>
@@ -810,6 +804,12 @@
 <g:link>https://tremd3d.com.br/filamento/pla-silk-pla-silver-prata-cinza-importado-fil-041.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-041-real.jpg</g:image_link>
 <g:availability>out_of_stock</g:availability><g:price>115.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Importado</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Silk PLA+ Silver (Prata/Cinza)</g:color><g:material>PLA</g:material>
+<g:product_type>Filamentos &gt; PLA</g:product_type></item>
+<item><g:id>FIL-036</g:id><g:title>Filamento PLA Silk Rainbow (Arco-íris) 3D Fila 1,75 mm 1 kg</g:title>
+<g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento multicor. Pronta entrega em Montes Claros – MG.</g:description>
+<g:link>https://tremd3d.com.br/filamento/pla-silk-rainbow-arco-iris-3d-fila-fil-036.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-036.jpg</g:image_link>
+<g:availability>out_of_stock</g:availability><g:price>135.00 BRL</g:price><g:condition>new</g:condition>
+<g:brand>3D Fila</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Silk Rainbow (Arco-íris)</g:color><g:material>PLA</g:material>
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-044</g:id><g:title>Filamento PLA Tricolor Silk Azul, Laranja e Verde Neon Voolt 1,75 mm 1 kg</g:title>
 <g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento silk multicor. Pronta entrega em Montes Claros – MG.</g:description>
