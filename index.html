@@ -1454,6 +1454,9 @@ const KITS = [
   ["KIT-010","PLA","Creality","Kit 1 Branco Fosco + 1 Preto Hyper","#F4F4F0","solido",205,{"FIL-065":1,"FIL-063":1}],
   ["KIT-011","PETG","Hexa + Masterprint","Kit 2 Brancos (1 de cada marca)","#FFFFFF","solido",175,{"FIL-014":1,"FIL-013":1}],
   ["KIT-012","PETG","Print Pulse","Kit 2 Brancos","#F2F2F2","solido",170,{"FIL-072":2}],
+  ["KIT-013","PLA","Creality + Aven Tech","Kit 1 Branco Fosco Soleyin + 1 Preto PLA+","#F4F4F0","solido",190,{"FIL-065":1,"FIL-064":1}],
+  ["KIT-014","PLA","Digital Qualy + Aven Tech","Kit 1 Branco + 1 Preto PLA+","#FFFFFF","solido",190,{"FIL-020":1,"FIL-064":1}],
+  ["KIT-015","PLA","Kilofi + Aven Tech","Kit 1 Branco + 1 Preto PLA+","#FFFFFF","solido",190,{"FIL-057":1,"FIL-064":1}],
 ].map(([id,tipo,marca,nome,hex,acab,preco,rolos])=>({id,cat:"Kits",un:"kit",tipo,marca,nome,hex,acab,preco,rolos,pix:Math.floor(preco*(1-PB.pct/100))}));
 const ALL = F.concat(P).concat(KITS);
 // rolos que contam: os que estão em algum kit + qualquer PLA/PETG chamado só "Preto" ou "Branco"
