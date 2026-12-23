@@ -1483,8 +1483,8 @@ const ESTOQUE = {"FIL-146":2,"FIL-145":1,"FIL-144":1,"FIL-143":6,"FIL-001":1,"FI
 const MINQ = {"ACE-019":10,"ACE-020":10};
 for (const [id,q] of Object.entries(ESTOQUE)) if (q<=0) ESG.add(id);
 KITS.forEach(k=>{ if(Object.entries(k.rolos).some(([id,n])=>ESG.has(id)||(id in ESTOQUE&&ESTOQUE[id]<n))) ESG.add(k.id); });
-// kit esgotado não aparece no site (Thiago, 23/12): some da lista, da busca e da contagem, e volta sozinho quando os rolos voltarem ao estoque. Não apague a linha dele em KITS.
-[KITS,ALL].forEach(l=>{ for(let i=l.length-1;i>=0;i--) if(l[i].rolos&&ESG.has(l[i].id)) l.splice(i,1); });
+// kit esgotado e fracionado vendido não aparecem no site (Thiago, 23/12): somem da lista, da busca e da contagem, e voltam sozinhos se o estoque voltar. Não apague as linhas deles em P e KITS.
+[KITS,P,ALL].forEach(l=>{ for(let i=l.length-1;i>=0;i--) if((l[i].rolos||l[i].cat==="Fracionados")&&ESG.has(l[i].id)) l.splice(i,1); });
 // fracionados são peça única: aparecem como "Vendido" em vez de "Esgotado"
 const esgTxt = f => f.cat==="Fracionados" ? "Vendido" : "Esgotado";
 // chegando: faixa laranja, dá para reservar pelo WhatsApp
