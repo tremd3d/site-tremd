@@ -78,7 +78,8 @@ const cab = (titulo, desc, canon, img, ld) => `<!doctype html>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 <style>${CSS}</style></head><body>${topo}`;
 
-const fil = D.F.filter(f => f.cat === "Filamentos");
+// Filamento sem preço (preco null, ex.: chegando com preço a definir) fica fora das páginas, do feed e do sitemap.
+const fil = D.F.filter(f => f.cat === "Filamentos" && f.preco != null);
 const ordem = (a, b) => D.ESG.has(a.id) - D.ESG.has(b.id) || a.tipo.localeCompare(b.tipo) || a.nome.localeCompare(b.nome, "pt-BR");
 const LOJA = { "@type": "Store", "name": "TremD Impressões 3D", "url": SITE + "/" };
 const itemLista = f => { const im = fotos(f.id)[0]; return `<li><a href="/${arq(f)}">${im ? `<img src="/${im}" alt="" loading="lazy">` : `<span class="sw" style="background:${f.hex};width:54px;height:54px;border-radius:8px"></span>`}<span><b>${esc(f.tipo)} ${esc(f.nome)}</b>${esc(f.marca)} · ${D.ESG.has(f.id) ? "Esgotado" : brl(f.preco) + " no Pix"}</span></a></li>`; };
