@@ -616,6 +616,39 @@ header.nav .toolbar .search input { padding-top: 8px; padding-bottom: 8px; }
   header.nav .toolbar .estado { flex: 1 1 100%; min-width: 0; display: flex; overflow-x: auto; scrollbar-width: none; }
   header.nav .toolbar .estado button { flex: 1 0 auto; padding: 4px 5px; font-size: 12px; }
 }
+main .vitrine.wrap { padding-block: 18px 6px; }
+/* celular: topo enxuto para chegar logo aos produtos (23/12) */
+@media (max-width: 760px) {
+  .hero .s-pics { display: none; }
+  .s-in { padding-block: 14px 52px; gap: 0; }
+  .hero .kick { font-size: 10px; margin-bottom: 4px; }
+  .hero .ht { font-size: 21px; margin-bottom: 6px; }
+  .hero p { font-size: 13.5px; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .hero .cta { font-size: 13.5px; padding: 8px 16px; }
+  .h-ctl { bottom: 10px; gap: 8px; } .h-dots button { width: 14px; } .h-arr { width: 30px; height: 30px; font-size: 17px; }
+  .conds .wrap { display: flex; overflow-x: auto; gap: 8px; padding-block: 8px; scrollbar-width: none; }
+  .conds .wrap::-webkit-scrollbar { display: none; }
+  .conds .cond { flex: none; align-items: center; gap: 6px; }
+  .conds .cond small { display: none; }
+  .conds .cond b { font-size: 12px; white-space: nowrap; }
+  .conds .cond .ic { width: 24px; height: 24px; font-size: 9px; }
+  .vitrine .cats { display: none; }
+  main .vitrine.wrap { padding-block: 10px 0; gap: 0; }
+  .vitrine .promo { grid-template-columns: 64px 1fr; gap: 2px 10px; padding: 8px; box-shadow: 3px 3px 0 var(--orange); border-radius: 12px; }
+  .vitrine .promo .pr-img { grid-row: span 3; border-radius: 8px; }
+  .vitrine .promo .pr-img .flag, .vitrine .promo .pr-img .dots { display: none; }
+  .vitrine .promo .kick { font-size: 9px; margin: 0; }
+  .vitrine .promo h2 { font-size: 14px; }
+  .vitrine .pr-price { font-size: 18px; } .vitrine .pr-price small { font-size: 11px; } .vitrine .pr-pix, .vitrine .pr-cc { font-size: 12px; }
+  .vitrine .promo .pr-gift, .vitrine .promo .pr-pay, .vitrine .promo .links { display: none; }
+  .vitrine .promo:has(.pr-more[open]) .pr-gift { display: inline-flex; }
+  .vitrine .promo:has(.pr-more[open]) .pr-pay:not([hidden]) { display: flex; }
+  .vitrine .promo:has(.pr-more[open]) .links { display: flex; }
+  .vitrine .promo .pr-more { grid-column: 1 / 2; grid-row: auto; font-size: 12.5px; margin-top: 4px; }
+  .vitrine .promo .pr-more, .vitrine .promo .links { grid-column: 1 / -1; }
+  .vitrine .promo .links { margin-top: 6px; }
+  .vitrine .promo .links .pill { padding: 6px 12px; font-size: 13px; }
+}
 </style>
 </head>
 <body>
