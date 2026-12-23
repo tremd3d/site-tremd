@@ -144,6 +144,11 @@ main .wrap { padding-block: 24px 140px; }
 .parc { display: block; font: 600 12px var(--body); color: var(--muted); }
 .price.pixp { color: #128a4a; }
 .no-pix { font: 800 13px var(--body); color: #128a4a; margin-left: 4px; }
+.baixou { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: auto; }
+.baixou + .foot { margin-top: 0; }
+.baixou span { background: #128a4a; color: #fff; font: 800 13px var(--display); padding: 5px 10px; border-radius: 7px; white-space: nowrap; }
+.baixou i { font-style: normal; }
+.baixou s { font: 600 13px var(--body); color: #6b6b6b; white-space: nowrap; }
 .price s.de { display: block; font: 600 14px var(--body); color: #8a8a8a; }
 .stage.kitst { display: flex; gap: 4px; padding: 8px; }
 .stage.kitst img { width: 50%; min-width: 0; }
@@ -1173,7 +1178,7 @@ const F = [
   ["FIL-008","PETG","Masterprint","Bronze Metálico","#CD7F32","metalico",95,1],
   ["FIL-009","PETG","Masterprint","Verde Oliva","#9A9A6E","solido",95,0],
   ["FIL-010","PETG","Masterprint","Dourado Metálico","#D4AF37","metalico",110,1],
-  ["FIL-011","PETG","Digital Qualy","Rainbow Translúcido (Arco-íris)","#FF69B4","rainbow",95,0,["#ff5f6d","#ffc371","#47e891","#3fa7ff","#b56bff"],1],
+  ["FIL-011","PETG","Digital Qualy","Rainbow Translúcido (Arco-íris)","#FF69B4","rainbow",110,0,["#ff5f6d","#ffc371","#47e891","#3fa7ff","#b56bff"],1],
   ["FIL-012","PETG","Masterprint","Amarelo","#FFD700","solido",95,1],
   ["FIL-013","PETG","Masterprint","Branco","#FFFFFF","solido",90,1],
   ["FIL-014","PETG","Hexa","Branco","#FFFFFF","solido",85,0],
@@ -1218,7 +1223,7 @@ const F = [
   ["FIL-053","TPU","Masterprint","Preto Flexível","#111111","solido",160,1],
   ["FIL-054","PETG","Masterprint","Azul","#1F3FB0","solido",85,1],
   ["FIL-055","PETG","Masterprint","Verde","#1E8A62","solido",85,1],
-  ["FIL-056","PETG","Masterprint","Vermelho","#C62828","solido",85,1],
+  ["FIL-056","PETG","Masterprint","Vermelho","#C62828","solido",90,1],
   ["FIL-057","PLA","Kilofi","Branco","#FFFFFF","solido",100,1],
   ["FIL-058","PETG","Importado","Granito Branco","#E6E6E3","granito",105,1],
   ["FIL-059","PLA","3DX","HT Tons de Cinza (Protótipo)","#8A8C8E","solido",90,1],
@@ -1278,7 +1283,7 @@ const F = [
   ["FIL-121","PETG","Easy Print","Amarelo Candy","#F0E59A","solido",120,0],
   ["FIL-102","PLA","Importado","Rosa","#F27BAA","solido",125,0],
   ["FIL-103","PLA","Masterprint","Mármore Branco","#E8E6E1","granito",165,0],
-  ["FIL-106","PLA","Kora Premium","Bege","#C9B48A","solido",125,0],
+  ["FIL-106","PLA","Kora Premium","Bege","#C9B48A","solido",110,0],
   ["FIL-107","PLA","MCW3D","Marfim","#EDE3CC","solido",145,0],
   ["FIL-108","PLA","MCW3D","Verde Fosco","#9DB07E","fosco",140,0],
   ["FIL-122","PLA","Sól3D","Matte Branco","#F4F4F4","fosco",115,0],
@@ -1312,6 +1317,9 @@ const F = [
 const PROMO_ATE = new Date("2026-12-12T23:59:59-03:00");
 const PROMO = new Date() <= PROMO_ATE ? {"FIL-016":{min:2,preco:85},"FIL-014":{min:2,preco:80}} : {};
 if (new Date() > PROMO_ATE) { document.querySelector(".hero .s-bf")?.remove(); document.querySelector(".hero .slide")?.classList.add("on"); }
+// Baixou de preço: {id: preço anterior}. Mostra o selo verde com o preço antigo riscado; some sozinho se o preço voltar a subir.
+const BAIXOU = {"FIL-106":125};
+const baixou = f => BAIXOU[f.id] > f.preco ? BAIXOU[f.id] : 0;
 // Desconto por quantidade fixo (sem data): {id: [[a partir de N, preço cada], ...]}. O Worker de pagamento lê esta linha.
 const FAIXAS = {"PAP-001":[[10,0.9],[20,0.8]],"PAP-003":[[10,0.9],[20,0.8],[50,0.74]],"PAP-004":[[10,0.9],[20,0.8]],"PAP-006":[[10,0.9],[20,0.8]],"PAP-007":[[10,0.9],[20,0.8]],"PAP-008":[[10,0.9],[20,0.8]],"PAP-009":[[10,0.9],[20,0.8],[50,0.7]],"PAP-010":[[10,0.9],[20,0.8],[50,0.74]]};
 F.forEach(f=>{ const p=PROMO[f.id]; if (p) { f.promo=p; f.parc=`R$ ${p.preco} cada levando ${p.min} ou mais`; } });
@@ -1594,6 +1602,7 @@ function render(){
         ${f.rolos?`<div class="hexrow">${Object.keys(f.rolos).map(id=>`<span class="sw" style="background:${BYID[id].hex}"></span>`).join("")}2 rolos de 1 kg<span class="tag">−5% no Pix</span></div>`:f.hex?`<div class="hexrow"><span class="sw" style="background:${f.hex}"></span>${f.hex}<span class="tag">${LABEL[f.acab]}</span></div>`:`<div class="desc">${f.desc||""}</div>`}
         ${f.info?`<details class="det"><summary>Ver especificações e vantagens</summary><ul>${f.info.map(t=>`<li>${t}</li>`).join("")}</ul></details>`:""}
       </div>
+      ${baixou(f)&&!ESG.has(f.id)?`<div class="baixou"><span><i aria-hidden="true">▼</i> Baixou de preço</span><s>era ${brl(baixou(f))}</s></div>`:""}
       <div class="foot"><div class="price${ccTxt(f)||f.rolos?" pixp":""}">${f.preco==null?`<span class="comb">A combinar</span>`:f.rolos?`<s class="de">${brl(f.preco)}</s><small>R$</small>${num(f.pix)}<span class="no-pix">no Pix</span>`:`<small>R$</small>${num(f.preco)}${ccTxt(f)?'<span class="no-pix">no Pix</span>':""}`}${ccTxt(f)}${f.parc?`<span class="parc">${f.parc}</span>`:""}${pbOk(f)&&!ESG.has(f.id)?`<span class="parc progp">🔥 Leve 2 ou mais pretos/brancos: 5% off no Pix${brindeOk()?` · ${BRINDE.rolos}+ ganha brinde`:""}</span>`:""}</div>
         ${ESG.has(f.id)?`<button class="pick" type="button" disabled>${esgTxt(f)}</button>`:picked.has(f.id)?stepper(f):`<button class="pick" type="button">${CHEG.has(f.id)?"Reservar":"Quero"}</button>`}</div>
         ${(CHEG.has(f.id)||ESG.has(f.id))&&f.cat!=="Fracionados"?`<button class="avise" type="button">Avise-me quando chegar</button>`:""}
