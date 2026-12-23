@@ -30,8 +30,8 @@ const arq = f => url(f).replace(SITE + "/", "");
 function situacao(f) {
   if (D.ESG.has(f.id)) return { txt: "Esgotado", g: "out_of_stock", s: "https://schema.org/OutOfStock", cls: "esg" };
   const q = D.ESTOQUE[f.id];
-  if (q > 0) return { txt: `Em estoque: ${String(q).padStart(2, "0")} un.`, g: "in_stock", s: "https://schema.org/InStock", cls: "ok" };
   if (D.CHEG.has(f.id)) { const d = D.CHEG_ATE[f.id]; return { txt: "Chegando" + (d ? ` (previsão até ${d})` : "") + " – reserve pelo WhatsApp", g: "out_of_stock", s: "https://schema.org/PreOrder", cls: "cheg" }; }
+  if (q > 0) return { txt: `Em estoque: ${String(q).padStart(2, "0")} un.`, g: "in_stock", s: "https://schema.org/InStock", cls: "ok" };
   return { txt: "Em estoque", g: "in_stock", s: "https://schema.org/InStock", cls: "ok" };
 }
 
