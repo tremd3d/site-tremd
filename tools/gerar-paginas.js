@@ -10,7 +10,7 @@ const html = fs.readFileSync(path.join(RAIZ, "index.html"), "utf8");
 const ini = html.indexOf("const F = [");
 const fim = html.indexOf("// Link de pagamento automático", ini);
 if (ini < 0 || fim < 0) throw new Error("Não achei os dados (const F / // Link de pagamento automático) no index.html");
-const codigo = html.slice(ini, fim) + "\n;({F,P,KITS,ESG,ESTOQUE,CHEG,CHEG_ATE,IMG,REAL,REAL_PRIMEIRO,LABEL,cartao,CARTAO})";
+const codigo = html.slice(ini, fim) + "\n;({F,P,KITS,ESG,ESTOQUE,CHEG,CHEG_ATE,IMG,REAL,REAL_PRIMEIRO,LABEL,cartao,CARTAO,baixou})";
 const nada = () => null;
 const ctx = vm.createContext({ document: { querySelector: nada, getElementById: nada, querySelectorAll: () => [] }, console, Date, Math, JSON, Object, Array, Set, Number, String });
 const D = vm.runInContext(codigo, ctx);
@@ -54,6 +54,7 @@ h1{font:800 clamp(24px,4vw,34px)/1.15 "Archivo","Arial Black",sans-serif;margin:
 .fotos{display:grid;gap:10px}@media(max-width:720px){.fotos{grid-auto-flow:column;grid-auto-columns:88%;overflow-x:auto;scroll-snap-type:x mandatory}.fotos img{scroll-snap-align:start}}.fotos img{width:100%;border-radius:14px;background:#fff;border:1px solid var(--line);aspect-ratio:1;object-fit:contain}
 .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
 .preco{font:900 38px/1 "Archivo","Arial Black",sans-serif}.preco small{font-size:18px;margin-right:4px}.pix{color:var(--wa);font-weight:700;font-size:15px;margin-left:8px}
+.baixou{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:10px;font-size:14px}.baixou b{background:#128a4a;color:#fff;padding:5px 10px;border-radius:7px}.baixou s{color:var(--muted)}
 .cred{color:var(--muted);font-size:15px;margin:6px 0 12px}
 .sit{display:inline-block;font-weight:700;border-radius:999px;padding:4px 12px;font-size:14px;margin-bottom:14px}.sit.ok{background:#e6f6ec;color:#11703a}.sit.esg{background:#f1f0ee;color:#5d5a55}.sit.cheg{background:var(--ors);color:var(--ori)}
 .btn{display:block;text-align:center;font-weight:800;text-decoration:none;border-radius:12px;padding:14px;margin-top:10px;font-size:17px}
@@ -107,6 +108,7 @@ for (const f of fil) {
     <h1>Filamento ${esc(f.tipo)} ${esc(f.nome)} ${esc(f.marca)}</h1>
     <span class="sit ${st.cls}">${esc(st.txt)}</span>
     <div class="box">
+      ${D.baixou(f) && st.cls !== "esg" ? `<div class="baixou"><b>▼ Baixou de preço</b><s>era ${brl(D.baixou(f))}</s></div>` : ""}
       <div class="preco"><small>R$</small>${num(f.preco)}<span class="pix">no Pix</span></div>
       <div class="cred">💳 Crédito ${brl(c1.tot)} ou até ${c12.n}x de ${brl(c12.par)}</div>
       ${st.cls === "esg" ? `<span class="btn off">Esgotado</span>` : st.cls === "cheg" ? "" : `<a class="btn buy" href="/?comprar=${f.id}">Comprar</a>`}
