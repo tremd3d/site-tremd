@@ -115,7 +115,7 @@ for (const f of fil) {
 <main class="wrap">
 <div class="crumb"><a href="/">Início</a> › <a href="/filamento/">Filamentos em Montes Claros</a> › ${esc(f.tipo)}</div>
 <div class="prod">
-  <div class="fotos">${ims.length ? ims.map((s, k) => `<img src="/${s}" alt="${k ? "Foto real do" : ""} filamento ${esc(f.tipo)} ${esc(f.nome)} ${esc(f.marca)}" ${k ? 'loading="lazy"' : ""}>${k ? "" : vid}`).join("") : `<div class="box" style="aspect-ratio:1;display:grid;place-items:center"><span class="sw" style="background:${f.hex};width:60%;height:60%"></span></div>`}</div>
+  <div class="fotos">${vid}${ims.length ? ims.map((s, k) => `<img src="/${s}" alt="${k ? "Foto real do" : ""} filamento ${esc(f.tipo)} ${esc(f.nome)} ${esc(f.marca)}" ${k ? 'loading="lazy"' : ""}>`).join("") : `<div class="box" style="aspect-ratio:1;display:grid;place-items:center"><span class="sw" style="background:${f.hex};width:60%;height:60%"></span></div>`}</div>
   <div>
     <h1>Filamento ${esc(f.tipo)} ${esc(f.nome)} ${esc(f.marca)}</h1>
     <span class="sit ${st.cls}">${esc(st.txt)}</span>
