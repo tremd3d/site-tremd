@@ -10,7 +10,7 @@ const html = fs.readFileSync(path.join(RAIZ, "index.html"), "utf8");
 const ini = html.indexOf("const F = [");
 const fim = html.indexOf("// Link de pagamento automático", ini);
 if (ini < 0 || fim < 0) throw new Error("Não achei os dados (const F / // Link de pagamento automático) no index.html");
-const codigo = html.slice(ini, fim) + "\n;({F,P,KITS,ESG,ESTOQUE,CHEG,CHEG_ATE,IMG,REAL,REAL_PRIMEIRO,LABEL,cartao,CARTAO,baixou})";
+const codigo = html.slice(ini, fim) + "\n;({F,P,KITS,ESG,ESTOQUE,CHEG,CHEG_ATE,IMG,REAL,REAL_PRIMEIRO,APELIDO,LABEL,cartao,CARTAO,baixou})";
 const nada = () => null;
 const ctx = vm.createContext({ document: { querySelector: nada, getElementById: nada, querySelectorAll: () => [] }, console, Date, Math, JSON, Object, Array, Set, Number, String });
 const D = vm.runInContext(codigo, ctx);
@@ -26,6 +26,11 @@ const fotos = id => (D.REAL_PRIMEIRO.has(id) ? [D.REAL[id], D.IMG[id]] : [D.IMG[
 const medida = f => f.tipo === "TPU" ? "" : " 1,75 mm 1 kg";
 const url = f => `${SITE}/filamento/${slug(`${f.tipo} ${f.nome} ${f.marca}`)}-${f.id.toLowerCase()}.html`;
 const arq = f => url(f).replace(SITE + "/", "");
+
+// outro nome da cor (APELIDO no index.html), para quem procura assim
+const tambem = f => D.APELIDO[f.id] ? ` Também procurado como ${D.APELIDO[f.id]}.` : "";
+// item que mudou de nome: o endereço antigo redireciona para a página atual
+const ANTIGAS = { "pla-azul-claro-onyon-3d-fil-035.html": "FIL-035" };
 
 function situacao(f) {
   if (D.ESG.has(f.id)) return { txt: "Esgotado", g: "out_of_stock", s: "https://schema.org/OutOfStock", cls: "esg" };
@@ -94,7 +99,7 @@ for (const f of fil) {
   const c1 = D.cartao(f.preco, 1), c12 = D.cartao(f.preco, D.CARTAO.max);
   const desc = `${nomeLongo} por ${brl(f.preco)} no Pix, ${st.g === "in_stock" ? "pronta entrega" : st.txt.toLowerCase()} em Montes Claros – MG (MOC). Entrega na cidade ou retirada. Cartão em até 12x.`;
   const ld = { "@context": "https://schema.org", "@type": "Product", "name": nomeLongo, "sku": cod(f), "brand": { "@type": "Brand", "name": f.marca }, "color": f.nome, "material": f.tipo,
-    "description": `${SOBRE[f.tipo] || ""} ${medida(f) ? "Rolo de 1 kg, diâmetro 1,75 mm" : "Rolo"}${aca ? ", acabamento " + aca.toLowerCase() : ""}.`.trim(),
+    "description": `${SOBRE[f.tipo] || ""} ${medida(f) ? "Rolo de 1 kg, diâmetro 1,75 mm" : "Rolo"}${aca ? ", acabamento " + aca.toLowerCase() : ""}.${tambem(f)}`.trim(),
     "image": ims.map(s => `${SITE}/${s}`), "url": url(f),
     "offers": { "@type": "Offer", "price": f.preco.toFixed(2), "priceCurrency": "BRL", "availability": st.s, "itemCondition": "https://schema.org/NewCondition", "url": url(f), "seller": LOJA,
       "areaServed": { "@type": "City", "name": "Montes Claros" } } };
@@ -118,12 +123,21 @@ for (const f of fil) {
     </div>
   </div>
 </div>
-<section><h2>Sobre o ${esc(f.tipo)}</h2><p>${SOBRE[f.tipo] || ""}</p>
+<section><h2>Sobre o ${esc(f.tipo)}</h2><p>${SOBRE[f.tipo] || ""}${esc(tambem(f))}</p>
 <p>A TremD é uma loja de filamento 3D em Montes Claros – MG. Entregamos na cidade (R$ 10, grátis acima de R$ 250) ou você retira com a gente. Pagamento no Pix ou no cartão em até 12x.</p></section>
 ${outros.length ? `<section><h2>Outros filamentos ${esc(f.tipo)} a pronta entrega</h2><ul class="lista">${outros.map(itemLista).join("")}</ul></section>` : ""}
 </main>${rodape}</body></html>
 `;
   fs.writeFileSync(path.join(RAIZ, arq(f)), page);
+}
+
+for (const [antiga, id] of Object.entries(ANTIGAS)) {
+  const f = fil.find(x => x.id === id), destino = f ? url(f) : `${SITE}/filamento/`;
+  if (f && arq(f) === `filamento/${antiga}`) continue;
+  fs.writeFileSync(path.join(RAIZ, "filamento", antiga), `<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Página mudou de endereço | TremD</title><link rel="canonical" href="${destino}"><meta http-equiv="refresh" content="0; url=${destino}"></head>
+<body><p>Esta página mudou de endereço: <a href="${destino}">abrir a página atual</a>.</p></body></html>
+`);
 }
 
 // lista de todos os filamentos
@@ -145,7 +159,7 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <title>TremD Impressões 3D – filamentos</title><link>${SITE}/</link><description>Filamentos 3D a pronta entrega em Montes Claros – MG</description>
 ${itensFeed.map(f => { const st = situacao(f), ims = fotos(f.id), aca = D.LABEL[f.acab] || "";
   return `<item><g:id>${f.id}</g:id><g:title>${esc(`Filamento ${f.tipo} ${f.nome} ${f.marca}${medida(f)}`)}</g:title>
-<g:description>${esc(`${SOBRE[f.tipo] || ""} ${medida(f) ? "Rolo de 1 kg, 1,75 mm" : "Rolo"}${aca ? ", acabamento " + aca.toLowerCase() : ""}. Pronta entrega em Montes Claros – MG.`)}</g:description>
+<g:description>${esc(`${SOBRE[f.tipo] || ""} ${medida(f) ? "Rolo de 1 kg, 1,75 mm" : "Rolo"}${aca ? ", acabamento " + aca.toLowerCase() : ""}.${tambem(f)} Pronta entrega em Montes Claros – MG.`)}</g:description>
 <g:link>${url(f)}</g:link><g:image_link>${SITE}/${ims[0]}</g:image_link>${ims.slice(1, 10).map(s => `<g:additional_image_link>${SITE}/${s}</g:additional_image_link>`).join("")}
 <g:availability>${st.g}</g:availability><g:price>${f.preco.toFixed(2)} BRL</g:price><g:condition>new</g:condition>
 <g:brand>${esc(f.marca)}</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>${esc(f.nome)}</g:color><g:material>${f.tipo}</g:material>
