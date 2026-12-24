@@ -29,8 +29,8 @@ const arq = f => url(f).replace(SITE + "/", "");
 
 // outro nome da cor (APELIDO no index.html), para quem procura assim
 const tambem = f => D.APELIDO[f.id] ? ` Também procurado como ${D.APELIDO[f.id]}.` : "";
-// item que mudou de nome: o endereço antigo redireciona para a página atual
-const ANTIGAS = { "pla-azul-claro-onyon-3d-fil-035.html": "FIL-035" };
+// item que mudou de nome (ou está em OCULTO): o endereço antigo redireciona para a página atual, ou para a lista se não houver
+const ANTIGAS = { "pla-azul-claro-onyon-3d-fil-035.html": "FIL-035", "petg-branco-print-pulse-fil-072.html": "FIL-072" };
 
 function situacao(f) {
   if (D.ESG.has(f.id)) return { txt: "Esgotado", g: "out_of_stock", s: "https://schema.org/OutOfStock", cls: "esg" };
