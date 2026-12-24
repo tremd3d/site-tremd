@@ -10,7 +10,7 @@ const html = fs.readFileSync(path.join(RAIZ, "index.html"), "utf8");
 const ini = html.indexOf("const F = [");
 const fim = html.indexOf("// Link de pagamento automático", ini);
 if (ini < 0 || fim < 0) throw new Error("Não achei os dados (const F / // Link de pagamento automático) no index.html");
-const codigo = html.slice(ini, fim) + "\n;({F,P,KITS,ESG,ESTOQUE,CHEG,CHEG_ATE,IMG,REAL,REAL_PRIMEIRO,APELIDO,LABEL,cartao,CARTAO,baixou,porCor})";
+const codigo = html.slice(ini, fim) + "\n;({F,P,KITS,ESG,ESTOQUE,CHEG,CHEG_ATE,IMG,REAL,REAL_PRIMEIRO,VIDEO,APELIDO,LABEL,cartao,CARTAO,baixou,porCor})";
 const nada = () => null;
 const ctx = vm.createContext({ document: { querySelector: nada, getElementById: nada, querySelectorAll: () => [] }, console, Date, Math, JSON, Object, Array, Set, Number, String });
 const D = vm.runInContext(codigo, ctx);
@@ -57,6 +57,7 @@ nav a{font-weight:600;text-decoration:none;margin-left:14px;font-size:15px}
 h1{font:800 clamp(24px,4vw,34px)/1.15 "Archivo","Arial Black",sans-serif;margin:6px 0 14px}
 .prod{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}@media(max-width:720px){.prod{grid-template-columns:1fr}}
 .fotos{display:grid;gap:10px}@media(max-width:720px){.fotos{grid-auto-flow:column;grid-auto-columns:88%;overflow-x:auto;scroll-snap-type:x mandatory}.fotos img{scroll-snap-align:start}}.fotos img{width:100%;border-radius:14px;background:#fff;border:1px solid var(--line);aspect-ratio:1;object-fit:contain}
+.fotos video{display:block;width:100%;border-radius:14px;border:1px solid var(--line);aspect-ratio:1;object-fit:cover;scroll-snap-align:start}
 .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
 .preco{font:900 38px/1 "Archivo","Arial Black",sans-serif}.preco small{font-size:18px;margin-right:4px}.pix{color:var(--wa);font-weight:700;font-size:15px;margin-left:8px}
 .baixou{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:10px;font-size:14px}.baixou b{background:#128a4a;color:#fff;padding:5px 10px;border-radius:7px}.baixou s{color:var(--muted)}
@@ -109,11 +110,12 @@ for (const f of fil) {
       "areaServed": { "@type": "City", "name": "Montes Claros" } } }) };
   const msg = encodeURIComponent(`Olá! Tenho interesse no filamento ${f.tipo} ${f.nome} ${f.marca} (${cod(f)}) que vi no site.`);
   const outros = fil.filter(o => o.id !== f.id && o.tipo === f.tipo && !D.ESG.has(o.id)).slice(0, 8);
+  const vid = D.VIDEO[f.id] ? `<video src="/${D.VIDEO[f.id]}"${[].concat(D.REAL[f.id] || [])[0] ? ` poster="/${[].concat(D.REAL[f.id])[0]}"` : ""} muted loop playsinline autoplay controls preload="none" aria-label="Vídeo real do filamento ${esc(f.tipo)} ${esc(f.nome)} ${esc(f.marca)}"></video>` : "";
   const page = cab(titulo, desc, url(f), ims[0] ? `${SITE}/${ims[0]}` : "", ld) + `
 <main class="wrap">
 <div class="crumb"><a href="/">Início</a> › <a href="/filamento/">Filamentos em Montes Claros</a> › ${esc(f.tipo)}</div>
 <div class="prod">
-  <div class="fotos">${ims.length ? ims.map((s, k) => `<img src="/${s}" alt="${k ? "Foto real do" : ""} filamento ${esc(f.tipo)} ${esc(f.nome)} ${esc(f.marca)}" ${k ? 'loading="lazy"' : ""}>`).join("") : `<div class="box" style="aspect-ratio:1;display:grid;place-items:center"><span class="sw" style="background:${f.hex};width:60%;height:60%"></span></div>`}</div>
+  <div class="fotos">${ims.length ? ims.map((s, k) => `<img src="/${s}" alt="${k ? "Foto real do" : ""} filamento ${esc(f.tipo)} ${esc(f.nome)} ${esc(f.marca)}" ${k ? 'loading="lazy"' : ""}>${k ? "" : vid}`).join("") : `<div class="box" style="aspect-ratio:1;display:grid;place-items:center"><span class="sw" style="background:${f.hex};width:60%;height:60%"></span></div>`}</div>
   <div>
     <h1>Filamento ${esc(f.tipo)} ${esc(f.nome)} ${esc(f.marca)}</h1>
     <span class="sit ${st.cls}">${esc(st.txt)}</span>
