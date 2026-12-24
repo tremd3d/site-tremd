@@ -1327,7 +1327,7 @@ const PROMO = new Date() <= PROMO_ATE ? {"FIL-016":{min:2,preco:85},"FIL-014":{m
 if (new Date() > PROMO_ATE) { document.querySelector(".hero .s-bf")?.remove(); document.querySelector(".hero .slide")?.classList.add("on"); }
 // Baixou de preço: {id: preço anterior}. Mostra o selo verde com o preço antigo riscado; some sozinho se o preço voltar a subir.
 const BAIXOU = {"FIL-106":125};
-const baixou = f => BAIXOU[f.id] > f.preco ? BAIXOU[f.id] : 0;
+const baixou = f => f.preco!=null && BAIXOU[f.id] > f.preco ? BAIXOU[f.id] : 0;
 // Desconto por quantidade fixo (sem data): {id: [[a partir de N, preço cada], ...]}. O Worker de pagamento lê esta linha.
 const FAIXAS = {"PAP-001":[[10,0.9],[20,0.8]],"PAP-003":[[10,0.9],[20,0.8],[50,0.74]],"PAP-004":[[10,0.9],[20,0.8]],"PAP-006":[[10,0.9],[20,0.8]],"PAP-007":[[10,0.9],[20,0.8]],"PAP-008":[[10,0.9],[20,0.8]],"PAP-009":[[10,0.9],[20,0.8],[50,0.7]],"PAP-010":[[10,0.9],[20,0.8],[50,0.74]]};
 F.forEach(f=>{ const p=PROMO[f.id]; if (p) { f.promo=p; f.parc=`R$ ${p.preco} cada levando ${p.min} ou mais`; } });
@@ -1485,7 +1485,7 @@ const ALL = F.concat(P).concat(KITS);
 // rolos que contam: os que estão em algum kit + qualquer PLA/PETG chamado só "Preto" ou "Branco"
 const PB_IDS = new Set(KITS.flatMap(k=>Object.keys(k.rolos)));
 const pbOk = f => f.cat==="Filamentos" && (f.tipo==="PLA"||f.tipo==="PETG") && (PB_IDS.has(f.id) || /^(Preto|Branco)$/.test(f.nome));
-const pbRolos = (f,n) => f.rolos ? Object.values(f.rolos).reduce((s,x)=>s+x,0)*n : pbOk(f) ? n : 0;
+const pbRolos = (f,n) => f.semPreco ? 0 : f.rolos ? Object.values(f.rolos).reduce((s,x)=>s+x,0)*n : pbOk(f) ? n : 0;
 const CARR = `<details class="carr"><summary>Peso dos carretéis (tara)</summary><p class="hint">O peso na balança inclui o carretel vazio e o plástico com sílica. A gente desconta essa tara para chegar ao peso do filamento.</p><div class="carr-g"><figure><img src="img/TARA-masterprint-165g.jpg" alt="Masterprint (etiqueta)" loading="lazy"><figcaption>Masterprint (etiqueta)<b>165 g</b></figcaption></figure><figure><img src="img/TARA-preto-furadinho-165g.jpg" alt="Preto furadinho" loading="lazy"><figcaption>Preto furadinho<b>165 g</b></figcaption></figure><figure><img src="img/TARA-preto-raios-124g.jpg" alt="Preto de raios" loading="lazy"><figcaption>Preto de raios<b>124 g</b></figcaption></figure><figure><img src="img/TARA-voolt-120g.jpg" alt="Voolt (etiqueta roxa)" loading="lazy"><figcaption>Voolt (etiqueta roxa)<b>120 g</b></figcaption></figure><figure><img src="img/TARA-preto-liso-4janelas-148g.jpg" alt="Preto liso, 4 janelas" loading="lazy"><figcaption>Preto liso, 4 janelas<b>148 g</b></figcaption></figure><figure><img src="img/TARA-azul-furadinho-179g.jpg" alt="Azul-marinho furadinho" loading="lazy"><figcaption>Azul-marinho furadinho<b>179 g</b></figcaption></figure><figure><img src="img/TARA-plastico-silica-26g.jpg" alt="Plástico + sílica" loading="lazy"><figcaption>Plástico + sílica<b>26 g</b></figcaption></figure></div></details>`;
 // portfólio: fotos de trabalhos já feitos
 const PORT = [["img/PORT-4.jpg","Brinquedos educativos"],["img/PORT-5.jpg","Chaveiro com nome"],["img/PORT-6.jpg","Porta-óculos"],["img/PORT-7.jpg","Lembrancinhas"],["img/PORT-3.jpg","Suporte de caneta"],["img/PORT-1.jpg","Caixa mágica"],["img/PORT-2.jpg","Letreiro com logo"]];
@@ -1512,9 +1512,6 @@ KITS.forEach(k=>{ if(Object.entries(k.rolos).some(([id,n])=>ESG.has(id)||(id in 
 // rolos cheios que o Thiago não vai repor (23/12): enquanto esgotados, não aparecem no site nem ganham página/feed. Voltou ao estoque (fora de ESG)? Reaparecem sozinhos. Os outros esgotados continuam no fim da lista.
 const NAO_REPOR = new Set(["FIL-006","FIL-019","FIL-021","FIL-022","FIL-027","FIL-033","FIL-036","FIL-037","FIL-038","FIL-040","FIL-041","FIL-043","FIL-044","FIL-045","FIL-046","FIL-049","FIL-051","FIL-062"]);
 [F,ALL].forEach(l=>{ for(let i=l.length-1;i>=0;i--) if(NAO_REPOR.has(l[i].id)&&ESG.has(l[i].id)) l.splice(i,1); });
-// guardados (Thiago, 24/12): chegando mais barato que o mesmo item já em estoque, para o cliente não deixar de comprar esperando. Fora do site, das páginas e do feed, com o cadastro mantido. Chegou? Tire o código daqui (e de CHEG_ATE).
-const OCULTO = new Set(["FIL-072","KIT-012"]);
-[F,KITS,ALL].forEach(l=>{ for(let i=l.length-1;i>=0;i--) if(OCULTO.has(l[i].id)) l.splice(i,1); });
 // fracionados são peça única: aparecem como "Vendido" em vez de "Esgotado"
 const esgTxt = f => f.cat==="Fracionados" ? "Vendido" : "Esgotado";
 // chegando: faixa laranja, dá para reservar pelo WhatsApp
@@ -1585,7 +1582,14 @@ const ordemCor = f => { if(f.ordemCor) return f.ordemCor;
   const n=parseInt((f.hex||TOM[f.id]||"#808080").slice(1),16), luz=.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255);
   // preto e branco são sempre o mesmo tom: ali vale só o preço
   return f.ordemCor=[i<0?FAMILIAS.length:i, t<0?TIPOS.length:t, /^(preto|branco|pretoebranco)$/.test(fam)?0:Math.round(luz/6)]; };
-const porCor = (a,b) => { const x=ordemCor(a), y=ordemCor(b); return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]||a.preco-b.preco||a.nome.localeCompare(b.nome,"pt-BR"); };
+const porCor = (a,b) => { const x=ordemCor(a), y=ordemCor(b); return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]||(a.preco??Infinity)-(b.preco??Infinity)||a.nome.localeCompare(b.nome,"pt-BR"); };
+// Chegando mais barato que um rolo parecido em estoque (mesmo material, família de cor e tipo de acabamento): aparece sem o preço, para o cliente não deixar de comprar esperando (Thiago, 24/12).
+// É automático: o preço volta a aparecer quando o rolo chega (sai de CHEG_ATE) ou quando não há mais nenhum parecido mais caro em estoque. Kit com um rolo desses também fica sem preço.
+const ACAB = f => /^(solido|fosco)$/.test(f.acab) ? "liso" : f.acab;
+const familia = f => FAMILIAS[ordemCor(f)[0]];
+F.filter(f=>CHEG.has(f.id)&&f.preco!=null&&familia(f)&&familia(f)!=="multicor"&&F.some(g=>!CHEG.has(g.id)&&!ESG.has(g.id)&&g.tipo===f.tipo&&familia(g)===familia(f)&&ACAB(g)===ACAB(f)&&g.preco>f.preco))
+  .concat(KITS.filter(k=>CHEG.has(k.id))).forEach(f=>{ if(f.rolos&&!Object.keys(f.rolos).some(id=>F.some(x=>x.id===id&&x.semPreco))) return; f.semPreco=true; f.preco=f.pix=null; delete f.promo; delete f.parc; });
+const combTxt = f => CHEG.has(f.id) ? "preço na chegada" : "valor a combinar";
 // Link de pagamento automático (servidor na Cloudflare, pasta worker/ do repositório). Vazio = desligado.
 // Impressora à venda: paga sozinha (fora do carrinho), em até 10x SEM juros. O Thiago absorve a taxa.
 // O servidor de pagamento lê esta linha: mantenha o formato. Vendeu? Troque preco por null.
@@ -1642,7 +1646,7 @@ function render(){
   renderEstado();
   const ek=ESTADOS.findIndex(e=>e[0]===estado)-1;
   const list=ALL.filter(f=>naCat(f) && (ek<0||st(f)===ek) && (!terms.length || (h=>terms.every(w=>h.includes(w)))(norm(`${f.nome} ${f.marca} ${LABEL[f.acab]||""} ${f.tipo} ${f.cat} ${f.desc||""} ${cod(f)}${SINON(f)}`))))
-    .sort((a,b)=>st(a)-st(b)||(ordem==="preco"?(a.preco??Infinity)-(b.preco??Infinity)||0:0)||(DE_COR.has(a.cat)&&DE_COR.has(b.cat)?porCor(a,b):0)||a.tipo.localeCompare(b.tipo)||a.preco-b.preco||a.nome.localeCompare(b.nome,"pt-BR"));
+    .sort((a,b)=>st(a)-st(b)||(ordem==="preco"?(a.preco??Infinity)-(b.preco??Infinity)||0:0)||(DE_COR.has(a.cat)&&DE_COR.has(b.cat)?porCor(a,b):0)||a.tipo.localeCompare(b.tipo)||(a.preco??Infinity)-(b.preco??Infinity)||a.nome.localeCompare(b.nome,"pt-BR"));
   const ccTxt=f=>{ if(f.preco==null||f.preco<20||ESG.has(f.id)||/sem juros/.test(f.parc||"")) return ""; const a=cartao(f.preco,1), b=cartao(f.preco,CARTAO.max);
     return `<span class="parc cred">💳 Crédito ${brl(a.tot)}<br>ou até <b>${b.n}x de ${brl(b.par)}</b></span>`; };
   const card=f=>`<article class="card${picked.has(f.id)?" sel":""}${ESG.has(f.id)?" esg":""}" data-id="${f.id}">
@@ -1650,11 +1654,11 @@ function render(){
       <div class="info">
         <div class="nm">${f.nome}</div>
         <div class="meta">${f.tipo} · ${f.marca}${cod(f)?` · <span class="cod">${cod(f)}</span>`:""}</div>
-        ${f.rolos?`<div class="hexrow">${Object.keys(f.rolos).map(id=>`<span class="sw" style="background:${BYID[id].hex}"></span>`).join("")}2 rolos de 1 kg<span class="tag">−5% no Pix</span></div>`:f.hex?`<div class="hexrow"><span class="sw" style="background:${f.hex}"></span>${f.hex}<span class="tag">${LABEL[f.acab]}</span></div>`:`<div class="desc">${f.desc||""}</div>`}
+        ${f.rolos?`<div class="hexrow">${Object.keys(f.rolos).map(id=>`<span class="sw" style="background:${BYID[id].hex}"></span>`).join("")}2 rolos de 1 kg${f.semPreco?"":'<span class="tag">−5% no Pix</span>'}</div>`:f.hex?`<div class="hexrow"><span class="sw" style="background:${f.hex}"></span>${f.hex}<span class="tag">${LABEL[f.acab]}</span></div>`:`<div class="desc">${f.desc||""}</div>`}
         ${f.info?`<details class="det"><summary>Ver especificações e vantagens</summary><ul>${f.info.map(t=>`<li>${t}</li>`).join("")}</ul></details>`:""}
       </div>
       ${baixou(f)&&!ESG.has(f.id)?`<div class="baixou"><span><i aria-hidden="true">▼</i> Baixou de preço</span><s>era ${brl(baixou(f))}</s></div>`:""}
-      <div class="foot"><div class="price${ccTxt(f)||f.rolos?" pixp":""}">${f.preco==null?`<span class="comb">A combinar</span>`:f.rolos?`<s class="de">${brl(f.preco)}</s><small>R$</small>${num(f.pix)}<span class="no-pix">no Pix</span>`:`<small>R$</small>${num(f.preco)}${ccTxt(f)?'<span class="no-pix">no Pix</span>':""}`}${ccTxt(f)}${f.parc?`<span class="parc">${f.parc}</span>`:""}${pbOk(f)&&!ESG.has(f.id)?`<span class="parc progp">🔥 Leve 2 ou mais pretos/brancos: 5% off no Pix${brindeOk()?` · ${BRINDE.rolos}+ ganha brinde`:""}</span>`:""}</div>
+      <div class="foot"><div class="price${ccTxt(f)||(f.rolos&&!f.semPreco)?" pixp":""}">${f.preco==null?(CHEG.has(f.id)?`<small>R$</small>???<span class="parc">Preço na chegada</span>`:`<span class="comb">A combinar</span>`):f.rolos?`<s class="de">${brl(f.preco)}</s><small>R$</small>${num(f.pix)}<span class="no-pix">no Pix</span>`:`<small>R$</small>${num(f.preco)}${ccTxt(f)?'<span class="no-pix">no Pix</span>':""}`}${ccTxt(f)}${f.parc?`<span class="parc">${f.parc}</span>`:""}${pbOk(f)&&!f.semPreco&&!ESG.has(f.id)?`<span class="parc progp">🔥 Leve 2 ou mais pretos/brancos: 5% off no Pix${brindeOk()?` · ${BRINDE.rolos}+ ganha brinde`:""}</span>`:""}</div>
         ${ESG.has(f.id)?`<button class="pick" type="button" disabled>${esgTxt(f)}</button>`:picked.has(f.id)?stepper(f):`<button class="pick" type="button">${CHEG.has(f.id)?"Reservar":"Quero"}</button>`}</div>
         ${(CHEG.has(f.id)||ESG.has(f.id))&&f.cat!=="Fracionados"?`<button class="avise" type="button">Avise-me quando chegar</button>`:""}
     </article>`;
@@ -1700,8 +1704,8 @@ function message(){
   const it=items();
   if(!it.length) return "Olá! Vi o catálogo da TremD e quero saber mais.";
   const t=totals(it);
-  return "Olá! Vi o catálogo da TremD e quero:\n"+it.map(({f,n,u,sub,off})=>`• ${n}x ${label(f)} - ${u==null?"valor a combinar":n>1?`${brl(u)} cada = ${brl(sub)}`:brl(u)}${off?" (promoção)":""}${CHEG.has(f.id)?" [reserva, chegando]":""}${f.pede?"\n   "+f.pede:""}`).join("\n")
-    +`\n\nTotal: ${brl(t.total)}${t.comb?" + itens a combinar":""} (${qtd(it)})`+(t.off?`\nDescontos (quantidade): ${brl(t.off)}`:"")+(t.prog?`\n5% off no Pix (${t.rolos} rolos preto/branco): ${brl(t.prog)}`:"")+(t.pix5?`\n${t.pixPct}% off no Pix nos demais itens: ${brl(t.pix5)}`:"")+(t.brinde?`\nBrinde: 1 ${BRINDE.nome} (${BRINDE.rolos}+ rolos no Pix)`:"")
+  return "Olá! Vi o catálogo da TremD e quero:\n"+it.map(({f,n,u,sub,off})=>`• ${n}x ${label(f)} - ${u==null?combTxt(f):n>1?`${brl(u)} cada = ${brl(sub)}`:brl(u)}${off?" (promoção)":""}${CHEG.has(f.id)?" [reserva, chegando]":""}${f.pede?"\n   "+f.pede:""}`).join("\n")
+    +`\n\nTotal: ${t.comb&&!t.total?"a combinar":brl(t.total)+(t.comb?" + itens a combinar":"")} (${qtd(it)})`+(t.off?`\nDescontos (quantidade): ${brl(t.off)}`:"")+(t.prog?`\n5% off no Pix (${t.rolos} rolos preto/branco): ${brl(t.prog)}`:"")+(t.pix5?`\n${t.pixPct}% off no Pix nos demais itens: ${brl(t.pix5)}`:"")+(t.brinde?`\nBrinde: 1 ${BRINDE.nome} (${BRINDE.rolos}+ rolos no Pix)`:"")
     +`\nPagamento: ${pg==="pix"||!t.total?"Pix":payLink&&payLink.key===payKey()?`Cartão de crédito ${pg}x, link gerado no site (pedido ${payLink.ref}): ${payLink.url}\nRecebimento: ${rec==="retirar"?"vou retirar na TremD":"entrega em Montes Claros"}`:pgTxt(t.total)+". Pode mandar o link de pagamento?"}`;
 }
 // o desconto do Pix dos demais itens (PIXD) vale só sobre o que NÃO entrou nos 5% dos rolos preto/branco (não somam). Já sai no total do Pix.
@@ -1711,7 +1715,7 @@ function cond(t){ const px=totals(items("pix"),"pix"), nx=PIXD.find(([m])=>px.re
 function updateBar(){
   const it=items(), t=totals(it);
   $("sum").innerHTML = it.length
-    ? `${qtd(it)} · <span>${brl(t.total)}</span>${t.off+t.prog+t.pix5?` <em style="font-style:normal;color:#8fd19e;font-size:12px">(−${brl(t.off+t.prog+t.pix5)})</em>`:""}<small>${t.rolos?progBox(t,true):cond(t)}</small>${t.total?`<button type="button" class="sim" id="sim">💳 ou ${CARTAO.max}x de ${brl(cartao(cardBase(),CARTAO.max).par)} no cartão · <u>simular parcelas</u></button>`:""}`
+    ? `${qtd(it)} · <span>${t.comb&&!t.total?"a combinar":brl(t.total)+(t.comb?" + a combinar":"")}</span>${t.off+t.prog+t.pix5?` <em style="font-style:normal;color:#8fd19e;font-size:12px">(−${brl(t.off+t.prog+t.pix5)})</em>`:""}<small>${t.rolos?progBox(t,true):cond(t)}</small>${t.total?`<button type="button" class="sim" id="sim">💳 ou ${CARTAO.max}x de ${brl(cartao(cardBase(),CARTAO.max).par)} no cartão · <u>simular parcelas</u></button>`:""}`
     : `Nenhum item escolhido<small>Toque em Quero nos produtos que você quer</small>`;
   $("open-cart").hidden=!it.length;
   $("cart-n").hidden=!t.un; $("cart-n").textContent=t.un; $("cart-top").setAttribute("aria-label",t.un?`Abrir carrinho, ${t.un} ${t.un>1?"itens":"item"}`:"Abrir carrinho");
@@ -1726,14 +1730,14 @@ function renderCart(){
   const it=items(), t=totals(it);
   $("cart-list").innerHTML = it.length ? it.map(({f,n,u,sub,off})=>`<div class="cart-it">
       <div><div class="nm2">${label(f)}</div>
-        <div class="pr">${u==null?"Valor a combinar":`${brl(u)} / ${f.un||"un."}`}${off?` <span class="ok">promoção (era ${brl(f.preco)})</span>`:f.promo?` · ${f.parc}`:""}${CHEG.has(f.id)?" · reserva, chegando":""}${f.cat==="Fracionados"?" · peça única"+(/cerca de/.test(f.nome)?" · <b>peso aproximado, confirme antes de pagar</b>":""):""}${pbRolos(f,1)?' · <span class="ok">conta para os 5% no Pix</span>':""}</div>
+        <div class="pr">${u==null?combTxt(f).replace(/^./,c=>c.toUpperCase()):`${brl(u)} / ${f.un||"un."}`}${off?` <span class="ok">promoção (era ${brl(f.preco)})</span>`:f.promo?` · ${f.parc}`:""}${CHEG.has(f.id)?" · reserva, chegando":""}${f.cat==="Fracionados"?" · peça única"+(/cerca de/.test(f.nome)?" · <b>peso aproximado, confirme antes de pagar</b>":""):""}${pbRolos(f,1)?' · <span class="ok">conta para os 5% no Pix</span>':""}</div>
         ${f.pede?`<div class="mt">Na mensagem: ${f.pede}</div>`:""}</div>
-      <div class="lt">${u==null?"a combinar":brl(sub)}</div>
+      <div class="lt">${u==null?(CHEG.has(f.id)?"R$ ???":"a combinar"):brl(sub)}</div>
       <div class="row">${stepper(f)}<button class="cart-rm" type="button" data-rm="${f.id}">Excluir</button></div>
     </div>`).join("") : `<p class="cart-empty">Seu pedido está vazio.<br>Toque em <b>Quero</b> nos produtos.</p>`;
   $("cart-f").hidden=!it.length;
   renderPg(cardBase());
-  $("cart-tot").innerHTML = it.length ? `${progBox(t)}${t.off+t.prog+t.pix5?`<div class="ln"><span>Subtotal</span><span>${brl(t.total+t.off+t.prog+t.pix5)}</span></div>`:""}${t.off?`<div class="ln dsc"><span>Descontos (quantidade)</span><span>−${brl(t.off)}</span></div>`:""}${t.prog?`<div class="ln dsc"><span>5% off no Pix (${t.rolos} rolos preto/branco)</span><span>−${brl(t.prog)}</span></div>`:""}${t.pix5?`<div class="ln dsc"><span>${t.pixPct}% off no Pix nos demais itens</span><span>−${brl(t.pix5)}</span></div>`:""}${t.brinde?`<div class="ln dsc"><span>🎁 Brinde: ${BRINDE.nome}</span><span>grátis</span></div>`:""}<div class="ln tot"><span>Total (${qtd(it)})</span><span>${brl(t.total)}${t.comb?" + a combinar":""}</span></div><small>${cond(t)} O WhatsApp abre com o pedido pronto, é só tocar em enviar.</small>` : "";
+  $("cart-tot").innerHTML = it.length ? `${progBox(t)}${t.off+t.prog+t.pix5?`<div class="ln"><span>Subtotal</span><span>${brl(t.total+t.off+t.prog+t.pix5)}</span></div>`:""}${t.off?`<div class="ln dsc"><span>Descontos (quantidade)</span><span>−${brl(t.off)}</span></div>`:""}${t.prog?`<div class="ln dsc"><span>5% off no Pix (${t.rolos} rolos preto/branco)</span><span>−${brl(t.prog)}</span></div>`:""}${t.pix5?`<div class="ln dsc"><span>${t.pixPct}% off no Pix nos demais itens</span><span>−${brl(t.pix5)}</span></div>`:""}${t.brinde?`<div class="ln dsc"><span>🎁 Brinde: ${BRINDE.nome}</span><span>grátis</span></div>`:""}<div class="ln tot"><span>Total (${qtd(it)})</span><span>${t.comb&&!t.total?"a combinar":brl(t.total)+(t.comb?" + a combinar":"")}</span></div><small>${cond(t)} O WhatsApp abre com o pedido pronto, é só tocar em enviar.</small>` : "";
 }
 function renderPg(base){
   if(!base){ $("cc").hidden=true; return; } $("cc").hidden=false;

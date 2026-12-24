@@ -29,8 +29,8 @@ const arq = f => url(f).replace(SITE + "/", "");
 
 // outro nome da cor (APELIDO no index.html), para quem procura assim
 const tambem = f => D.APELIDO[f.id] ? ` Também procurado como ${D.APELIDO[f.id]}.` : "";
-// item que mudou de nome (ou está em OCULTO): o endereço antigo redireciona para a página atual, ou para a lista se não houver
-const ANTIGAS = { "pla-azul-claro-onyon-3d-fil-035.html": "FIL-035", "petg-branco-print-pulse-fil-072.html": "FIL-072" };
+// item que mudou de nome: o endereço antigo redireciona para a página atual
+const ANTIGAS = { "pla-azul-claro-onyon-3d-fil-035.html": "FIL-035" };
 
 function situacao(f) {
   if (D.ESG.has(f.id)) return { txt: "Esgotado", g: "out_of_stock", s: "https://schema.org/OutOfStock", cls: "esg" };
@@ -83,14 +83,15 @@ const cab = (titulo, desc, canon, img, ld) => `<!doctype html>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 <style>${CSS}</style></head><body>${topo}`;
 
-// Filamento sem preço (preco null, ex.: chegando com preço a definir) fica fora das páginas, do feed e do sitemap.
+// Filamento com preço ainda não definido (preco null) fica fora das páginas, do feed e do sitemap.
+// Chegando com o preço guardado (semPreco no index.html) tem página, mas sem valor, e fica fora do feed do Google, que exige preço.
 // nas listas de filamento: a mesma ordem por cor do site (disponíveis, chegando, esgotados)
 const st = f => D.ESG.has(f.id) ? 2 : D.CHEG.has(f.id) ? 1 : 0;
 const ordemLista = (a, b) => st(a) - st(b) || D.porCor(a, b);
-const fil = D.F.filter(f => f.cat === "Filamentos" && f.preco != null);
+const fil = D.F.filter(f => f.cat === "Filamentos" && (f.preco != null || f.semPreco));
 const ordem = (a, b) => D.ESG.has(a.id) - D.ESG.has(b.id) || a.tipo.localeCompare(b.tipo) || a.nome.localeCompare(b.nome, "pt-BR");
 const LOJA = { "@type": "Store", "name": "TremD Impressões 3D", "url": SITE + "/" };
-const itemLista = f => { const im = fotos(f.id)[0]; return `<li><a href="/${arq(f)}">${im ? `<img src="/${im}" alt="" loading="lazy">` : `<span class="sw" style="background:${f.hex};width:54px;height:54px;border-radius:8px"></span>`}<span><b>${esc(f.tipo)} ${esc(f.nome)}</b>${esc(f.marca)} · ${D.ESG.has(f.id) ? "Esgotado" : brl(f.preco) + " no Pix"}</span></a></li>`; };
+const itemLista = f => { const im = fotos(f.id)[0]; return `<li><a href="/${arq(f)}">${im ? `<img src="/${im}" alt="" loading="lazy">` : `<span class="sw" style="background:${f.hex};width:54px;height:54px;border-radius:8px"></span>`}<span><b>${esc(f.tipo)} ${esc(f.nome)}</b>${esc(f.marca)} · ${D.ESG.has(f.id) ? "Esgotado" : f.semPreco ? "Chegando" : brl(f.preco) + " no Pix"}</span></a></li>`; };
 
 fs.rmSync(path.join(RAIZ, "filamento"), { recursive: true, force: true });
 fs.mkdirSync(path.join(RAIZ, "filamento"));
@@ -99,13 +100,13 @@ for (const f of fil) {
   const st = situacao(f), ims = fotos(f.id), aca = D.LABEL[f.acab] || "";
   const nomeLongo = `Filamento ${f.tipo} ${f.nome} ${f.marca}${medida(f)}`;
   const titulo = `Filamento ${f.tipo} ${f.nome} ${f.marca} em Montes Claros | TremD`;
-  const c1 = D.cartao(f.preco, 1), c12 = D.cartao(f.preco, D.CARTAO.max);
-  const desc = `${nomeLongo} por ${brl(f.preco)} no Pix, ${st.g === "in_stock" ? "pronta entrega" : st.txt.toLowerCase()} em Montes Claros – MG (MOC). Entrega na cidade ou retirada. Cartão em até 12x.`;
+  const c1 = f.semPreco ? null : D.cartao(f.preco, 1), c12 = f.semPreco ? null : D.cartao(f.preco, D.CARTAO.max);
+  const desc = `${nomeLongo}${f.semPreco ? "" : ` por ${brl(f.preco)} no Pix`}, ${st.g === "in_stock" ? "pronta entrega" : st.txt.toLowerCase()} em Montes Claros – MG (MOC). Entrega na cidade ou retirada. Cartão em até 12x.`;
   const ld = { "@context": "https://schema.org", "@type": "Product", "name": nomeLongo, "sku": cod(f), "brand": { "@type": "Brand", "name": f.marca }, "color": f.nome, "material": f.tipo,
     "description": `${SOBRE[f.tipo] || ""} ${medida(f) ? "Rolo de 1 kg, diâmetro 1,75 mm" : "Rolo"}${aca ? ", acabamento " + aca.toLowerCase() : ""}.${tambem(f)}`.trim(),
     "image": ims.map(s => `${SITE}/${s}`), "url": url(f),
-    "offers": { "@type": "Offer", "price": f.preco.toFixed(2), "priceCurrency": "BRL", "availability": st.s, "itemCondition": "https://schema.org/NewCondition", "url": url(f), "seller": LOJA,
-      "areaServed": { "@type": "City", "name": "Montes Claros" } } };
+    ...(f.semPreco ? {} : { "offers": { "@type": "Offer", "price": f.preco.toFixed(2), "priceCurrency": "BRL", "availability": st.s, "itemCondition": "https://schema.org/NewCondition", "url": url(f), "seller": LOJA,
+      "areaServed": { "@type": "City", "name": "Montes Claros" } } }) };
   const msg = encodeURIComponent(`Olá! Tenho interesse no filamento ${f.tipo} ${f.nome} ${f.marca} (${cod(f)}) que vi no site.`);
   const outros = fil.filter(o => o.id !== f.id && o.tipo === f.tipo && !D.ESG.has(o.id)).slice(0, 8);
   const page = cab(titulo, desc, url(f), ims[0] ? `${SITE}/${ims[0]}` : "", ld) + `
@@ -118,8 +119,9 @@ for (const f of fil) {
     <span class="sit ${st.cls}">${esc(st.txt)}</span>
     <div class="box">
       ${D.baixou(f) && st.cls !== "esg" ? `<div class="baixou"><b>▼ Baixou de preço</b><s>era ${brl(D.baixou(f))}</s></div>` : ""}
-      <div class="preco"><small>R$</small>${num(f.preco)}<span class="pix">no Pix</span></div>
-      <div class="cred">💳 Crédito ${brl(c1.tot)} ou até ${c12.n}x de ${brl(c12.par)}</div>
+      ${f.semPreco ? `<div class="preco"><small>R$</small>???</div>
+      <div class="cred">Preço na chegada</div>` : `<div class="preco"><small>R$</small>${num(f.preco)}<span class="pix">no Pix</span></div>
+      <div class="cred">💳 Crédito ${brl(c1.tot)} ou até ${c12.n}x de ${brl(c12.par)}</div>`}
       ${st.cls === "esg" ? `<span class="btn off">Esgotado</span>` : st.cls === "cheg" ? "" : `<a class="btn buy" href="/?comprar=${f.id}">Comprar</a>`}
       <a class="btn wa" href="https://wa.me/5538999811981?text=${msg}" target="_blank" rel="noopener">${st.cls === "esg" ? "Avise quando chegar (WhatsApp)" : st.cls === "cheg" ? "Reservar pelo WhatsApp" : "Pedir pelo WhatsApp"}</a>
       <dl><dt>Material</dt><dd>${esc(f.tipo)}</dd><dt>Marca</dt><dd>${esc(f.marca)}</dd><dt>Cor</dt><dd><span class="sw" style="background:${f.hex}"></span>${esc(f.nome)}</dd>${aca ? `<dt>Acabamento</dt><dd>${esc(aca)}</dd>` : ""}${medida(f) ? "<dt>Peso</dt><dd>1 kg</dd><dt>Diâmetro</dt><dd>1,75 mm</dd>" : ""}<dt>Código</dt><dd>${cod(f)}</dd></dl>
@@ -156,7 +158,7 @@ ${tipos.map(t => `<section><h2>Filamento ${t} em Montes Claros</h2><ul class="li
 `);
 
 // feed do Google Merchant Center (só rolos cheios com foto; chegando/esgotado vão como out_of_stock)
-const itensFeed = fil.filter(f => fotos(f.id).length).sort(ordem);
+const itensFeed = fil.filter(f => !f.semPreco && fotos(f.id).length).sort(ordem);
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>
 <title>TremD Impressões 3D – filamentos</title><link>${SITE}/</link><description>Filamentos 3D a pronta entrega em Montes Claros – MG</description>
