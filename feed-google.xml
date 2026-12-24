@@ -171,8 +171,8 @@
 <g:product_type>Filamentos &gt; PETG</g:product_type></item>
 <item><g:id>FIL-078</g:id><g:title>Filamento PETG Rosa Digital Qualy 1,75 mm 1 kg</g:title>
 <g:description>O PETG é mais resistente e um pouco flexível, aguenta mais calor e umidade que o PLA e quase não empena. Bom para peças funcionais, suportes, utilidades e peças que ficam ao ar livre. Rolo de 1 kg, 1,75 mm, acabamento sólido. Pronta entrega em Montes Claros – MG.</g:description>
-<g:link>https://tremd3d.com.br/filamento/petg-rosa-digital-qualy-fil-078.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-078.jpg</g:image_link>
-<g:availability>out_of_stock</g:availability><g:price>85.00 BRL</g:price><g:condition>new</g:condition>
+<g:link>https://tremd3d.com.br/filamento/petg-rosa-digital-qualy-fil-078.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-078.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-078-real.jpg</g:additional_image_link>
+<g:availability>in_stock</g:availability><g:price>85.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Digital Qualy</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Rosa</g:color><g:material>PETG</g:material>
 <g:product_type>Filamentos &gt; PETG</g:product_type></item>
 <item><g:id>FIL-117</g:id><g:title>Filamento PETG Rosa Easy Print 1,75 mm 1 kg</g:title>
@@ -270,6 +270,12 @@
 <g:link>https://tremd3d.com.br/filamento/pla-amarelo-kilofi-fil-092.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-092.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-092-real.jpg</g:additional_image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-092-real2.jpg</g:additional_image_link>
 <g:availability>in_stock</g:availability><g:price>100.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Kilofi</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Amarelo</g:color><g:material>PLA</g:material>
+<g:product_type>Filamentos &gt; PLA</g:product_type></item>
+<item><g:id>FIL-077</g:id><g:title>Filamento PLA Amarelo Hyper Speed Digital Qualy 1,75 mm 1 kg</g:title>
+<g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento sólido. Pronta entrega em Montes Claros – MG.</g:description>
+<g:link>https://tremd3d.com.br/filamento/pla-amarelo-hyper-speed-digital-qualy-fil-077.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-077.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-077-real.jpg</g:additional_image_link>
+<g:availability>in_stock</g:availability><g:price>85.00 BRL</g:price><g:condition>new</g:condition>
+<g:brand>Digital Qualy</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Amarelo Hyper Speed</g:color><g:material>PLA</g:material>
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-073</g:id><g:title>Filamento PLA Azul XD3D 1,75 mm 1 kg</g:title>
 <g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento sólido. Pronta entrega em Montes Claros – MG.</g:description>
@@ -495,8 +501,8 @@
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-079</g:id><g:title>Filamento PLA Silk Laranja Hyper Speed Digital Qualy 1,75 mm 1 kg</g:title>
 <g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento silk. Pronta entrega em Montes Claros – MG.</g:description>
-<g:link>https://tremd3d.com.br/filamento/pla-silk-laranja-hyper-speed-digital-qualy-fil-079.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-079.jpg</g:image_link>
-<g:availability>out_of_stock</g:availability><g:price>95.00 BRL</g:price><g:condition>new</g:condition>
+<g:link>https://tremd3d.com.br/filamento/pla-silk-laranja-hyper-speed-digital-qualy-fil-079.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-079.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-079-real.jpg</g:additional_image_link>
+<g:availability>in_stock</g:availability><g:price>95.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Digital Qualy</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Silk Laranja Hyper Speed</g:color><g:material>PLA</g:material>
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-096</g:id><g:title>Filamento PLA Silk Prata Digital Qualy 1,75 mm 1 kg</g:title>
@@ -519,8 +525,8 @@
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-080</g:id><g:title>Filamento PLA Silk Vermelho Vivo Hyper Speed Digital Qualy 1,75 mm 1 kg</g:title>
 <g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento silk. Pronta entrega em Montes Claros – MG.</g:description>
-<g:link>https://tremd3d.com.br/filamento/pla-silk-vermelho-vivo-hyper-speed-digital-qualy-fil-080.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-080.jpg</g:image_link>
-<g:availability>out_of_stock</g:availability><g:price>95.00 BRL</g:price><g:condition>new</g:condition>
+<g:link>https://tremd3d.com.br/filamento/pla-silk-vermelho-vivo-hyper-speed-digital-qualy-fil-080.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-080.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-080-real.jpg</g:additional_image_link>
+<g:availability>in_stock</g:availability><g:price>95.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Digital Qualy</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Silk Vermelho Vivo Hyper Speed</g:color><g:material>PLA</g:material>
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-067</g:id><g:title>Filamento PLA Skin (Cor de Pele) Hyper Speed Masterprint 1,75 mm 1 kg</g:title>
@@ -531,8 +537,8 @@
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-076</g:id><g:title>Filamento PLA Transparente Digital Qualy 1,75 mm 1 kg</g:title>
 <g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento translúcido. Pronta entrega em Montes Claros – MG.</g:description>
-<g:link>https://tremd3d.com.br/filamento/pla-transparente-digital-qualy-fil-076.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-076.jpg</g:image_link>
-<g:availability>out_of_stock</g:availability><g:price>95.00 BRL</g:price><g:condition>new</g:condition>
+<g:link>https://tremd3d.com.br/filamento/pla-transparente-digital-qualy-fil-076.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-076.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-076-real.jpg</g:additional_image_link>
+<g:availability>in_stock</g:availability><g:price>95.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Digital Qualy</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Transparente</g:color><g:material>PLA</g:material>
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-042</g:id><g:title>Filamento PLA Tricolor Silk Ametista (Roxo), Safira (Azul) e Dourado Voolt 1,75 mm 1 kg</g:title>
