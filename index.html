@@ -1509,7 +1509,7 @@ KITS.forEach(k=>{ if(Object.entries(k.rolos).some(([id,n])=>ESG.has(id)||(id in 
 // kit esgotado e fracionado vendido não aparecem no site (Thiago, 23/12): somem da lista, da busca e da contagem, e voltam sozinhos se o estoque voltar. Não apague as linhas deles em P e KITS.
 [KITS,P,ALL].forEach(l=>{ for(let i=l.length-1;i>=0;i--) if((l[i].rolos||l[i].cat==="Fracionados")&&ESG.has(l[i].id)) l.splice(i,1); });
 // rolos cheios que o Thiago não vai repor (23/12): enquanto esgotados, não aparecem no site nem ganham página/feed. Voltou ao estoque (fora de ESG)? Reaparecem sozinhos. Os outros esgotados continuam no fim da lista.
-const NAO_REPOR = new Set(["FIL-006","FIL-019","FIL-021","FIL-022","FIL-027","FIL-033","FIL-036","FIL-037","FIL-038","FIL-040","FIL-041","FIL-043","FIL-044","FIL-045","FIL-046","FIL-049","FIL-051","FIL-062"]);
+const NAO_REPOR = new Set(["FIL-006","FIL-014","FIL-019","FIL-021","FIL-022","FIL-027","FIL-033","FIL-036","FIL-037","FIL-038","FIL-040","FIL-041","FIL-043","FIL-044","FIL-045","FIL-046","FIL-049","FIL-051","FIL-062"]);
 [F,ALL].forEach(l=>{ for(let i=l.length-1;i>=0;i--) if(NAO_REPOR.has(l[i].id)&&ESG.has(l[i].id)) l.splice(i,1); });
 // fracionados são peça única: aparecem como "Vendido" em vez de "Esgotado"
 const esgTxt = f => f.cat==="Fracionados" ? "Vendido" : "Esgotado";
