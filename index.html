@@ -621,6 +621,11 @@ header.nav .toolbar .search input { padding-top: 8px; padding-bottom: 8px; }
   header.nav .toolbar .estado { flex: 1 1 100%; min-width: 0; display: flex; overflow-x: auto; scrollbar-width: none; }
   header.nav .toolbar .estado button { flex: 1 0 auto; padding: 4px 5px; font-size: 12px; }
 }
+/* ordenar: por cor (padrão) ou menor preço (pedido do Thiago, 24/12) */
+.ordenar { flex: none; font: 600 13px var(--body); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 10px; cursor: pointer; }
+@media (min-width: 761px) { header.nav .toolbar .ordenar { margin-left: auto; } header.nav .toolbar .ordenar + .search { margin-left: 0; } }
+@media (max-width: 760px) { header.nav .toolbar .ordenar + .search { flex: 1 1 0; min-width: 0; } }
+@media (min-width: 761px) and (max-width: 1150px) { header.nav .toolbar .ordenar + .search { flex: 1 1 200px; } }
 main .vitrine.wrap { padding-block: 18px 6px; }
 /* celular: topo enxuto para chegar logo aos produtos (23/12) */
 @media (max-width: 760px) {
@@ -795,6 +800,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
   <div class="wrap toolbar">
     <div class="chips" role="group" aria-label="Filtrar por categoria" id="chips"></div>
     <div class="estado" role="group" aria-label="Mostrar por disponibilidade" id="estado"></div>
+    <select class="ordenar" id="ordenar" aria-label="Ordenar produtos"><option value="cor">Por cor</option><option value="preco">Menor preço</option></select>
     <label class="search"><input id="q" type="search" placeholder="Buscar cor, marca…" aria-label="Buscar produto, cor ou marca"></label>
   </div>
 </header>
@@ -1549,7 +1555,7 @@ const brl = v => "R$ " + num(v);
 ALL.forEach(f=>{ const fx=FAIXAS[f.id]; if(fx) f.parc=fx.map(([m,p])=>m>=50?`${m} por ${brl(Math.round(m*p*100)/100)}`:`${m}+ folhas: ${brl(p)} cada`).join(" · "); });
 
 // carrinho: {id: quantidade}, salvo no navegador do cliente
-let tipo="Todos", cart={}, estado="Todos";
+let tipo="Todos", cart={}, estado="Todos", ordem="cor";
 try { tipo = localStorage.getItem("tremd-tipo") || "Todos";
   const c=localStorage.getItem("tremd-cart");
   if (c) cart=JSON.parse(c)||{}; else JSON.parse(localStorage.getItem("tremd-pick")||"[]").forEach(id=>cart[id]=1);
@@ -1564,6 +1570,21 @@ function maxq(f){ if(f.rolos) return Math.min(99,...Object.entries(f.rolos).map(
 const CARTAO = { max: 12, fixa: 0.49, antecip: n => n===1 ? 1.25 : 1.70, taxa: n => n===1 ? 2.99 : n<=6 ? 3.49 : 3.99 };
 function cartao(base,n){ const ant=CARTAO.antecip(n)*(n+1)/2/100, liq=base/(1-ant);
   const tot=Math.ceil((liq+CARTAO.fixa)/(1-CARTAO.taxa(n)/100)*100)/100, par=Math.ceil(tot/n*100)/100; return {n,par,tot:Math.round(par*n*100)/100}; }
+// ordem por cor (Thiago, 24/12): famílias juntas em Rolos avulsos, Fracionados e Kits; dentro da família, do escuro para o claro e, no mesmo tom, o mais barato primeiro.
+// A família sai do nome (vale a 1ª linha que bater, por isso as de várias cores vêm antes); a ordem no site é a de FAMILIAS. Cor nova que não bater em nenhuma vai para o fim: acrescente a palavra aqui.
+const FAMILIAS = ["preto","branco","pretoebranco","verde","amarelo","azul","vermelho","rosa","roxo","laranja","cinza","marrom","madeira","bege","dourado","transparente","granito","multicor"];
+const FAMILIA_DE = [["pretoebranco",/branco.*\+.*preto/],["multicor",/rainbow|arco-iris|tricolor|duo color|duo silk/],["granito",/granito|marmore/],["madeira",/madeira|carvalho/],["transparente",/transparente/],
+  ["preto",/\bpretos?\b/],["branco",/\bbrancos?\b/],["verde",/\bverde\b/],["amarelo",/\bamarelo\b/],["azul",/\bazul\b/],["vermelho",/vermelho|vinho|bordo/],["rosa",/\brosa\b|magenta|pink/],["roxo",/roxo|lilas|lavanda/],
+  ["laranja",/laranja/],["cinza",/cinza|prata/],["marrom",/marrom|cafe|castanho/],["bege",/bege|skin|pele|marfim|nude/],["dourado",/dourado|bronze|cobre/]];
+// tom aproximado dos fracionados (não têm hex no cadastro); sem tom aqui, fica no meio da família
+const TOM = {"FRA-001":"#FFD200","FRA-004":"#F5E6A0","FRA-005":"#4B5320","FRA-009":"#FF8C00","FRA-013":"#6A2C91","FRA-014":"#F2D83B","FRA-015":"#FF69B4","FRA-016":"#FF7F00","FRA-018":"#9B4FE0","FRA-019":"#6A2C91","FRA-020":"#FFD700","FRA-021":"#1E8A62","FRA-024":"#5FE03A","FRA-027":"#6D071A","FRA-029":"#F5CBA7","FRA-030":"#F8F9F9","FRA-031":"#7B3F00","FRA-032":"#966F33","FRA-033":"#1F4FB4"};
+const TIPOS = ["PLA","PETG","ABS","TPU"];
+const ordemCor = f => { if(f.ordemCor) return f.ordemCor;
+  const nome=f.nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""), fam=(FAMILIA_DE.find(([,re])=>re.test(nome))||[])[0], i=FAMILIAS.indexOf(fam), t=TIPOS.indexOf(f.tipo);
+  const n=parseInt((f.hex||TOM[f.id]||"#808080").slice(1),16), luz=.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255);
+  // preto e branco são sempre o mesmo tom: ali vale só o preço
+  return f.ordemCor=[i<0?FAMILIAS.length:i, t<0?TIPOS.length:t, /^(preto|branco|pretoebranco)$/.test(fam)?0:Math.round(luz/6)]; };
+const porCor = (a,b) => { const x=ordemCor(a), y=ordemCor(b); return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]||a.preco-b.preco||a.nome.localeCompare(b.nome,"pt-BR"); };
 // Link de pagamento automático (servidor na Cloudflare, pasta worker/ do repositório). Vazio = desligado.
 // Impressora à venda: paga sozinha (fora do carrinho), em até 10x SEM juros. O Thiago absorve a taxa.
 // O servidor de pagamento lê esta linha: mantenha o formato. Vendeu? Troque preco por null.
@@ -1611,8 +1632,8 @@ function stage(f){
   const s=spoolStyle(f), cls=["spool",(f.acab==="translucido"||f.transl)?"transl":"",f.acab==="fluor"?"fluor":""].join(" ");
   return `<div class="stage draw"><span class="badge ${f.tipo.toLowerCase()}">${f.tipo}</span><div class="${cls}" style="--fill:${s.fill};--sheen:${s.sheen};--glow:${s.glow}" role="img" aria-label="Ilustração do rolo ${f.nome}"><div class="fil"></div><div class="hub"></div></div><span class="ilus">ilustração</span></div>`;
 }
-// rolos pretos e brancos aparecem primeiro nos filamentos (pedido do Thiago, 14/12)
-const pb = f => f.cat==="Filamentos" && /^(Preto|Branco)\b/.test(f.nome) ? 1 : 0;
+// filamento segue a ordem por cor (porCor); o resto do catálogo continua por tipo e preço
+const DE_COR = new Set(["Filamentos","Fracionados","Kits"]);
 // nome no trilho da esquerda (quando muda) e cores, na ordem de CATS
 const TRILHO={"Filamentos":"Rolos avulsos"}, CORES=["verde","preto","laranja","preto","laranja","preto","laranja","preto"];
 function render(){
@@ -1620,7 +1641,7 @@ function render(){
   renderEstado();
   const ek=ESTADOS.findIndex(e=>e[0]===estado)-1;
   const list=ALL.filter(f=>naCat(f) && (ek<0||st(f)===ek) && (!terms.length || (h=>terms.every(w=>h.includes(w)))(norm(`${f.nome} ${f.marca} ${LABEL[f.acab]||""} ${f.tipo} ${f.cat} ${f.desc||""} ${cod(f)}${SINON(f)}`))))
-    .sort((a,b)=>st(a)-st(b)||pb(b)-pb(a)||a.tipo.localeCompare(b.tipo)||a.preco-b.preco||a.nome.localeCompare(b.nome,"pt-BR"));
+    .sort((a,b)=>st(a)-st(b)||(ordem==="preco"?(a.preco??Infinity)-(b.preco??Infinity)||0:0)||(DE_COR.has(a.cat)&&DE_COR.has(b.cat)?porCor(a,b):0)||a.tipo.localeCompare(b.tipo)||a.preco-b.preco||a.nome.localeCompare(b.nome,"pt-BR"));
   const ccTxt=f=>{ if(f.preco==null||f.preco<20||ESG.has(f.id)||/sem juros/.test(f.parc||"")) return ""; const a=cartao(f.preco,1), b=cartao(f.preco,CARTAO.max);
     return `<span class="parc cred">💳 Crédito ${brl(a.tot)}<br>ou até <b>${b.n}x de ${brl(b.par)}</b></span>`; };
   const card=f=>`<article class="card${picked.has(f.id)?" sel":""}${ESG.has(f.id)?" esg":""}" data-id="${f.id}">
@@ -1640,7 +1661,7 @@ function render(){
   const bloco=(c,it,cor)=>`<section class="faixa"><div class="trilho ${cor}"><h2>${TRILHO[c]||c}</h2></div><div class="grid">${it.map(card).join("")}</div></section>`;
   const fila=(l,esg)=>CATS.map(([c],i)=>{ const it=l.filter(f=>f.cat===c); return (it.length?bloco(c,it,esg?"cinza":CORES[i%CORES.length]):"")+(!esg&&c==="Serviços"&&!terms.length&&list.some(f=>f.cat===c)?PORTF:""); }).join("");
   const vivos=list.filter(f=>st(f)<2), esgs=list.filter(f=>st(f)===2), cat=CATS.find(([c])=>c===tipo);
-  grid.innerHTML=!list.length?"":`<p class="hint">${cat?cat[1]+" ":""}Toque em <b>Quero</b> para montar seu pedido.</p>${tipo==="Fracionados"&&!terms.length?CARR:""}${fila(vivos)}${esgs.length?`${vivos.length?'<p class="fim-esg">Esgotados e vendidos</p>':""}${fila(esgs,true)}`:""}`;
+  grid.innerHTML=!list.length?"":`<p class="hint">${cat?cat[1]+" ":""}Toque em <b>Quero</b> para montar seu pedido.</p>${ordem==="preco"&&vivos.some(f=>f.cat==="Fracionados")?`<p class="hint"><b>Fracionados:</b> o preço é do rolo inteiro, que tem menos de 1 kg. Compare o peso no nome, porque o menor preço nem sempre é o mais barato por quilo.</p>`:""}${tipo==="Fracionados"&&!terms.length?CARR:""}${fila(vivos)}${esgs.length?`${vivos.length?'<p class="fim-esg">Esgotados e vendidos</p>':""}${fila(esgs,true)}`:""}`;
   empty.hidden=list.length>0;
   if(!list.length) empty.textContent=terms.length?"Nenhum produto com esse nome. Tenta outra cor ou me chama no WhatsApp.":`Nenhum item ${estado==="Chegando"?"chegando":estado==="Esgotados"?"esgotado":"disponível"} nesta categoria. Toque em Todos para ver tudo.`;
 }
@@ -1762,6 +1783,8 @@ $("cart-bg").addEventListener("click",e=>{ if(e.target===e.currentTarget) return
   const r=e.target.closest("[data-rm]"); if(r){ setQ(r.dataset.rm,0); if(!Object.keys(cart).length) closeCart(); } });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("cart-bg").hidden) closeCart(); });
 $("clear").addEventListener("click",()=>{ cart={}; refresh(); closeCart(); });
+$("ordenar").value="cor";
+$("ordenar").addEventListener("change",e=>{ ordem=e.target.value; render(); toGrid(); });
 $("estado").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; estado=b.dataset.e; render(); toGrid(); });
 chips.addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return; tipo=b.dataset.t; try{localStorage.setItem("tremd-tipo",tipo)}catch(e){} renderChips(); render(); toGrid(); });
 grid.addEventListener("click",e=>{ const q=e.target.closest(".qty button"); if(q){ const id=q.closest(".qty").dataset.id; setQ(id,(cart[id]||0)+ +q.dataset.d); return; }
