@@ -331,12 +331,6 @@
 <g:availability>in_stock</g:availability><g:price>120.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Masterprint</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Café</g:color><g:material>PLA</g:material>
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
-<item><g:id>FIL-091</g:id><g:title>Filamento PLA Cinza Médio-Claro Kilofi 1,75 mm 1 kg</g:title>
-<g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento sólido. Pronta entrega em Montes Claros – MG.</g:description>
-<g:link>https://tremd3d.com.br/filamento/pla-cinza-medio-claro-kilofi-fil-091.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-091.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-091-real.jpg</g:additional_image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-091-real2.jpg</g:additional_image_link>
-<g:availability>in_stock</g:availability><g:price>90.00 BRL</g:price><g:condition>new</g:condition>
-<g:brand>Kilofi</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Cinza Médio-Claro</g:color><g:material>PLA</g:material>
-<g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-074</g:id><g:title>Filamento PLA Dourado Hyper Speed Digital Qualy 1,75 mm 1 kg</g:title>
 <g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento metálico. Pronta entrega em Montes Claros – MG.</g:description>
 <g:link>https://tremd3d.com.br/filamento/pla-dourado-hyper-speed-digital-qualy-fil-074.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-074.jpg</g:image_link>
@@ -595,6 +589,12 @@
 <g:availability>out_of_stock</g:availability><g:price>95.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Masterprint</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Marrom</g:color><g:material>PETG</g:material>
 <g:product_type>Filamentos &gt; PETG</g:product_type></item>
+<item><g:id>FIL-091</g:id><g:title>Filamento PLA Cinza Médio-Claro Kilofi 1,75 mm 1 kg</g:title>
+<g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento sólido. Pronta entrega em Montes Claros – MG.</g:description>
+<g:link>https://tremd3d.com.br/filamento/pla-cinza-medio-claro-kilofi-fil-091.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-091.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-091-real.jpg</g:additional_image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-091-real2.jpg</g:additional_image_link>
+<g:availability>out_of_stock</g:availability><g:price>90.00 BRL</g:price><g:condition>new</g:condition>
+<g:brand>Kilofi</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Cinza Médio-Claro</g:color><g:material>PLA</g:material>
+<g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-034</g:id><g:title>Filamento PLA Madeira Hyper Speed Masterprint 1,75 mm 1 kg</g:title>
 <g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento madeira. Pronta entrega em Montes Claros – MG.</g:description>
 <g:link>https://tremd3d.com.br/filamento/pla-madeira-hyper-speed-masterprint-fil-034.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-034.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-034-real.jpg</g:additional_image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-034-real2.jpg</g:additional_image_link>
