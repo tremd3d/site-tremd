@@ -8,10 +8,11 @@ const ler = (h, n) => JSON.parse(h.match(new RegExp(`const ${n} = (?:new Set\\()
 const est0 = ler(html, "ESTOQUE"), peso0 = ler(html, "PESO");
 const kits = lerKits(html);
 ok(Object.keys(kits).length >= 10, "kits lidos " + Object.keys(kits).length);
-// rolo comum + kit + fracionado em uso
+// rolo comum + kit + fracionado
 const rolo = Object.keys(est0).find(id => est0[id] >= 3 && !Object.values(kits).some(k => id in k));
 const [kit, comp] = Object.entries(kits).find(([, k]) => Object.keys(k).length === 1 && est0[Object.keys(k)[0]] >= 2);
-const rid = Object.keys(comp)[0], fra = peso0[0];
+const rid = Object.keys(comp)[0], 
+  fra = peso0[0] ?? [...html.matchAll(/^  \["(FRA-\d+)"/gm)].map(m => m[1]).find(id => !ler(html, "ESG").includes(id)); // sem nenhum "Consultar peso", usa um fracionado à venda
 const { html: h2, mudancas } = baixarEstoque(html, [{ id: rolo, q: 2 }, { id: kit, q: 1 }, { id: fra, q: 1 }]);
 const est = ler(h2, "ESTOQUE"), esg = ler(h2, "ESG"), peso = ler(h2, "PESO");
 ok(est[rolo] === est0[rolo] - 2, `rolo ${rolo} ${est0[rolo]}→${est[rolo]}`);
