@@ -517,12 +517,6 @@
 <g:availability>out_of_stock</g:availability><g:price>100.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Digital Qualy</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Silk Verde Escuro</g:color><g:material>PLA</g:material>
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
-<item><g:id>FIL-094</g:id><g:title>Filamento PLA Silk Vermelho Vivo Digital Qualy 1,75 mm 1 kg</g:title>
-<g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento silk. Pronta entrega em Montes Claros – MG.</g:description>
-<g:link>https://tremd3d.com.br/filamento/pla-silk-vermelho-vivo-digital-qualy-fil-094.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-080.jpg</g:image_link>
-<g:availability>out_of_stock</g:availability><g:price>105.00 BRL</g:price><g:condition>new</g:condition>
-<g:brand>Digital Qualy</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Silk Vermelho Vivo</g:color><g:material>PLA</g:material>
-<g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-080</g:id><g:title>Filamento PLA Silk Vermelho Vivo Hyper Speed Digital Qualy 1,75 mm 1 kg</g:title>
 <g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento silk. Pronta entrega em Montes Claros – MG.</g:description>
 <g:link>https://tremd3d.com.br/filamento/pla-silk-vermelho-vivo-hyper-speed-digital-qualy-fil-080.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-080.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-080-real.jpg</g:additional_image_link>
@@ -570,6 +564,12 @@
 <g:link>https://tremd3d.com.br/filamento/pla-verde-militar-premium-f3d-fil-026.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-026.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-026-real.jpg</g:additional_image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-026-real2.jpg</g:additional_image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-026-real3.jpg</g:additional_image_link>
 <g:availability>in_stock</g:availability><g:price>140.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>F3D</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Verde Militar Premium</g:color><g:material>PLA</g:material>
+<g:product_type>Filamentos &gt; PLA</g:product_type></item>
+<item><g:id>FIL-094</g:id><g:title>Filamento PLA Vermelho Vivo Digital Qualy 1,75 mm 1 kg</g:title>
+<g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento sólido. Pronta entrega em Montes Claros – MG.</g:description>
+<g:link>https://tremd3d.com.br/filamento/pla-vermelho-vivo-digital-qualy-fil-094.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-094.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-094-real.jpg</g:additional_image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-094-real2.jpg</g:additional_image_link>
+<g:availability>in_stock</g:availability><g:price>100.00 BRL</g:price><g:condition>new</g:condition>
+<g:brand>Digital Qualy</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Vermelho Vivo</g:color><g:material>PLA</g:material>
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-053</g:id><g:title>Filamento TPU Preto Flexível Masterprint</g:title>
 <g:description>O TPU é um filamento flexível, parecido com borracha: bom para capinhas, pés de apoio, vedações e peças que precisam dobrar sem quebrar. Rolo, acabamento sólido. Pronta entrega em Montes Claros – MG.</g:description>
