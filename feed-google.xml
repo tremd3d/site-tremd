@@ -189,8 +189,8 @@
 <g:product_type>Filamentos &gt; PETG</g:product_type></item>
 <item><g:id>FIL-090</g:id><g:title>Filamento PETG Rosa Chiclete Masterprint 1,75 mm 1 kg</g:title>
 <g:description>O PETG é mais resistente e um pouco flexível, aguenta mais calor e umidade que o PLA e quase não empena. Bom para peças funcionais, suportes, utilidades e peças que ficam ao ar livre. Rolo de 1 kg, 1,75 mm, acabamento sólido. Pronta entrega em Montes Claros – MG.</g:description>
-<g:link>https://tremd3d.com.br/filamento/petg-rosa-chiclete-masterprint-fil-090.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-090.jpg</g:image_link>
-<g:availability>out_of_stock</g:availability><g:price>85.00 BRL</g:price><g:condition>new</g:condition>
+<g:link>https://tremd3d.com.br/filamento/petg-rosa-chiclete-masterprint-fil-090.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-090.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-090-real.jpg</g:additional_image_link>
+<g:availability>in_stock</g:availability><g:price>85.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Masterprint</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Rosa Chiclete</g:color><g:material>PETG</g:material>
 <g:product_type>Filamentos &gt; PETG</g:product_type></item>
 <item><g:id>FIL-141</g:id><g:title>Filamento PETG Rosa Translúcido Print Pulse 1,75 mm 1 kg</g:title>
@@ -331,6 +331,12 @@
 <g:availability>in_stock</g:availability><g:price>100.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Creality</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Branco Fosco Soleyin Ultra</g:color><g:material>PLA</g:material>
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
+<item><g:id>FIL-066</g:id><g:title>Filamento PLA Branco Off White Velvet (aveludado) Voolt 1,75 mm 1 kg</g:title>
+<g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento fosco. Pronta entrega em Montes Claros – MG.</g:description>
+<g:link>https://tremd3d.com.br/filamento/pla-branco-off-white-velvet-aveludado-voolt-fil-066.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-066.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-066-real.jpg</g:additional_image_link>
+<g:availability>in_stock</g:availability><g:price>95.00 BRL</g:price><g:condition>new</g:condition>
+<g:brand>Voolt</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Branco Off White Velvet (aveludado)</g:color><g:material>PLA</g:material>
+<g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-024</g:id><g:title>Filamento PLA Bronze Silk Masterprint 1,75 mm 1 kg</g:title>
 <g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento silk. Pronta entrega em Montes Claros – MG.</g:description>
 <g:link>https://tremd3d.com.br/filamento/pla-bronze-silk-masterprint-fil-024.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-024.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-024-real.jpg</g:additional_image_link>
@@ -357,8 +363,8 @@
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-084</g:id><g:title>Filamento PLA Duo Color Silk Azul Shadow e Preto Importado 1,75 mm 1 kg</g:title>
 <g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento silk multicor. Pronta entrega em Montes Claros – MG.</g:description>
-<g:link>https://tremd3d.com.br/filamento/pla-duo-color-silk-azul-shadow-e-preto-importado-fil-084.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-084.jpg</g:image_link>
-<g:availability>out_of_stock</g:availability><g:price>110.00 BRL</g:price><g:condition>new</g:condition>
+<g:link>https://tremd3d.com.br/filamento/pla-duo-color-silk-azul-shadow-e-preto-importado-fil-084.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-084.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-084-real.jpg</g:additional_image_link>
+<g:availability>in_stock</g:availability><g:price>110.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Importado</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Duo Color Silk Azul Shadow e Preto</g:color><g:material>PLA</g:material>
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-088</g:id><g:title>Filamento PLA Duo Color Silk Dourado e Preto Importado 1,75 mm 1 kg</g:title>
