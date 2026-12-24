@@ -143,7 +143,6 @@ main .wrap { padding-block: 24px 140px; }
 .carr-g figcaption b { display: block; font-size: 14px; }
 .parc { display: block; font: 600 12px var(--body); color: var(--muted); }
 .price.pixp { color: #128a4a; }
-.gr { color: var(--ink); } .tudo { border: 0; background: none; padding: 2px 0; font: 700 12px var(--body); color: #1565c0; text-decoration: underline; cursor: pointer; }
 .no-pix { font: 800 13px var(--body); color: #128a4a; margin-left: 4px; }
 .baixou { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: auto; }
 .baixou + .foot { margin-top: 0; }
@@ -1376,22 +1375,22 @@ const P = [
     "<b>Correção do arquivo:</b> peças que falham, descolam, empenam ou não encaixam",
     "<b>Você recebe</b> o projeto configurado ou a peça já impressa, como preferir"]}],
   ["SRV-004","Serviços","Projeto","TremD","Criação de projetos e maquetes","Criamos o projeto 3D do zero a partir da sua ideia, foto ou medida: maquetes, peças de reposição, protótipos, suportes, brindes e o que você precisar.",null,"projeto",{pede:"Minha ideia: ______"}],
-  ["FRA-001","Fracionados","PLA","Masterprint","Hyper Speed Amarelo","",null,"rolo",{g100:10,g:450}],
+  ["FRA-001","Fracionados","PLA","Masterprint","Hyper Speed Amarelo · cerca de 450 g","<b>Rolo aberto, cerca de 450 g de filamento.</b> Vendido inteiro, pelo valor fechado. Passa na secadora e vai embalado a vácuo com sílica.",55,"rolo"],
   ["FRA-002","Fracionados","PLA","Masterprint","Hyper Speed Silk Branco · 463 g","<b>Rolo aberto, peso conferido na balança:</b> 637 g no total, menos 174 g de tara (carretel 148 g + plástico e sílica 26 g) = <b>463 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",50,"rolo"],
   ["FRA-003","Fracionados","PLA","Masterprint","Hyper Speed Orange (Laranja) · 154 g","<b>Rolo aberto, peso conferido na balança:</b> 328 g no total, menos 174 g de tara (carretel 148 g + plástico e sílica 26 g) = <b>154 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",15,"rolo"],
-  ["FRA-005","Fracionados","PLA","F3D","Premium Verde Militar","",null,"rolo",{g100:13,g:200}],
+  ["FRA-005","Fracionados","PLA","F3D","Premium Verde Militar · cerca de 200 g","<b>Rolo aberto, cerca de 200 g de filamento.</b> Vendido inteiro, pelo valor fechado. Passa na secadora e vai embalado a vácuo com sílica.",30,"rolo"],
   ["FRA-006","Fracionados","PLA","Cofape","Vermelho","<b>Rolo aberto e em uso aqui na TremD.</b> Como o peso muda a cada impressão, chama no WhatsApp antes: a gente pesa na hora, desconta a tara e passa o valor proporcional ao filamento que sobrou. Passa na secadora e vai embalado a vácuo com sílica.",null,"rolo",{pede:"Quero saber o peso atual deste rolo"}],
   ["FRA-007","Fracionados","PLA","Cofape","Azul Royal · 336 g","<b>Rolo aberto, peso conferido na balança:</b> 552 g no total, menos 216 g de tara (carretel Cofape 190 g + plástico e sílica 26 g) = <b>336 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",30,"rolo"],
   ["FRA-008","Fracionados","PLA","Masterprint","Hyper Speed Verde Bambu · 206 g","<b>Rolo aberto, peso conferido na balança:</b> 380 g no total, menos 174 g de tara (carretel 148 g + plástico e sílica 26 g) = <b>206 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",20,"rolo"],
   ["FRA-010","Fracionados","PLA","Masterprint","Prata · 464 g","<b>Rolo aberto, peso conferido na balança:</b> 638 g no total, menos 174 g de tara (carretel 148 g + plástico e sílica 26 g) = <b>464 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",50,"rolo"],
   ["FRA-012","Fracionados","PLA","Masterprint","Hyper Speed Rosa · 342 g","<b>Rolo aberto, peso conferido na balança:</b> 516 g no total, menos 174 g de tara (carretel 148 g + plástico e sílica 26 g) = <b>342 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",35,"rolo"],
-  ["FRA-013","Fracionados","PLA","Masterprint","Hyper Speed Roxo","",null,"rolo",{g100:10,g:400}],
+  ["FRA-013","Fracionados","PLA","Masterprint","Hyper Speed Roxo · cerca de 400 g","<b>Rolo aberto, cerca de 400 g de filamento.</b> Vendido inteiro, pelo valor fechado. Passa na secadora e vai embalado a vácuo com sílica.",50,"rolo"],
   ["FRA-017","Fracionados","PETG","Masterprint","Vermelho · 826 g","<b>Rolo aberto, peso conferido na balança:</b> 1.000 g no total, menos 174 g de tara (carretel 148 g + plástico e sílica 26 g) = <b>826 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",70,"rolo"],
   ["FRA-019","Fracionados","PETG","Importado","Roxo · 775 g","<b>Rolo aberto, peso conferido na balança:</b> 925 g no total, menos 150 g de tara (carretel 124 g + plástico e sílica 26 g) = <b>775 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",70,"rolo"],
   ["FRA-021","Fracionados","PETG","Masterprint","Verde · 595 g","<b>Rolo aberto, peso conferido na balança:</b> 769 g no total, menos 174 g de tara (carretel 148 g + plástico e sílica 26 g) = <b>595 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",50,"rolo"],
   ["FRA-022","Fracionados","PETG","Masterprint","Bronze · 351 g","<b>Rolo aberto, peso conferido na balança:</b> 525 g no total, menos 174 g de tara (carretel 148 g + plástico e sílica 26 g) = <b>351 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",30,"rolo"],
-  ["FRA-004","Fracionados","PLA","Masterprint","Hyper Speed Ice Cream (Amarelo Claro)","",null,"rolo",{g100:10,g:850}],
-  ["FRA-009","Fracionados","PLA","Masterprint","Silk Rainbow (Arco-íris)","",null,"rolo",{g100:11,g:900}],
+  ["FRA-004","Fracionados","PLA","Masterprint","Hyper Speed Ice Cream (Amarelo Claro) · cerca de 850 g","<b>Rolo aberto, cerca de 850 g de filamento.</b> Vendido inteiro, pelo valor fechado. Passa na secadora e vai embalado a vácuo com sílica.",90,"rolo"],
+  ["FRA-009","Fracionados","PLA","Masterprint","Silk Rainbow (Arco-íris) · cerca de 900 g","<b>Rolo aberto, cerca de 900 g de filamento.</b> Vendido inteiro, pelo valor fechado. Passa na secadora e vai embalado a vácuo com sílica.",100,"rolo"],
   ["FRA-011","Fracionados","PLA","Importado","Silk Cobre · 972 g","<b>Rolo aberto, peso conferido na balança:</b> 1.146 g no total. menos 174 g de tara (carretel 148 g + plástico e sílica 26 g) = <b>972 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",110,"rolo"],
   ["FRA-014","Fracionados","PETG","Masterprint","Translúcido Amarelo · 896 g","<b>Rolo aberto, peso conferido na balança:</b> 1.070 g no total. menos 174 g de tara (carretel 148 g + plástico e sílica 26 g) = <b>896 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",80,"rolo"],
   ["FRA-015","Fracionados","PETG","Masterprint","Luminous Rainbow (Arco-íris) · 800 g","<b>Rolo aberto, peso conferido na balança:</b> 974 g no total. menos 174 g de tara (carretel 148 g + plástico e sílica 26 g) = <b>800 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",70,"rolo"],
@@ -1401,15 +1400,15 @@ const P = [
   ["FRA-023","Fracionados","PLA","Voolt","V-Silk Dourado · 826 g","<b>Rolo aberto, peso conferido na balança:</b> 946 g no total, menos 120 g do carretel = <b>826 g de filamento</b>. Passa na secadora e vai embalado a vácuo com sílica.",110,"rolo"],
   ["FRA-025","Fracionados","PETG","Masterprint","Preto","<b>Rolo aberto e em uso aqui na TremD.</b> Como o peso muda a cada impressão, chama no WhatsApp antes: a gente pesa na hora, desconta a tara e passa o valor proporcional ao filamento que sobrou. Passa na secadora e vai embalado a vácuo com sílica.",null,"rolo",{pede:"Quero saber o peso atual deste rolo"}],
   ["FRA-026","Fracionados","PETG","Masterprint","Marrom","<b>Rolo aberto e em uso aqui na TremD.</b> Como o peso muda a cada impressão, chama no WhatsApp antes: a gente pesa na hora, desconta a tara e passa o valor proporcional ao filamento que sobrou. Passa na secadora e vai embalado a vácuo com sílica.",null,"rolo",{pede:"Quero saber o peso atual deste rolo"}],
-  ["FRA-027","Fracionados","PLA","Multfila","Bordô Matte (Vinho)","",null,"rolo",{g100:14,g:950}],
+  ["FRA-027","Fracionados","PLA","Multfila","Bordô Matte (Vinho) · cerca de 950 g","<b>Rolo aberto, cerca de 950 g de filamento.</b> Vendido inteiro, pelo valor fechado. Passa na secadora e vai embalado a vácuo com sílica.",135,"rolo"],
   ["FRA-028","Fracionados","PLA","F3D","Neon Verde Limão","<b>Rolo aberto e em uso aqui na TremD.</b> Como o peso muda a cada impressão, chama no WhatsApp antes: a gente pesa na hora, desconta a tara e passa o valor proporcional ao filamento que sobrou. Passa na secadora e vai embalado a vácuo com sílica.",null,"rolo",{pede:"Quero saber o peso atual deste rolo"}],
   ["FRA-029","Fracionados","PETG","Masterprint","Bege Pele (Skin)","<b>Rolo aberto e em uso aqui na TremD.</b> Como o peso muda a cada impressão, chama no WhatsApp antes: a gente pesa na hora, desconta a tara e passa o valor proporcional ao filamento que sobrou. Passa na secadora e vai embalado a vácuo com sílica.",null,"rolo",{pede:"Quero saber o peso atual deste rolo"}],
   ["FRA-030","Fracionados","PETG","Masterprint","Branco Outdoor","<b>Rolo aberto e em uso aqui na TremD.</b> Como o peso muda a cada impressão, chama no WhatsApp antes: a gente pesa na hora, desconta a tara e passa o valor proporcional ao filamento que sobrou. Passa na secadora e vai embalado a vácuo com sílica.",null,"rolo",{pede:"Quero saber o peso atual deste rolo"}],
-  ["FRA-031","Fracionados","PLA","Prisma","Marrom","",null,"rolo",{g100:13,g:750}],
-  ["FRA-032","Fracionados","PLA","Masterprint","Madeira Hyper Speed","",null,"rolo",{g100:12,g:700}],
-  ["FRA-024","Fracionados","PLA","PolyFlow","HS Verde Neon","",null,"rolo",{g100:14,g:750}],
-  ["FRA-033","Fracionados","PLA","Masterprint","Hyper Speed Azul","",null,"rolo",{g100:10,g:850}],
-  ["FRA-034","Fracionados","PLA","Kilofi","Branco","",null,"rolo",{g100:10,g:650}],
+  ["FRA-031","Fracionados","PLA","Prisma","Marrom · cerca de 750 g","<b>Rolo aberto, cerca de 750 g de filamento.</b> Vendido inteiro, pelo valor fechado. Passa na secadora e vai embalado a vácuo com sílica.",110,"rolo"],
+  ["FRA-032","Fracionados","PLA","Masterprint","Madeira Hyper Speed · cerca de 700 g","<b>Rolo aberto, cerca de 700 g de filamento.</b> Vendido inteiro, pelo valor fechado. Passa na secadora e vai embalado a vácuo com sílica.",95,"rolo"],
+  ["FRA-024","Fracionados","PLA","PolyFlow","HS Verde Neon · cerca de 750 g","<b>Rolo aberto, cerca de 750 g de filamento.</b> Vendido inteiro, pelo valor fechado. Passa na secadora e vai embalado a vácuo com sílica.",115,"rolo"],
+  ["FRA-033","Fracionados","PLA","Masterprint","Hyper Speed Azul · cerca de 850 g","<b>Rolo aberto, cerca de 850 g de filamento.</b> Vendido inteiro, pelo valor fechado. Passa na secadora e vai embalado a vácuo com sílica.",90,"rolo"],
+  ["FRA-034","Fracionados","PLA","Kilofi","Branco · cerca de 650 g","<b>Rolo aberto, cerca de 650 g de filamento.</b> Vendido inteiro, pelo valor fechado. Passa na secadora e vai embalado a vácuo com sílica.",75,"rolo"],
   ["PIN-001","Tintas e pintura","Tinta acrílica","60 ml","Tinta acrílica 60 ml (cores variadas)","Tinta acrílica de secagem rápida para pintar peças impressas em 3D (PLA, PETG), madeira, gesso e artesanato. Boa cobertura, mistura bem entre as cores. Frasco de 60 ml. <b>Preço por frasco:</b> fale a cor que você quer.",7,"frasco",{pede:"Cor(es): ______"}],
   ["PIN-002","Tintas e pintura","Tinta acrílica","Acrilex","Tinta acrílica fosca Acrilex 37 ml","Tinta acrílica <b>fosca</b> Acrilex, acabamento sem brilho, ideal para miniaturas, action figures e peças 3D. Seca rápido e pode ser diluída em água. Frasco de 37 ml. <b>Preço por frasco:</b> fale a cor que você quer.",9,"frasco",{pede:"Cor(es): ______"}],
   ["PIN-003","Tintas e pintura","Tinta acrílica","Acrilex","Tinta acrílica fosca Acrilex 60 ml","Tinta acrílica <b>fosca</b> Acrilex em frasco maior, de 60 ml, para pintar peças 3D maiores e fazer bases. Seca rápido e pode ser diluída em água. <b>Preço por frasco:</b> fale a cor que você quer.",14,"frasco",{pede:"Cor(es): ______"}],
@@ -1463,14 +1462,6 @@ const KITS = [
   ["KIT-015","PLA","Kilofi + Aven Tech","Kit 1 Branco + 1 Preto PLA+","#FFFFFF","solido",190,{"FIL-057":1,"FIL-064":1}],
 ].map(([id,tipo,marca,nome,hex,acab,preco,rolos])=>({id,cat:"Kits",un:"kit",tipo,marca,nome,hex,acab,preco,rolos,pix:Math.floor(preco*(1-PB.pct/100))}));
 const ALL = F.concat(P).concat(KITS);
-// fracionado vendido por peso: g = gramas que sobram (para baixo, de 50 em 50), g100 = preço por 100 g.
-// O cliente escolhe de GR.passo em GR.passo, a partir de GR.min, sem deixar sobra menor que GR.sobra (ou leva tudo).
-const GR = { passo: 50, min: 200, sobra: 100 };
-const kg = n => n.toLocaleString("pt-BR") + " g";
-ALL.forEach(f=>{ if(!f.g) return; f.nome+=` · cerca de ${kg(f.g)}`;
-  f.desc=`<b>Rolo aberto, cerca de ${kg(f.g)} de filamento.</b> ${f.g-GR.sobra>=GR.min?`Leve a partir de ${kg(GR.min)}, de 50 em 50 g, ou o rolo todo.`:"Vendido inteiro."} Passa na secadora e vai embalado a vácuo com sílica.`; });
-const grOk=(f,n)=>n===f.g||(n>=GR.min&&f.g-n>=GR.sobra&&n%GR.passo===0);
-const grAnda=(f,n,d)=>{ if(!n) return grOk(f,GR.min)?GR.min:f.g; do n+=d*GR.passo; while(n>0&&n<f.g&&!grOk(f,n)); return n<GR.min&&n<f.g?0:Math.min(n,f.g); };
 // rolos que contam: os que estão em algum kit + qualquer PLA/PETG chamado só "Preto" ou "Branco"
 const PB_IDS = new Set(KITS.flatMap(k=>Object.keys(k.rolos)));
 const pbOk = f => f.cat==="Filamentos" && (f.tipo==="PLA"||f.tipo==="PETG") && (PB_IDS.has(f.id) || /^(Preto|Branco)$/.test(f.nome));
@@ -1479,7 +1470,7 @@ const CARR = `<details class="carr"><summary>Peso dos carretéis (tara)</summary
 // portfólio: fotos de trabalhos já feitos
 const PORT = [["img/PORT-4.jpg","Brinquedos educativos"],["img/PORT-5.jpg","Chaveiro com nome"],["img/PORT-6.jpg","Porta-óculos"],["img/PORT-7.jpg","Lembrancinhas"],["img/PORT-3.jpg","Suporte de caneta"],["img/PORT-1.jpg","Caixa mágica"],["img/PORT-2.jpg","Letreiro com logo"]];
 const PORTF = `<h3 class="sec2">Portfólio</h3><p class="hint">Alguns trabalhos feitos aqui (mais no <a href="https://www.instagram.com/tremd_impressoes3d/" target="_blank" rel="noopener">@tremd_impressoes3d</a>). Quer uma peça sob medida? Me chama no WhatsApp para um orçamento.</p><div class="port">${PORT.map(([src,t])=>`<figure><img src="${src}" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join("")}</div>`;
-const CATS = [["Kits","Kits de 2 rolos de 1 kg com <b>5% de desconto no Pix</b>: o valor riscado é o normal, o verde é o do kit no Pix. Pode misturar kits e rolos pretos e brancos avulsos: a partir de 2 rolos, todos ganham 5% no Pix. No cartão vale o valor normal."],["Filamentos","Preço por rolo."],["Fracionados","Rolos abertos, com preço proporcional ao filamento que sobrou. Nos vendidos por peso, escolha quantos gramas quer levar."],["Acessórios","Preço por unidade."],["Tintas e pintura","Tintas acrílicas, metálicas, primer, verniz, massa e pincéis para pintar peças impressas em 3D, miniaturas e artesanato, com entrega em Montes Claros – MG."],["Papelaria","Papel fotográfico e itens de papelaria, com entrega em Montes Claros – MG. Preço por unidade."],["Impressos 3D","Peças impressas aqui na TremD. Preço por unidade."],["Serviços","Serviços feitos aqui na TremD."]];
+const CATS = [["Kits","Kits de 2 rolos de 1 kg com <b>5% de desconto no Pix</b>: o valor riscado é o normal, o verde é o do kit no Pix. Pode misturar kits e rolos pretos e brancos avulsos: a partir de 2 rolos, todos ganham 5% no Pix. No cartão vale o valor normal."],["Filamentos","Preço por rolo."],["Fracionados","Rolos abertos, vendidos inteiros, com preço de acordo com o filamento que sobrou."],["Acessórios","Preço por unidade."],["Tintas e pintura","Tintas acrílicas, metálicas, primer, verniz, massa e pincéis para pintar peças impressas em 3D, miniaturas e artesanato, com entrega em Montes Claros – MG."],["Papelaria","Papel fotográfico e itens de papelaria, com entrega em Montes Claros – MG. Preço por unidade."],["Impressos 3D","Peças impressas aqui na TremD. Preço por unidade."],["Serviços","Serviços feitos aqui na TremD."]];
 // fotos reais do estoque (aparecem como 2ª foto, arrastando para o lado)
 const REAL = {"FRA-001":["img/FRA-001-rolo.jpg"],"FRA-004":["img/FRA-004-rolo.jpg"],"FRA-005":["img/FRA-005-rolo.jpg"],"FIL-035":["img/FIL-035-real.jpg","img/FIL-035-real2.jpg"],"PIN-014":["img/PIN-014.jpg"],"PAP-010":["img/PAP-010.jpg"],"PAP-009":["img/PAP-009.jpg"],"PAP-008":["img/PAP-008.jpg"],"PAP-007":["img/PAP-007.jpg"],"PAP-006":["img/PAP-006.jpg"],"PAP-005":["img/PAP-005.jpg"],"PAP-004":["img/PAP-004.jpg"],"PAP-003":["img/PAP-003.jpg"],"PAP-002":["img/PAP-002.jpg"],"PAP-001":["img/PAP-001.jpg"],"FIL-091":["img/FIL-091-real.jpg","img/FIL-091-real2.jpg"],"FIL-092":["img/FIL-092-real.jpg","img/FIL-092-real2.jpg"],"FIL-058":["img/FIL-058-real3.jpg","img/FIL-058-real4.jpg"],"FIL-082":["img/FIL-082-real.jpg","img/FIL-082-real2.jpg"],"FIL-067":["img/FIL-067-real.jpg","img/FIL-067-real2.jpg"],"FIL-085":["img/FIL-085-real.jpg","img/FIL-085-real2.jpg"],"FIL-088":["img/FIL-088-real.jpg","img/FIL-088-real2.jpg","img/FIL-088-real3.jpg"],"FIL-093":["img/FIL-093-real.jpg","img/FIL-093-real2.jpg"],"FIL-065":["img/FIL-065-real.jpg"],"FIL-010":["img/FIL-010-real.jpg","img/FIL-010-real2.jpg"],"FIL-062":["img/FIL-062-real.jpg","img/FIL-062-real2.jpg"],"FIL-070":["img/FIL-070-real.jpg"],"FIL-064":["img/FIL-064-real.jpg"],"FIL-068":["img/FIL-068-real.jpg","img/FIL-068-real2.jpg"],"FIL-069":["img/FIL-069-real.jpg"],"FRA-032":["img/FIL-034-real.jpg","img/FIL-034-real2.jpg"],"FRA-031":["img/FRA-031-real.jpg"],"FIL-060":["img/FIL-060-real.jpg","img/FIL-060-real2.jpg","img/FIL-060-real3.jpg"],"FIL-059":["img/FIL-059-real.jpg","img/FIL-059-real2.jpg","img/FIL-059-real3.jpg"],"FIL-057":["img/FIL-057-real.jpg","img/FIL-057-real2.jpg"],"ACE-015":"img/ACE-015-real.jpg","FIL-020":["img/FIL-020-real.jpg","img/FIL-020-real2.jpg"],"FIL-037":["img/FIL-037-real.jpg","img/FIL-037-real2.jpg","img/FIL-037-real3.jpg"],"FIL-048":["img/FIL-048-real.jpg","img/FIL-048-real2.jpg"],"FIL-056":["img/FIL-056-real.jpg","img/FIL-056-real2.jpg","img/FIL-056-real3.jpg","img/FIL-056-real4.jpg"],"FIL-054":["img/FIL-054-real3.jpg","img/FIL-054-real.jpg","img/FIL-054-real2.jpg"],"FIL-055":["img/FIL-055-real.jpg","img/FIL-055-real2.jpg"],"FRA-009":["img/FRA-009-real2.jpg"],"FRA-011":["img/FRA-011-real.jpg"],"FRA-014":["img/FRA-014-real.jpg","img/FRA-014-real2.jpg"],"FRA-015":["img/FRA-015-real3.jpg","img/FRA-015-real.jpg","img/FRA-015-real2.jpg"],"FRA-016":["img/FRA-016-real.jpg","img/FRA-016-real2.jpg"],"FRA-018":["img/FRA-018-real.jpg","img/FRA-018-real2.jpg"],"FRA-020":["img/FRA-020-real.jpg","img/FRA-020-real2.jpg"],"FRA-023":["img/FRA-023-balanca.jpg"],"FRA-024":["img/FRA-024-rolo.jpg","img/FRA-024-real2.jpg"],"FRA-022":["img/FRA-022-real.jpg","img/FRA-022-real2.jpg"],"FRA-021":["img/FRA-021-real.jpg","img/FRA-021-real2.jpg"],"FRA-019":["img/FRA-019-real.jpg"],"FRA-017":["img/FRA-017-real.jpg","img/FRA-017-real2.jpg"],"FRA-013":["img/FRA-013-rolo.jpg","img/FRA-013-real2.jpg"],"FRA-012":["img/FRA-012-real.jpg","img/FRA-012-real2.jpg"],"FRA-010":["img/FRA-010-real.jpg","img/FRA-010-real2.jpg"],"FRA-008":["img/FRA-008-real.jpg"],"FRA-007":["img/FRA-007-real.jpg"],"FRA-003":["img/FRA-003-real.jpg"],"FRA-002":["img/FRA-002-real.jpg"],"FIL-049":["img/FIL-049-real.jpg","img/FIL-049-real2.jpg"],"FIL-052":["img/FIL-052-real.jpg","img/FIL-052-real2.jpg"],"FIL-053":["img/FIL-053-real.jpg","img/FIL-053-real2.jpg","img/FIL-053-real3.jpg"],"FIL-026":["img/FIL-026-real.jpg","img/FIL-026-real2.jpg","img/FIL-026-real3.jpg"],"ACE-010":"img/ACE-010-real.jpg","FIL-018":"img/FIL-018-real.jpg","FIL-024":"img/FIL-024-real.jpg","FIL-019":"img/FIL-019-real.jpg","FIL-021":"img/FIL-021-real.jpg","FIL-041":"img/FIL-041-real.jpg","FIL-027":"img/FIL-027-real.jpg","FIL-009":"img/FIL-009-real.jpg","FIL-017":"img/FIL-017-real.jpg","FIL-032":"img/FIL-032-real.jpg","FIL-014":["img/FIL-014-real.jpg","img/FIL-014-real2.jpg"],"FIL-043":["img/FIL-043-real.jpg","img/FIL-043-real2.jpg"],"IMP-002":["img/IMP-002-real.jpg","img/IMP-002-real2.jpg"],"IMP-001":["img/IMP-001-real.jpg","img/IMP-001-real2.jpg","img/IMP-001-real3.jpg"],"ACE-003":"img/ACE-003-real.jpg","ACE-002":["img/ACE-002-real.jpg","img/ACE-002-real2.jpg"],"FIL-047":["img/FIL-047-real.jpg","img/FIL-047-real2.jpg","img/FIL-047-real3.jpg"],"FIL-034":["img/FIL-034-real.jpg","img/FIL-034-real2.jpg"],"FIL-023":["img/FIL-023-real.jpg","img/FIL-023-real2.jpg"],"FIL-050":["img/FIL-050-real.jpg","img/FIL-050-real2.jpg"],"FIL-051":["img/FIL-051-real.jpg","img/FIL-051-real2.jpg"]};
 // outro nome pelo qual o cliente procura a cor: entra na busca do site e na descrição da página e do feed
@@ -1511,9 +1502,9 @@ KITS.forEach(k=>{ const ch=Object.keys(k.rolos).filter(id=>id in CHEG_ATE); if(!
   const ds=ch.map(id=>CHEG_ATE[id]); const dm=d=>{const [a,b]=d.split("/").map(Number); return (b<12?b+12:b)*100+a;};
   CHEG_ATE[k.id]=ds.includes("")?"":ds.reduce((a,b)=>dm(b)>dm(a)?b:a); });
 const CHEG = new Set(Object.keys(CHEG_ATE));
-const NOVO = new Set(["FRA-018"]);
-// rolos em uso: peso muda, cliente confirma no WhatsApp. Com g100 (preço por 100 g) o preco fica null: não entra no total nem no cartão (Thiago, 23/12)
-const PESO = new Set(["FRA-025","FRA-029","FRA-030","FRA-001","FRA-004","FRA-005","FRA-009","FRA-013","FRA-024","FRA-027","FRA-031","FRA-032","FRA-033","FRA-034"]);
+const NOVO = new Set(["FRA-018","FRA-027"]);
+// rolos em uso: peso muda, cliente confirma no WhatsApp.
+const PESO = new Set(["FRA-025","FRA-029","FRA-030"]);
 const LABEL = {solido:"Sólido",fosco:"Fosco",silk:"Silk",metalico:"Metálico",translucido:"Translúcido",madeira:"Madeira",rainbow:"Multicor",fluor:"Neon",tricolor:"Silk multicor",granito:"Granito"};
 const SHEEN_SILK = "linear-gradient(135deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 58%, rgba(255,255,255,.35) 72%, rgba(255,255,255,0) 88%)";
 const SHEEN_SOFT = "linear-gradient(135deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,0) 40%)";
@@ -1548,9 +1539,9 @@ try { tipo = localStorage.getItem("tremd-tipo") || "Todos";
   if (c) cart=JSON.parse(c)||{}; else JSON.parse(localStorage.getItem("tremd-pick")||"[]").forEach(id=>cart[id]=1);
 } catch(e){}
 const BYID=Object.fromEntries(ALL.map(f=>[f.id,f]));
-for (const id of Object.keys(cart)) { const n=Math.floor(+cart[id]); if (!BYID[id]||ESG.has(id)||!(n>0)) delete cart[id]; else if(BYID[id].g) cart[id]=grOk(BYID[id],n)?n:grAnda(BYID[id],0,1); else cart[id]=Math.min(Math.max(n,MINQ[id]||1),maxq(BYID[id])); }
+for (const id of Object.keys(cart)) { const n=Math.floor(+cart[id]); if (!BYID[id]||ESG.has(id)||!(n>0)) delete cart[id]; else cart[id]=Math.min(Math.max(n,MINQ[id]||1),maxq(BYID[id])); }
 // rolo fracionado é peça única
-function maxq(f){ if(f.g) return f.g; if(f.rolos) return Math.min(99,...Object.entries(f.rolos).map(([id,n])=>id in ESTOQUE?Math.floor(Math.max(0,ESTOQUE[id])/n):99)); return f.id in ESTOQUE ? Math.max(0,ESTOQUE[f.id]) : f.cat==="Fracionados"?1:99; }
+function maxq(f){ if(f.rolos) return Math.min(99,...Object.entries(f.rolos).map(([id,n])=>id in ESTOQUE?Math.floor(Math.max(0,ESTOQUE[id])/n):99)); return f.id in ESTOQUE ? Math.max(0,ESTOQUE[f.id]) : f.cat==="Fracionados"?1:99; }
 // Cartão (link de pagamento Asaas): o cliente paga as taxas. Edite só aqui.
 // taxa = % por faixa de parcelas; fixa = R$ por cobrança; antecip = % ao mês da antecipação (Thiago sempre antecipa e repassa; 0 = não antecipa).
 // Antecipação: cada parcela k chega em ~k meses, então o custo médio é antecip × (n+1)/2 meses.
@@ -1572,10 +1563,10 @@ const taxaEnt=base=>rec==="retirar"?0:entregaMOC(base);
 const payKey=()=>JSON.stringify([cart,pg,rec]);
 let pg=(()=>{ try{ return localStorage.getItem("tremd-pg")||"pix"; }catch(e){ return "pix"; } })();
 const pgTxt=(base)=>{ if(pg==="pix"||!base) return ""; const c=cartao(base,+pg); return `Cartão de crédito ${c.n}x de ${brl(c.par)} (total ${brl(c.tot)}, simulação)`; };
-function unit(f,n,modo=pg){ if(f.g) return f.g100/100; if(f.rolos) return f.preco; const fx=FAIXAS[f.id]; if(fx){ let u=f.preco; for(const [m,p] of fx) if(n>=m) u=p; return u; } return f.promo&&n>=f.promo.min?f.promo.preco:f.preco; }
-function setQ(id,n){ const f=BYID[id]; if(!f||ESG.has(id)) return; if(f.g){ const a=cart[id]||0; n=n===f.g?n:n<=0?0:grAnda(f,a,n>a?1:-1); if(n) cart[id]=n; else delete cart[id]; return refresh(); } const mn=MINQ[id]||1; if(n>0&&n<mn) n=(cart[id]||0)>=mn?0:mn; n=Math.max(0,Math.min(n,maxq(f))); if(n) cart[id]=n; else delete cart[id]; refresh(); }
+function unit(f,n,modo=pg){ if(f.rolos) return f.preco; const fx=FAIXAS[f.id]; if(fx){ let u=f.preco; for(const [m,p] of fx) if(n>=m) u=p; return u; } return f.promo&&n>=f.promo.min?f.promo.preco:f.preco; }
+function setQ(id,n){ const f=BYID[id]; if(!f||ESG.has(id)) return; const mn=MINQ[id]||1; if(n>0&&n<mn) n=(cart[id]||0)>=mn?0:mn; n=Math.max(0,Math.min(n,maxq(f))); if(n) cart[id]=n; else delete cart[id]; refresh(); }
 const picked={ has:id=>id in cart };
-function stepper(f){ const n=cart[f.id]; return `<div class="qty" data-id="${f.id}"><button type="button" data-d="-1" aria-label="${n>1?"Diminuir":"Remover"} ${f.nome}">−</button><b aria-live="polite">${f.g?kg(n):n}</b><button type="button" data-d="1" aria-label="Aumentar ${f.nome}"${n>=maxq(f)?" disabled":""}>+</button></div>`; }
+function stepper(f){ const n=cart[f.id]; return `<div class="qty" data-id="${f.id}"><button type="button" data-d="-1" aria-label="${n>1?"Diminuir":"Remover"} ${f.nome}">−</button><b aria-live="polite">${n}</b><button type="button" data-d="1" aria-label="Aumentar ${f.nome}"${n>=maxq(f)?" disabled":""}>+</button></div>`; }
 const $=id=>document.getElementById(id);
 const chips=$("chips"), grid=$("grid"), q=$("q"), empty=$("empty");
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
@@ -1617,7 +1608,7 @@ function render(){
   const ccTxt=f=>{ if(f.preco==null||f.preco<20||ESG.has(f.id)||/sem juros/.test(f.parc||"")) return ""; const a=cartao(f.preco,1), b=cartao(f.preco,CARTAO.max);
     return `<span class="parc cred">💳 Crédito ${brl(a.tot)}<br>ou até <b>${b.n}x de ${brl(b.par)}</b></span>`; };
   const card=f=>`<article class="card${picked.has(f.id)?" sel":""}${ESG.has(f.id)?" esg":""}" data-id="${f.id}">
-      ${ESTOQUE[f.id]>0&&!ESG.has(f.id)?stage(f).replace(/<\/div>$/,`<span class="un-tag">${String(ESTOQUE[f.id]).padStart(2,"0")} un.</span></div>`):stage(f)}${ESG.has(f.id)?`<span class="esg-tag">${esgTxt(f)}</span>`:CHEG.has(f.id)?`<span class="cheg-tag">Chegando${CHEG_ATE[f.id]?`<small>previsão até ${CHEG_ATE[f.id]}</small>`:""}</span>`:NOVO.has(f.id)?'<span class="cheg-tag novo-tag">Praticamente novo</span>':f.g?'<span class="cheg-tag novo-tag peso-tag">Por peso</span>':PESO.has(f.id)?'<span class="cheg-tag novo-tag peso-tag">Consultar peso</span>':""}
+      ${ESTOQUE[f.id]>0&&!ESG.has(f.id)?stage(f).replace(/<\/div>$/,`<span class="un-tag">${String(ESTOQUE[f.id]).padStart(2,"0")} un.</span></div>`):stage(f)}${ESG.has(f.id)?`<span class="esg-tag">${esgTxt(f)}</span>`:CHEG.has(f.id)?`<span class="cheg-tag">Chegando${CHEG_ATE[f.id]?`<small>previsão até ${CHEG_ATE[f.id]}</small>`:""}</span>`:NOVO.has(f.id)?'<span class="cheg-tag novo-tag">Praticamente novo</span>':PESO.has(f.id)?'<span class="cheg-tag novo-tag peso-tag">Consultar peso</span>':""}
       <div class="info">
         <div class="nm">${f.nome}</div>
         <div class="meta">${f.tipo} · ${f.marca}${cod(f)?` · <span class="cod">${cod(f)}</span>`:""}</div>
@@ -1625,7 +1616,7 @@ function render(){
         ${f.info?`<details class="det"><summary>Ver especificações e vantagens</summary><ul>${f.info.map(t=>`<li>${t}</li>`).join("")}</ul></details>`:""}
       </div>
       ${baixou(f)&&!ESG.has(f.id)?`<div class="baixou"><span><i aria-hidden="true">▼</i> Baixou de preço</span><s>era ${brl(baixou(f))}</s></div>`:""}
-      <div class="foot"><div class="price${ccTxt(f)||f.rolos?" pixp":""}">${f.g100?`<small>R$</small>${num(f.g100)}<span class="no-pix">por 100 g</span>${cart[f.id]?`<span class="parc gr">${kg(cart[f.id])} = <b>${brl(cart[f.id]*f.g100/100)}</b>${cart[f.id]<f.g?` <button type="button" class="tudo" data-tudo="${f.id}">levar tudo</button>`:" · rolo todo"}</span>`:""}`:f.preco==null?`<span class="comb">A combinar</span>`:f.rolos?`<s class="de">${brl(f.preco)}</s><small>R$</small>${num(f.pix)}<span class="no-pix">no Pix</span>`:`<small>R$</small>${num(f.preco)}${ccTxt(f)?'<span class="no-pix">no Pix</span>':""}`}${ccTxt(f)}${f.parc?`<span class="parc">${f.parc}</span>`:""}${pbOk(f)&&!ESG.has(f.id)?`<span class="parc progp">🔥 Leve 2 ou mais pretos/brancos: 5% off no Pix${brindeOk()?` · ${BRINDE.rolos}+ ganha brinde`:""}</span>`:""}</div>
+      <div class="foot"><div class="price${ccTxt(f)||f.rolos?" pixp":""}">${f.preco==null?`<span class="comb">A combinar</span>`:f.rolos?`<s class="de">${brl(f.preco)}</s><small>R$</small>${num(f.pix)}<span class="no-pix">no Pix</span>`:`<small>R$</small>${num(f.preco)}${ccTxt(f)?'<span class="no-pix">no Pix</span>':""}`}${ccTxt(f)}${f.parc?`<span class="parc">${f.parc}</span>`:""}${pbOk(f)&&!ESG.has(f.id)?`<span class="parc progp">🔥 Leve 2 ou mais pretos/brancos: 5% off no Pix${brindeOk()?` · ${BRINDE.rolos}+ ganha brinde`:""}</span>`:""}</div>
         ${ESG.has(f.id)?`<button class="pick" type="button" disabled>${esgTxt(f)}</button>`:picked.has(f.id)?stepper(f):`<button class="pick" type="button">${CHEG.has(f.id)?"Reservar":"Quero"}</button>`}</div>
         ${(CHEG.has(f.id)||ESG.has(f.id))&&f.cat!=="Fracionados"?`<button class="avise" type="button">Avise-me quando chegar</button>`:""}
     </article>`;
@@ -1637,14 +1628,14 @@ function render(){
   empty.hidden=list.length>0;
   if(!list.length) empty.textContent=terms.length?"Nenhum produto com esse nome. Tenta outra cor ou me chama no WhatsApp.":`Nenhum item ${estado==="Chegando"?"chegando":estado==="Esgotados"?"esgotado":"disponível"} nesta categoria. Toque em Todos para ver tudo.`;
 }
-function items(modo=pg){ return ALL.filter(f=>f.id in cart).map(f=>{ const n=cart[f.id], u=unit(f,n,modo); return {f,n,u,sub:u==null?0:u*n,off:u==null||f.g?0:(f.preco-u)*n}; }); }
+function items(modo=pg){ return ALL.filter(f=>f.id in cart).map(f=>{ const n=cart[f.id], u=unit(f,n,modo); return {f,n,u,sub:u==null?0:u*n,off:u==null?0:(f.preco-u)*n}; }); }
 const brindeOk = () => BRINDE.restam > 0 && !ESG.has(BRINDE.id);
 function totals(it,modo=pg){ const rolos=it.reduce((s,x)=>s+pbRolos(x.f,x.n),0), pct=rolos>=PB.min?PB.pct:0, elig=it.reduce((s,x)=>s+(pbRolos(x.f,x.n)?x.sub:0),0);
   const prog=modo==="pix"&&pct?Math.round((elig-Math.floor(elig*(1-pct/100)))*100)/100:0, brinde=modo==="pix"&&rolos>=BRINDE.rolos&&brindeOk();
   // Pix nos DEMAIS itens (22/12, automático): soma o que não ganhou os 5% de preto/branco nem outra promoção; aplica a faixa de PIXD
   const resto=it.reduce((s,x)=>s+((pct&&pbRolos(x.f,x.n))||x.off?0:x.sub),0), pixPct=PIXD.reduce((p,[m,x])=>resto>=m?x:p,0);
   const pix5=modo==="pix"&&pixPct?Math.round((resto-Math.floor(resto*(1-pixPct/100)))*100)/100:0;
-  return {total:it.reduce((s,x)=>s+x.sub,0)-prog-pix5, off:it.reduce((s,x)=>s+x.off,0), prog, pix5, pixPct, resto, pct, rolos, elig, brinde, un:it.reduce((s,x)=>s+(x.f.g?1:x.n),0), comb:it.some(x=>x.u==null)}; }
+  return {total:it.reduce((s,x)=>s+x.sub,0)-prog-pix5, off:it.reduce((s,x)=>s+x.off,0), prog, pix5, pixPct, resto, pct, rolos, elig, brinde, un:it.reduce((s,x)=>s+x.n,0), comb:it.some(x=>x.u==null)}; }
 // Desconto no Pix dos demais itens (Thiago, 22/12): [a partir de R$, %]. Se mudar, ajuste também os textos "3% ... R$ 200 e 5% ... R$ 300" do site.
 const PIXD = [[200,3],[300,5]];
 const pixProg=()=>{ const t=totals(items("pix"),"pix"); return t.prog+t.pix5; };
@@ -1663,7 +1654,7 @@ function progBox(t,curto=false){
 }
 // base do cartão: kits pelo valor cheio (os 5% do kit são só no Pix)
 const cardBase=()=>totals(items("1")).total;
-function qtd(it){ const n=it.reduce((s,x)=>s+(x.f.g?1:x.n),0), r=it.every(x=>!x.f.g&&(x.f.cat==="Filamentos"||x.f.cat==="Fracionados")); return r?`${n} rolo${n>1?"s":""}`:`${n} ${n>1?"itens":"item"}`; }
+function qtd(it){ const n=it.reduce((s,x)=>s+x.n,0), r=it.every(x=>x.f.cat==="Filamentos"||x.f.cat==="Fracionados"); return r?`${n} rolo${n>1?"s":""}`:`${n} ${n>1?"itens":"item"}`; }
 // código de referência: PLA-021, PET-016, ABS-052, TPU-053; fracionados PLA*-001, PET*-014 (pedido do Thiago, 18/12)
 const cod=f=>{ if(f.cat!=="Filamentos"&&f.cat!=="Fracionados") return ""; const p=f.tipo==="PETG"?"PET":f.tipo; return p+(f.cat==="Fracionados"?"*":"")+"-"+f.id.slice(4); };
 const label=f=>`${norm(f.nome).startsWith(norm(f.tipo))?"":f.tipo+" "}${f.nome} (${f.marca})${cod(f)?` [${cod(f)}]`:""}`;
@@ -1671,7 +1662,7 @@ function message(){
   const it=items();
   if(!it.length) return "Olá! Vi o catálogo da TremD e quero saber mais.";
   const t=totals(it);
-  return "Olá! Vi o catálogo da TremD e quero:\n"+it.map(({f,n,u,sub,off})=>`• ${f.g?`${kg(n)} de`:`${n}x`} ${label(f)} - ${u==null?"valor a combinar":f.g?`${brl(sub)}${n===f.g?" (rolo todo)":""}`:n>1?`${brl(u)} cada = ${brl(sub)}`:brl(u)}${off?" (promoção)":""}${CHEG.has(f.id)?" [reserva, chegando]":""}${f.pede?"\n   "+f.pede:""}`).join("\n")
+  return "Olá! Vi o catálogo da TremD e quero:\n"+it.map(({f,n,u,sub,off})=>`• ${n}x ${label(f)} - ${u==null?"valor a combinar":n>1?`${brl(u)} cada = ${brl(sub)}`:brl(u)}${off?" (promoção)":""}${CHEG.has(f.id)?" [reserva, chegando]":""}${f.pede?"\n   "+f.pede:""}`).join("\n")
     +`\n\nTotal: ${brl(t.total)}${t.comb?" + itens a combinar":""} (${qtd(it)})`+(t.off?`\nDescontos (quantidade): ${brl(t.off)}`:"")+(t.prog?`\n5% off no Pix (${t.rolos} rolos preto/branco): ${brl(t.prog)}`:"")+(t.pix5?`\n${t.pixPct}% off no Pix nos demais itens: ${brl(t.pix5)}`:"")+(t.brinde?`\nBrinde: 1 ${BRINDE.nome} (${BRINDE.rolos}+ rolos no Pix)`:"")
     +`\nPagamento: ${pg==="pix"||!t.total?"Pix":payLink&&payLink.key===payKey()?`Cartão de crédito ${pg}x, link gerado no site (pedido ${payLink.ref}): ${payLink.url}\nRecebimento: ${rec==="retirar"?"vou retirar na TremD":"entrega em Montes Claros"}`:pgTxt(t.total)+". Pode mandar o link de pagamento?"}`;
 }
@@ -1697,7 +1688,7 @@ function renderCart(){
   const it=items(), t=totals(it);
   $("cart-list").innerHTML = it.length ? it.map(({f,n,u,sub,off})=>`<div class="cart-it">
       <div><div class="nm2">${label(f)}</div>
-        <div class="pr">${u==null?"Valor a combinar":f.g?`${brl(f.g100)} por 100 g`:`${brl(u)} / ${f.un||"un."}`}${off?` <span class="ok">promoção (era ${brl(f.preco)})</span>`:f.promo?` · ${f.parc}`:""}${CHEG.has(f.id)?" · reserva, chegando":""}${f.g?(n===f.g?" · rolo todo":` · de ${kg(f.g)} disponíveis`):f.cat==="Fracionados"?" · peça única":""}${pbRolos(f,1)?' · <span class="ok">conta para os 5% no Pix</span>':""}</div>
+        <div class="pr">${u==null?"Valor a combinar":`${brl(u)} / ${f.un||"un."}`}${off?` <span class="ok">promoção (era ${brl(f.preco)})</span>`:f.promo?` · ${f.parc}`:""}${CHEG.has(f.id)?" · reserva, chegando":""}${f.cat==="Fracionados"?" · peça única":""}${pbRolos(f,1)?' · <span class="ok">conta para os 5% no Pix</span>':""}</div>
         ${f.pede?`<div class="mt">Na mensagem: ${f.pede}</div>`:""}</div>
       <div class="lt">${u==null?"a combinar":brl(sub)}</div>
       <div class="row">${stepper(f)}<button class="cart-rm" type="button" data-rm="${f.id}">Excluir</button></div>
@@ -1757,7 +1748,7 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("cart-bg").hidd
 $("clear").addEventListener("click",()=>{ cart={}; refresh(); closeCart(); });
 $("estado").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; estado=b.dataset.e; render(); toGrid(); });
 chips.addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return; tipo=b.dataset.t; try{localStorage.setItem("tremd-tipo",tipo)}catch(e){} renderChips(); render(); toGrid(); });
-grid.addEventListener("click",e=>{ const tu=e.target.closest(".tudo"); if(tu){ setQ(tu.dataset.tudo,BYID[tu.dataset.tudo].g); return; } const q=e.target.closest(".qty button"); if(q){ const id=q.closest(".qty").dataset.id; setQ(id,(cart[id]||0)+ +q.dataset.d); return; }
+grid.addEventListener("click",e=>{ const q=e.target.closest(".qty button"); if(q){ const id=q.closest(".qty").dataset.id; setQ(id,(cart[id]||0)+ +q.dataset.d); return; }
   const av=e.target.closest(".avise"); if(av) return abrirAvise(av.closest(".card").dataset.id);
   const b=e.target.closest(".pick"); if(!b) return; const id=b.closest(".card").dataset.id; setQ(id,1); });
 // Avise-me: o pedido chega por e-mail no Gmail da TremD (FormSubmit, grátis)
