@@ -10,7 +10,7 @@ const html = fs.readFileSync(path.join(RAIZ, "index.html"), "utf8");
 const ini = html.indexOf("const F = [");
 const fim = html.indexOf("// Link de pagamento automático", ini);
 if (ini < 0 || fim < 0) throw new Error("Não achei os dados (const F / // Link de pagamento automático) no index.html");
-const codigo = html.slice(ini, fim) + "\n;({F,P,KITS,ESG,ESTOQUE,CHEG,CHEG_ATE,IMG,REAL,REAL_PRIMEIRO,APELIDO,LABEL,cartao,CARTAO,baixou})";
+const codigo = html.slice(ini, fim) + "\n;({F,P,KITS,ESG,ESTOQUE,CHEG,CHEG_ATE,IMG,REAL,REAL_PRIMEIRO,APELIDO,LABEL,cartao,CARTAO,baixou,porCor})";
 const nada = () => null;
 const ctx = vm.createContext({ document: { querySelector: nada, getElementById: nada, querySelectorAll: () => [] }, console, Date, Math, JSON, Object, Array, Set, Number, String });
 const D = vm.runInContext(codigo, ctx);
@@ -84,6 +84,9 @@ const cab = (titulo, desc, canon, img, ld) => `<!doctype html>
 <style>${CSS}</style></head><body>${topo}`;
 
 // Filamento sem preço (preco null, ex.: chegando com preço a definir) fica fora das páginas, do feed e do sitemap.
+// nas listas de filamento: a mesma ordem por cor do site (disponíveis, chegando, esgotados)
+const st = f => D.ESG.has(f.id) ? 2 : D.CHEG.has(f.id) ? 1 : 0;
+const ordemLista = (a, b) => st(a) - st(b) || D.porCor(a, b);
 const fil = D.F.filter(f => f.cat === "Filamentos" && f.preco != null);
 const ordem = (a, b) => D.ESG.has(a.id) - D.ESG.has(b.id) || a.tipo.localeCompare(b.tipo) || a.nome.localeCompare(b.nome, "pt-BR");
 const LOJA = { "@type": "Store", "name": "TremD Impressões 3D", "url": SITE + "/" };
@@ -142,13 +145,13 @@ for (const [antiga, id] of Object.entries(ANTIGAS)) {
 
 // lista de todos os filamentos
 const tipos = [...new Set(fil.map(f => f.tipo))];
-const ldLista = { "@context": "https://schema.org", "@type": "ItemList", "name": "Filamentos 3D em Montes Claros", "itemListElement": fil.filter(f => !D.ESG.has(f.id)).sort(ordem).map((f, i) => ({ "@type": "ListItem", "position": i + 1, "url": url(f) })) };
+const ldLista = { "@context": "https://schema.org", "@type": "ItemList", "name": "Filamentos 3D em Montes Claros", "itemListElement": fil.filter(f => !D.ESG.has(f.id)).sort(ordemLista).map((f, i) => ({ "@type": "ListItem", "position": i + 1, "url": url(f) })) };
 fs.writeFileSync(path.join(RAIZ, "filamento/index.html"), cab("Filamento 3D em Montes Claros – PLA, PETG, ABS e TPU | TremD", "Loja de filamento 3D em Montes Claros – MG (MOC): PLA, PETG, ABS e TPU a pronta entrega, perto de você. Preço no Pix, cartão em até 12x e entrega na cidade.", `${SITE}/filamento/`, "", ldLista) + `
 <main class="wrap">
 <div class="crumb"><a href="/">Início</a> › Filamentos</div>
 <h1>Filamento 3D em Montes Claros – MG</h1>
 <p>Procurando filamento perto de você em Montes Claros (MOC)? A TremD tem filamento PLA, PETG, ABS e TPU a pronta entrega, com entrega na cidade ou retirada. Veja abaixo todas as cores, com preço no Pix. Para comprar, abra o filamento e toque em <b>Comprar</b>, ou chame no <a href="https://wa.me/5538999811981">WhatsApp</a>.</p>
-${tipos.map(t => `<section><h2>Filamento ${t} em Montes Claros</h2><ul class="lista">${fil.filter(f => f.tipo === t).sort(ordem).map(itemLista).join("")}</ul></section>`).join("\n")}
+${tipos.map(t => `<section><h2>Filamento ${t} em Montes Claros</h2><ul class="lista">${fil.filter(f => f.tipo === t).sort(ordemLista).map(itemLista).join("")}</ul></section>`).join("\n")}
 </main>${rodape}</body></html>
 `);
 
