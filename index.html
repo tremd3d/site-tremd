@@ -1830,9 +1830,11 @@ chips.addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) re
 grid.addEventListener("click",e=>{ const q=e.target.closest(".qty button"); if(q){ const id=q.closest(".qty").dataset.id; setQ(id,(cart[id]||0)+ +q.dataset.d); return; }
   const av=e.target.closest(".avise"); if(av) return abrirAvise(av.closest(".card").dataset.id);
   const b=e.target.closest(".pick"); if(!b) return; const id=b.closest(".card").dataset.id; setQ(id,1); });
-// Avise-me: o pedido chega por e-mail no Gmail da TremD (FormSubmit, grátis)
-const AVISE_URL = "https://formsubmit.co/ajax/tremd.impressoes3d@gmail.com";
+// Avise-me: o pedido chega por e-mail no Gmail da TremD, pelo servidor da loja (worker/src/avisos.js)
+const AVISE_URL = "https://tremd-pagamento.tremd-impressoes3d.workers.dev/avise-me";
 let aviseId = null;
+// se o servidor demorar mais de 15 s, desiste e oferece o WhatsApp
+const limite = () => { const c = new AbortController(); setTimeout(() => c.abort(), 15000); return c.signal; };
 function abrirAvise(id){ const f=BYID[id]; if(!f) return; aviseId=id;
   $("avise-nm").textContent=`${f.tipo} ${f.nome} (${f.marca})`; $("avise-msg").hidden=true; $("avise-go").disabled=false; $("avise-em").value="";
   $("avise-dlg").showModal(); }
@@ -1842,8 +1844,8 @@ $("avise-f").addEventListener("submit",async e=>{ e.preventDefault(); const f=BY
   if($("avise-hp").value) return $("avise-dlg").close();
   go.disabled=true; msg.hidden=false; msg.className=""; msg.textContent="Enviando...";
   const item=`${f.tipo} ${f.nome} (${f.marca}) [${f.id}]`;
-  try { const r=await fetch(AVISE_URL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
-      body:JSON.stringify({_subject:`Avise-me: ${item}`,_template:"table",_captcha:"false",item,email:$("avise-em").value,situacao:CHEG.has(f.id)?"Chegando":"Esgotado"})});
+  try { const r=await fetch(AVISE_URL,{method:"POST",headers:{"Content-Type":"application/json"},signal:limite(),
+      body:JSON.stringify({campos:{"Item":item,"E-mail":$("avise-em").value,"Situação":CHEG.has(f.id)?"Chegando":"Esgotado"}})});
     if(!r.ok) throw 0; msg.className="ok"; msg.textContent="Pronto! Vamos te avisar por e-mail assim que chegar."; setTimeout(()=>$("avise-dlg").close(),2500);
   } catch { go.disabled=false; msg.className=""; msg.innerHTML=`Não deu para enviar agora. Chama no <a href="https://wa.me/5538999811981?text=${encodeURIComponent("Me avisa quando chegar: "+item)}" target="_blank" rel="noopener">WhatsApp</a>.`; } }); });
 // busca: no celular, a página pulava a cada letra (re-render + rolagem suave repetida + página encolhendo). Agora:
@@ -2000,7 +2002,7 @@ document.addEventListener("keydown",e=>{ if(e.key!=="ArrowLeft"&&e.key!=="ArrowR
 <script>
 (() => {
   // Não trava nada: aparece uns segundos depois de abrir o site, no canto. Só no domínio oficial é que envia.
-  const URL_ = "https://formsubmit.co/ajax/tremd.impressoes3d@gmail.com";
+  const URL_ = "https://tremd-pagamento.tremd-impressoes3d.workers.dev/origem"; // worker/src/avisos.js
   const REAL = /(^|\.)tremd3d\.com\.br$/.test(location.hostname);
   const PREVIA = new URLSearchParams(location.search).has("origem");
   let ls, ss; try { ls = localStorage; ss = sessionStorage; } catch (e) { return; }
@@ -2013,8 +2015,8 @@ document.addEventListener("keydown",e=>{ if(e.key!=="ArrowLeft"&&e.key!=="ArrowR
     try { ls.setItem("tremd-origem", v); } catch (e) {}
     box.innerHTML = '<p class="ok">Obrigado! Valeu por contar. 🧡</p>'; setTimeout(fecha, 1800);
     if (!REAL) return;
-    fetch(URL_, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ _subject: "Como conheceu a TremD: " + v, _template: "table", _captcha: "false", como_conheceu: v, pagina: location.pathname, aparelho: matchMedia("(max-width: 560px)").matches ? "Celular" : "Computador" }) }).catch(() => {});
+    fetch(URL_, { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
+      body: JSON.stringify({ campos: { "Como conheceu": v, "Página": location.pathname, "Aparelho": matchMedia("(max-width: 560px)").matches ? "Celular" : "Computador" } }) }).catch(() => {});
   }
   document.getElementById("origem-ops").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
