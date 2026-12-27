@@ -375,8 +375,8 @@ header.nav { background: #fff; border-bottom: 1px solid var(--line); border-top:
 header.nav .wrap { padding-block: 12px; display: flex; align-items: center; gap: 12px 26px; flex-wrap: wrap; }
 header.nav .brand { display: block; }
 header.nav .brand svg { width: clamp(120px, 30vw, 170px); height: auto; display: block; }
-.menu { display: flex; gap: 4px 22px; flex: 1; justify-content: center; flex-wrap: wrap; }
-.menu a { font: 700 14.5px var(--display); color: var(--ink); text-decoration: none; padding: 6px 0; border-bottom: 2.5px solid transparent; }
+.menu { display: flex; gap: 4px 13px; flex: 1; justify-content: center; flex-wrap: wrap; }
+.menu a { font: 700 13.5px var(--display); color: var(--ink); text-decoration: none; padding: 6px 0; white-space: nowrap; border-bottom: 2.5px solid transparent; }
 .menu a:hover { border-color: var(--orange); }
 .nav-wa { margin-left: auto; }
 .pill.calc-top { background: var(--orange); color: var(--ink); margin-left: auto; }
@@ -608,6 +608,10 @@ header.nav .toolbar .search input { padding-top: 8px; padding-bottom: 8px; }
   header.nav .toolbar .chip { font-size: 13px; padding: 5px 10px; }
   header.nav .toolbar .search { flex: 1 0 100%; max-width: none; }
 }
+/* link da página de trabalhos: laranja, cantos retos e seta, para não parecer mais um filtro */
+.chip-l { flex: none; white-space: nowrap; font: 800 13.5px var(--body); padding: 7.5px 12px; background: var(--orange); color: var(--ink); border-radius: 8px; text-decoration: none; margin-right: 4px; }
+.chip-l:hover { background: var(--ink); color: #fff; }
+@media (max-width: 760px) { .chip-l { font-size: 13px; padding: 5.5px 10px; margin-right: 0; } }
 /* chave de disponibilidade: Todos / Disponíveis / Chegando / Esgotados (pedido do Thiago, 21/12) */
 .estado { display: inline-flex; flex: none; background: #ecebe7; border-radius: 999px; padding: 3px; gap: 2px; }
 .estado button { font: 600 13px var(--body); border: 0; background: transparent; color: var(--muted); padding: 5px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
@@ -794,6 +798,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
       <a href="#produtos" data-go="Papelaria">Papelaria</a>
       <a href="#produtos" data-go="Impressos 3D">Impressos 3D</a>
       <a href="#produtos" data-go="Serviços">Serviços</a>
+      <a href="impressao-3d-montes-claros.html">Nossos trabalhos</a>
       <a href="#contato">Contato</a>
     </nav>
     <a class="pill calc-top" href="calculadora.html"><span class="l">Calculadora de impressão 3D</span><span class="s">Calculadora 3D</span></a>
@@ -822,6 +827,21 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
         <img src="img/FIL-021-real.jpg" alt="" class="q1"><img src="img/FIL-014-real.jpg" alt="" class="q2"><img src="img/FIL-057-real.jpg" alt="" class="q3">
         <ol class="pg-tiers"><li><b>5%</b>2+ rolos</li><li class="pg-br"><b>🎁</b>6 rolos</li><li><b>Grátis</b>entrega R$ 250+</li></ol>
       </div></div>
+    </div>
+  </div>
+  <div class="slide s-trab">
+    <div class="wrap s-in">
+      <div class="s-txt">
+        <span class="kick">Peças sob encomenda</span>
+        <h2 class="ht">Sua ideia sai da tela e vira peça.</h2>
+        <p>Veja os <b>trabalhos que já fizemos</b>: presentes, lembrancinhas, quadros com foto, maquetes. Gostou de um? Peça o orçamento do seu na mesma página.</p>
+        <a class="cta" href="impressao-3d-montes-claros.html">Ver nossos trabalhos</a>
+      </div>
+      <div class="s-pics">
+        <img src="img/trabalhos/DhVewUHAlCv.jpg" alt="Quadro de Jesus impresso em camadas" class="p1">
+        <img src="img/trabalhos/DhAZtdpRPOp.jpg" alt="Nossa Senhora porta-vela impressa em 3D" class="p2">
+        <img src="img/trabalhos/DgxPoZIRgvA.jpg" alt="Mascote de time impresso em 3D" class="p3">
+      </div>
     </div>
   </div>
   <div class="slide s-sec">
@@ -1113,7 +1133,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
     </div>
     <div><h4>Comprar</h4>
       <a href="filamento/">Todos os filamentos (lista)</a>
-      <a href="impressao-3d-montes-claros.html">Impressão 3D sob encomenda</a>
+      <a href="impressao-3d-montes-claros.html">Nossos trabalhos e orçamento</a>
       <a href="#produtos" data-go="Filamentos">Filamentos</a>
       <a href="#produtos" data-go="Acessórios">Acessórios</a>
       <a href="#produtos" data-go="Tintas e pintura">Tintas e pintura</a>
@@ -1630,6 +1650,8 @@ const SINON=f=>(/prata/i.test(f.nome)?" silver cinza":"")+(APELIDO[f.id]?" "+APE
 function renderChips(){
   const FK=F.concat(KITS), opts=[["Todos",ALL.length],["Kits",KITS.length],["PLA",FK.filter(f=>f.tipo==="PLA").length],["PETG",FK.filter(f=>f.tipo==="PETG").length],["ABS",F.filter(f=>f.tipo==="ABS").length],["TPU",F.filter(f=>f.tipo==="TPU").length]].concat(CATS.filter(([c])=>c!=="Kits"&&c!=="Filamentos").map(([c])=>[c,P.filter(f=>f.cat===c).length]));
   chips.innerHTML=opts.map(([t,n])=>`<button class="chip" type="button" data-t="${t}" aria-pressed="${t===tipo}">${t}<span class="n">${n}</span></button>`).join("");
+  // antes do "Todos": não é filtro, abre a página de trabalhos (pedido do Thiago, 27/12)
+  chips.insertAdjacentHTML("afterbegin",`<a class="chip-l" href="impressao-3d-montes-claros.html">Trabalhos <span aria-hidden="true">→</span></a>`);
 }
 // disponibilidade: 0 = disponível, 1 = chegando, 2 = esgotado/vendido
 const st=f=>ESG.has(f.id)?2:CHEG.has(f.id)?1:0;
