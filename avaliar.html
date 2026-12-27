@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Formulário de avaliação de clientes. Envio por e-mail ao Gmail da TremD (FormSubmit, o mesmo do "Avise-me"). */
+/* Formulário de avaliação de clientes. Envio por e-mail ao Gmail da TremD (servidor da loja, o mesmo do "Avise-me"). */
 :root {
   --bg: #fafaf8; --card: #fff; --ink: #111; --muted: #5d5a55; --line: #e7e4df;
   --orange: #f7931e; --orange-ink: #a85500; --orange-soft: #fff1e0; --wa: #1fa855; --bad: #b3261e;
@@ -377,8 +377,8 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  // Mesmo endereço do "Avise-me" (FormSubmit AJAX, sem tela de robô). Thiago decidiu (18/12): sem e-mail automático; o cupom aparece na tela final.
-  const ENVIO_URL = "https://formsubmit.co/ajax/tremd.impressoes3d@gmail.com";
+  // Servidor da loja (worker/src/avisos.js), sem tela de robô. Thiago decidiu (18/12): sem e-mail automático; o cupom aparece na tela final.
+  const ENVIO_URL = "https://tremd-pagamento.tremd-impressoes3d.workers.dev/avaliacao";
   // Fora do site oficial (prévia, teste local) nada é enviado.
   const REAL = /(^|\.)tremd3d\.com\.br$/.test(location.hostname);
   const form = $("av");
@@ -437,10 +437,6 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
     const origem = val("origem") === "Outro" ? `Outro: ${$("origem-outro").value.trim() || "(não disse)"}` : val("origem");
     const mes = new Date().toLocaleDateString("pt-BR", { month: "short", year: "numeric" }).replace(".", "").replace(" de ", "/");
     const dados = {
-      _subject: `Avaliação ${"★".repeat(nota)}${"☆".repeat(5 - nota)} de ${apelido}${autoriza && comentario ? " (pode publicar)" : ""}`,
-      _template: "table",
-      _captcha: "false",
-      _replyto: email,
       "O que comprou": marcados("comprou").join(", "),
       "Onde conheceu": origem,
       "Compra e atendimento (1 a 5)": val("atendimento"),
@@ -450,7 +446,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
       "Nota geral (1 a 5)": String(nota),
       "Comentário": comentario || "(sem comentário)",
       "Apelido": apelido,
-      "email": email,
+      "E-mail": email,
       "Autorizou publicar": autoriza ? `Sim (${mes})` : "Não",
       "Cupom": "5% na próxima compra"
     };
@@ -458,11 +454,13 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
     go.disabled = true; st.className = "st"; st.textContent = "Enviando…";
     try {
       if (REAL) {
-        const r = await fetch(ENVIO_URL, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(dados) });
+        // se o servidor demorar mais de 15 s, desiste e oferece o WhatsApp
+        const espera = new AbortController(); setTimeout(() => espera.abort(), 15000);
+        const r = await fetch(ENVIO_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ campos: dados }), signal: espera.signal });
         if (!r.ok) throw 0;
       } else {
         await new Promise(r => setTimeout(r, 500));
-        $("prev-pre").textContent = Object.entries(dados).filter(([k]) => !k.startsWith("_") || k === "_subject").map(([k, v]) => `${k === "_subject" ? "Assunto" : k}: ${v}`).join("\n");
+        $("prev-pre").textContent = Object.entries(dados).map(([k, v]) => `${k}: ${v}`).join("\n");
         $("prev").hidden = false;
       }
     } catch {
