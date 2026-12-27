@@ -8,6 +8,7 @@
 // - recusa itens esgotados, a combinar, fora do estoque ou pedidos grandes demais.
 
 import { webhookAsaas, lerKits } from "./pedido.js";
+import { receberOrcamento } from "./orcamento.js";
 
 // Taxas do cartão: as MESMAS do objeto CARTAO do index.html. Se mudar lá, mude aqui também.
 // (Se ficarem diferentes, o servidor recusa o pedido com "valores mudaram" em vez de cobrar errado.)
@@ -137,12 +138,20 @@ export default {
     const ok = ORIGENS.concat(extras).includes(origin);
     if (!ok) return new Response("origem não autorizada", { status: 403 });
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
-    if (req.method !== "POST" || new URL(req.url).pathname !== "/link") return json({ erro: "rota inválida" }, 404, origin);
+    const rota = new URL(req.url).pathname;
+    if (req.method !== "POST" || !["/link", "/orcamento"].includes(rota)) return json({ erro: "rota inválida" }, 404, origin);
 
     if (env.RATE) {
       const ip = req.headers.get("CF-Connecting-IP") || "x";
       const { success } = await env.RATE.limit({ key: ip });
       if (!success) return json({ erro: "Muitas tentativas. Espere um minuto e tente de novo." }, 429, origin);
+    }
+    if (rota === "/orcamento") {
+      try { return json(await receberOrcamento(await req.json().catch(() => null), env), 200, origin); }
+      catch (e) {
+        if (!e.publico) console.log("orcamento", e.message);
+        return json({ erro: e.publico ? e.message : "Não consegui enviar agora. Mande pelo WhatsApp." }, e.status || 502, origin);
+      }
     }
     if (!env.ASAAS_API_KEY) return json({ erro: "Pagamento automático ainda não configurado." }, 503, origin);
 

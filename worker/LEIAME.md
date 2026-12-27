@@ -65,3 +65,7 @@ Configuração (uma vez):
    token = o mesmo `ASAAS_WEBHOOK_TOKEN`, eventos *Cobrança confirmada* e *Cobrança recebida*, fila sincronizada desligada.
 
 Testes: `node worker/teste.mjs` e `node worker/teste-pedido.mjs` (o segundo simula a venda inteira sem internet).
+
+## Pedidos de orçamento (POST /orcamento)
+
+O formulário de `impressao-3d-montes-claros.html` manda `{ numero, campos }` para `/orcamento`, e o Worker envia o e-mail ao Gmail da TremD pelo Resend (mesma chave dos e-mails de venda), com remetente `orcamentos@tremd3d.com.br` e assunto `Orçamento ORC-ddmm-XXXX`. Código em `src/orcamento.js`; teste: `node worker/teste-orcamento.mjs`.
