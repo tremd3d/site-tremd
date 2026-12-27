@@ -1,0 +1,31 @@
+# Quando um post novo do Instagram entra em trabalhos-fila.json, baixa a capa, põe o trabalho
+# na página "Nossos trabalhos" (trabalhos.json) e publica o site de novo.
+name: Trabalhos do Instagram
+on:
+  push:
+    branches: [main]
+    paths: ["trabalhos-fila.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: { group: trabalhos-instagram, cancel-in-progress: false }
+jobs:
+  entrar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet pillow
+      - id: entrar
+        run: python tools/entrar-trabalhos.py
+      - name: Salva se mudou e pede nova publicação
+        if: always() && steps.entrar.outcome != 'skipped'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git add -A img/trabalhos trabalhos.json trabalhos-fila.json
+          if git diff --cached --quiet; then echo "nada mudou"; exit 0; fi
+          git -c user.name="tremd-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Põe trabalho novo do Instagram no site"
+          git pull --rebase origin main && git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

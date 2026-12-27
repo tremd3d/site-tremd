@@ -1,0 +1,23 @@
+{
+  "ajuda": "Trabalhos da página impressao-3d-montes-claros.html, na ordem em que aparecem. id = código do post no Instagram. img/trabalhos/<id>.jpg é a foto; video: true usa também img/trabalhos/<id>.mp4. inteira: true mostra a foto inteira, sem cortar. fora = posts que não entram (promoção de filamento, datas etc.).",
+  "trabalhos": [
+    { "id": "DgxPoZIRgvA", "url": "https://www.instagram.com/reel/DgxPoZIRgvA/", "titulo": "Mascote do time com nome e número", "tipo": "Presente personalizado", "video": true },
+    { "id": "DhAZtdpRPOp", "url": "https://www.instagram.com/reel/DhAZtdpRPOp/", "titulo": "Nossa Senhora porta-vela", "tipo": "Decoração" },
+    { "id": "DhVewUHAlCv", "url": "https://www.instagram.com/reel/DhVewUHAlCv/", "titulo": "Quadro de Jesus impresso em camadas", "tipo": "Foto ou imagem que vira quadro", "video": true },
+    { "id": "DgdoUJJt0Z6", "url": "https://www.instagram.com/reel/DgdoUJJt0Z6/", "titulo": "Chaveiro foguete que abre", "tipo": "Lembrancinha ou brinde", "video": true },
+    { "id": "DhX2DM2Buc6", "url": "https://www.instagram.com/reel/DhX2DM2Buc6/", "titulo": "Retrato de família impresso em 3D", "tipo": "Foto ou imagem que vira quadro" },
+    { "id": "Dgnd2IzuClu", "url": "https://www.instagram.com/reel/Dgnd2IzuClu/", "titulo": "Painel sensorial com a foto da família", "tipo": "Presente personalizado", "video": true },
+    { "id": "Demt42skuVY", "url": "https://www.instagram.com/reel/Demt42skuVY/", "titulo": "Caixa mágica personalizada", "tipo": "Presente personalizado" },
+    { "id": "DgbSI-ouRvQ", "url": "https://www.instagram.com/reel/DgbSI-ouRvQ/", "titulo": "Réplica em miniatura de fachada", "tipo": "Protótipo ou maquete", "inteira": true },
+    { "id": "Dc1gWazh0L7", "url": "https://www.instagram.com/p/Dc1gWazh0L7/", "titulo": "Porta-óculos de ursinho", "tipo": "Decoração", "inteira": true },
+    { "id": "DhOu-I8MrPp", "url": "https://www.instagram.com/reel/DhOu-I8MrPp/", "titulo": "Árvore com os nomes da família", "tipo": "Presente personalizado" },
+    { "id": "DcwwwkpxrqO", "url": "https://www.instagram.com/reel/DcwwwkpxrqO/", "titulo": "Lembrancinhas da Pequena Sereia", "tipo": "Lembrancinha ou brinde" },
+    { "id": "DgrBOPVMkLY", "url": "https://www.instagram.com/reel/DgrBOPVMkLY/", "titulo": "Lembrancinhas para confraternização", "tipo": "Lembrancinha ou brinde", "video": true },
+    { "id": "DduhkrwR6BU", "url": "https://www.instagram.com/p/DduhkrwR6BU/", "titulo": "Letreiro com a sua logo", "tipo": "Decoração", "inteira": true },
+    { "id": "DghdCu5hZ2E", "url": "https://www.instagram.com/reel/DghdCu5hZ2E/", "titulo": "Bolas de Natal com nome", "tipo": "Lembrancinha ou brinde", "inteira": true },
+    { "id": "DdFrYH-M6hA", "url": "https://www.instagram.com/reel/DdFrYH-M6hA/", "titulo": "Kit de brinquedos educativos", "tipo": "Presente personalizado" },
+    { "id": "DdFnu25sfWd", "url": "https://www.instagram.com/p/DdFnu25sfWd/", "titulo": "Chaveiro clicável com nome", "tipo": "Presente personalizado", "inteira": true },
+    { "id": "DdRAC-9RZum", "url": "https://www.instagram.com/p/DdRAC-9RZum/", "titulo": "Suporte de caneta cavaleiro", "tipo": "Decoração", "inteira": true }
+  ],
+  "fora": ["DhV6h2dINnP", "DgDCO8QReLk"]
+}
