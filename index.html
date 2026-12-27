@@ -608,8 +608,10 @@ header.nav .toolbar .search input { padding-top: 8px; padding-bottom: 8px; }
   header.nav .toolbar .chip { font-size: 13px; padding: 5px 10px; }
   header.nav .toolbar .search { flex: 1 0 100%; max-width: none; }
 }
-.chip-l { display: none; }
-@media (max-width: 760px) { .chip-l { display: block; flex: none; white-space: nowrap; font: 700 13px var(--body); padding: 5px 10px; border: 1.5px solid var(--orange); background: var(--orange); color: var(--ink); border-radius: 999px; text-decoration: none; } }
+/* link da página de trabalhos: laranja, cantos retos e seta, para não parecer mais um filtro */
+.chip-l { flex: none; white-space: nowrap; font: 800 13.5px var(--body); padding: 7.5px 12px; background: var(--orange); color: var(--ink); border-radius: 8px; text-decoration: none; margin-right: 4px; }
+.chip-l:hover { background: var(--ink); color: #fff; }
+@media (max-width: 760px) { .chip-l { font-size: 13px; padding: 5.5px 10px; margin-right: 0; } }
 /* chave de disponibilidade: Todos / Disponíveis / Chegando / Esgotados (pedido do Thiago, 21/12) */
 .estado { display: inline-flex; flex: none; background: #ecebe7; border-radius: 999px; padding: 3px; gap: 2px; }
 .estado button { font: 600 13px var(--body); border: 0; background: transparent; color: var(--muted); padding: 5px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
@@ -1648,8 +1650,8 @@ const SINON=f=>(/prata/i.test(f.nome)?" silver cinza":"")+(APELIDO[f.id]?" "+APE
 function renderChips(){
   const FK=F.concat(KITS), opts=[["Todos",ALL.length],["Kits",KITS.length],["PLA",FK.filter(f=>f.tipo==="PLA").length],["PETG",FK.filter(f=>f.tipo==="PETG").length],["ABS",F.filter(f=>f.tipo==="ABS").length],["TPU",F.filter(f=>f.tipo==="TPU").length]].concat(CATS.filter(([c])=>c!=="Kits"&&c!=="Filamentos").map(([c])=>[c,P.filter(f=>f.cat===c).length]));
   chips.innerHTML=opts.map(([t,n])=>`<button class="chip" type="button" data-t="${t}" aria-pressed="${t===tipo}">${t}<span class="n">${n}</span></button>`).join("");
-  // no celular o menu fica escondido: o link da página de trabalhos vai junto das categorias
-  chips.firstElementChild.insertAdjacentHTML("afterend",`<a class="chip-l" href="impressao-3d-montes-claros.html">Nossos trabalhos</a>`);
+  // antes do "Todos": não é filtro, abre a página de trabalhos (pedido do Thiago, 27/12)
+  chips.insertAdjacentHTML("afterbegin",`<a class="chip-l" href="impressao-3d-montes-claros.html">Trabalhos <span aria-hidden="true">→</span></a>`);
 }
 // disponibilidade: 0 = disponível, 1 = chegando, 2 = esgotado/vendido
 const st=f=>ESG.has(f.id)?2:CHEG.has(f.id)?1:0;
