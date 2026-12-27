@@ -74,7 +74,7 @@ section{margin:30px 0}h2{font:800 22px/1.2 "Archivo","Arial Black",sans-serif;ma
 footer{border-top:1px solid var(--line);background:#fff;margin-top:40px;padding:22px 0;font-size:14px;color:var(--muted)}`;
 
 const topo = `<header><div class="wrap"><a class="logo" href="/">Trem<b>D</b></a><nav><a href="/filamento/">Filamentos</a><a href="/#produtos">Catálogo</a><a href="https://wa.me/5538999811981" target="_blank" rel="noopener">WhatsApp</a></nav></div></header>`;
-const rodape = `<footer><div class="wrap">TremD Impressões 3D · Loja de filamento 3D em Montes Claros – MG (MOC) · WhatsApp <a href="https://wa.me/5538999811981">(38) 99981-1981</a> · Entrega em Montes Claros: R$ 10, grátis acima de R$ 250 · Pix (CNPJ 65.095.373/0001-39) ou cartão em até 12x · <a href="/politicas.html">Trocas, devoluções e entrega</a></div></footer>`;
+const rodape = `<footer><div class="wrap">TremD Impressões 3D · Loja de filamento 3D em Montes Claros – MG (MOC) · WhatsApp <a href="https://wa.me/5538999811981">(38) 99981-1981</a> · Entrega em Montes Claros: R$ 10, grátis acima de R$ 250 · Pix (CNPJ 65.095.373/0001-39) ou cartão em até 12x · <a href="/impressao-3d-montes-claros.html">Impressão 3D sob encomenda</a> · <a href="/politicas.html">Trocas, devoluções e entrega</a></div></footer>`;
 const cab = (titulo, desc, canon, img, ld) => `<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titulo)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canon}">
@@ -97,10 +97,20 @@ const itemLista = f => { const im = fotos(f.id)[0]; return `<li><a href="/${arq(
 fs.rmSync(path.join(RAIZ, "filamento"), { recursive: true, force: true });
 fs.mkdirSync(path.join(RAIZ, "filamento"));
 
+// Título que aparece no Google: a versão mais completa que cabe em ~60 letras (depois disso o Google corta).
+// Dois itens com o mesmo nome e marca levam o código para não repetir o título.
+const nomeCheio = f => `${f.tipo} ${f.nome} ${f.marca}`.replace("PLA PLA+", "PLA+");
+function tituloDe(f) {
+  const n = nomeCheio(f) + (fil.some(o => o !== f && nomeCheio(o) === nomeCheio(f)) ? ` (${cod(f)})` : ""), kg = medida(f) ? " 1 kg" : "";
+  const curto = nomeCheio({ ...f, nome: f.nome.replace(/\s*\([^)]*\)| ·.*/g, "") });
+  const op = [`Filamento ${n}${kg} em Montes Claros | TremD`, `Filamento ${n}${kg} em Montes Claros`, `Filamento ${n} em Montes Claros`, `${n} em Montes Claros`, `Filamento ${curto} em Montes Claros`];
+  return op.find(t => t.length <= 60) || `${curto} em Montes Claros`;
+}
+
 for (const f of fil) {
   const st = situacao(f), ims = fotos(f.id), aca = D.LABEL[f.acab] || "";
   const nomeLongo = `Filamento ${f.tipo} ${f.nome} ${f.marca}${medida(f)}`;
-  const titulo = `Filamento ${f.tipo} ${f.nome} ${f.marca} em Montes Claros | TremD`;
+  const titulo = tituloDe(f);
   const c1 = f.semPreco ? null : D.cartao(f.preco, 1), c12 = f.semPreco ? null : D.cartao(f.preco, D.CARTAO.max);
   const desc = `${nomeLongo}${f.semPreco ? "" : ` por ${brl(f.preco)} no Pix`}, ${st.g === "in_stock" ? "pronta entrega" : st.txt.toLowerCase()} em Montes Claros – MG (MOC). Entrega na cidade ou retirada. Cartão em até 12x.`;
   const ld = { "@context": "https://schema.org", "@type": "Product", "name": nomeLongo, "sku": cod(f), "brand": { "@type": "Brand", "name": f.marca }, "color": f.nome, "material": f.tipo,
@@ -176,6 +186,6 @@ ${itensFeed.map(f => { const st = situacao(f), ims = fotos(f.id), aca = D.LABEL[
 fs.writeFileSync(path.join(RAIZ, "feed-google.xml"), xml);
 
 // sitemap
-const urls = [[`${SITE}/`, "weekly"], [`${SITE}/filamento/`, "weekly"], [`${SITE}/calculadora.html`, "monthly"], [`${SITE}/politicas.html`, "yearly"]].concat(fil.map(f => [url(f), "weekly"]));
+const urls = [[`${SITE}/`, "weekly"], [`${SITE}/filamento/`, "weekly"], [`${SITE}/impressao-3d-montes-claros.html`, "monthly"], [`${SITE}/calculadora.html`, "monthly"], [`${SITE}/politicas.html`, "yearly"]].concat(fil.map(f => [url(f), "weekly"]));
 fs.writeFileSync(path.join(RAIZ, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, c]) => `<url><loc>${u}</loc><changefreq>${c}</changefreq></url>`).join("\n")}\n</urlset>\n`);
 console.log(`ok: ${fil.length} páginas de filamento, ${itensFeed.length} itens no feed (${itensFeed.filter(f => situacao(f).g === "in_stock").length} em estoque)`);
