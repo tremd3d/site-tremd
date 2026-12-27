@@ -1,8 +1,9 @@
 """Põe na página "Nossos trabalhos" os posts novos do Instagram que estão em trabalhos-fila.json.
 
-Cada item da fila: {"id", "url", "titulo", "tipo", "capa", "inteira"?, "video"?} ou {"id", "fora": true}.
+Cada item da fila: {"id", "url", "titulo", "tipo", "capa"?, "inteira"?, "video"?}, {"id", "fora": true}
+ou {"id", "capa", "trocar": true}, que só troca a foto de um trabalho que já está na página.
 A capa é baixada, reduzida e salva em img/trabalhos/<id>.jpg; o item entra no começo de trabalhos.json.
-video: true exige que img/trabalhos/<id>.mp4 já esteja no repositório.
+Sem capa, a foto img/trabalhos/<id>.jpg já tem de estar no repositório. video: true exige o mp4 do mesmo jeito.
 Item com problema continua na fila e o programa termina com erro, para aparecer no GitHub.
 """
 import io, json, re, sys, urllib.parse, urllib.request
@@ -28,10 +29,21 @@ def baixar(url):
     return b
 
 
+def salvar_capa(cod, dados_foto):
+    im = Image.open(io.BytesIO(dados_foto)).convert("RGB")
+    im.thumbnail((720, 1280))
+    im.save(FOTOS / f"{cod}.jpg", quality=82, optimize=True, progressive=True)
+
+
 def entrar(item, dados, baixar=baixar):
     cod = item["id"]
     if not re.fullmatch(r"[\w-]{5,40}", cod):
         raise ValueError("código do post inválido")
+    if item.get("trocar"):
+        if not any(t["id"] == cod for t in dados["trabalhos"]):
+            raise ValueError("não dá para trocar a foto: o trabalho não está na página")
+        salvar_capa(cod, baixar(item["capa"]))
+        return
     if cod in dados["fora"] or any(t["id"] == cod for t in dados["trabalhos"]):
         return
     if item.get("fora"):
@@ -43,9 +55,10 @@ def entrar(item, dados, baixar=baixar):
         raise ValueError("tipo ou título inválido")
     if item.get("video") and not (FOTOS / f"{cod}.mp4").exists():
         raise ValueError("falta o vídeo no repositório")
-    im = Image.open(io.BytesIO(baixar(item["capa"]))).convert("RGB")
-    im.thumbnail((720, 1280))
-    im.save(FOTOS / f"{cod}.jpg", quality=82, optimize=True, progressive=True)
+    if item.get("capa"):
+        salvar_capa(cod, baixar(item["capa"]))
+    elif not (FOTOS / f"{cod}.jpg").exists():
+        raise ValueError("falta a capa: nem link, nem foto no repositório")
     novo = {k: item[k] for k in ("id", "url", "titulo", "tipo")}
     novo.update({k: True for k in ("video", "inteira") if item.get(k)})
     dados["trabalhos"].insert(0, novo)
