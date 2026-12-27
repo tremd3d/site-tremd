@@ -508,8 +508,8 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
         // e-mail sai pelo servidor da TremD (worker/src/orcamento.js); se demorar mais de 15 s, desiste e oferece o WhatsApp
         const espera = new AbortController(); setTimeout(() => espera.abort(), 15000);
         const r = await fetch("https://tremd-pagamento.tremd-impressoes3d.workers.dev/orcamento", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ numero, campos: Object.fromEntries(dados) }), signal: espera.signal });
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || j.ok !== true) throw new Error("envio");
+        // o servidor só responde 200 depois que o e-mail foi aceito; não espera o corpo, que já travou em teste e fazia um envio certo parecer falha
+        if (!r.ok) throw new Error("envio");
       }
       $("#fim-n").textContent = numero;
       $("#fim-wa").href = wa(`Olá! Acabei de enviar este pedido de orçamento pelo site.\n\n${texto()}`);
