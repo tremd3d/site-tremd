@@ -9,6 +9,7 @@
 
 import { webhookAsaas, lerKits } from "./pedido.js";
 import { receberOrcamento } from "./orcamento.js";
+import { receberAviso, ROTAS_AVISO } from "./avisos.js";
 
 // Taxas do cartão: as MESMAS do objeto CARTAO do index.html. Se mudar lá, mude aqui também.
 // (Se ficarem diferentes, o servidor recusa o pedido com "valores mudaram" em vez de cobrar errado.)
@@ -139,17 +140,20 @@ export default {
     if (!ok) return new Response("origem não autorizada", { status: 403 });
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
     const rota = new URL(req.url).pathname;
-    if (req.method !== "POST" || !["/link", "/orcamento"].includes(rota)) return json({ erro: "rota inválida" }, 404, origin);
+    if (req.method !== "POST" || !["/link", "/orcamento", ...ROTAS_AVISO].includes(rota)) return json({ erro: "rota inválida" }, 404, origin);
 
     if (env.RATE) {
       const ip = req.headers.get("CF-Connecting-IP") || "x";
       const { success } = await env.RATE.limit({ key: ip });
       if (!success) return json({ erro: "Muitas tentativas. Espere um minuto e tente de novo." }, 429, origin);
     }
-    if (rota === "/orcamento") {
-      try { return json(await receberOrcamento(await req.json().catch(() => null), env), 200, origin); }
+    if (rota !== "/link") {
+      try {
+        const body = await req.json().catch(() => null);
+        return json(await (rota === "/orcamento" ? receberOrcamento(body, env) : receberAviso(rota, body, env)), 200, origin);
+      }
       catch (e) {
-        if (!e.publico) console.log("orcamento", e.message);
+        if (!e.publico) console.log(rota, e.message);
         return json({ erro: e.publico ? e.message : "Não consegui enviar agora. Mande pelo WhatsApp." }, e.status || 502, origin);
       }
     }

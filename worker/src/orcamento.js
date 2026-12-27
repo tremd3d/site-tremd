@@ -3,6 +3,7 @@
 // do Gmail da TremD encaminhar só os orçamentos, sem levar junto os e-mails de venda.
 import { enviarEmail, EMAIL_LOJA } from "./pedido.js";
 import { emailOrcamento } from "./emails.js";
+import { limparCampos } from "./avisos.js";
 
 const REMETENTE = "Orçamentos TremD <orcamentos@tremd3d.com.br>";
 // campos aceitos e tamanho máximo de cada um; o resto é ignorado
@@ -15,14 +16,7 @@ export function lerOrcamento(body) {
   if (!body || typeof body !== "object" || !body.campos || typeof body.campos !== "object") throw falha("Pedido inválido.");
   const numero = String(body.numero || "");
   if (!/^ORC-\d{4}-[A-Z0-9]{1,4}$/.test(numero)) throw falha("Número do pedido inválido.");
-  const campos = [];
-  for (const [nome, max] of Object.entries(CAMPOS)) {
-    const v = body.campos[nome];
-    if (typeof v !== "string" && typeof v !== "number") continue;
-    // só a descrição pode ter mais de uma linha
-    const t = String(v).replace(nome === "Descrição" ? /[\u0000-\u0009\u000b-\u001f\u007f]+/g : /[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, max);
-    if (t) campos.push([nome, t]);
-  }
+  const campos = limparCampos(body.campos, CAMPOS, ["Descrição"]);
   const c = Object.fromEntries(campos), fone = (c.WhatsApp || "").replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "");
   const email = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]{2,}$/.test(c["E-mail"] || "") ? c["E-mail"] : "";
   if (!c.Nome || !c["Descrição"] || !(Number(c.Quantidade) >= 1)) throw falha("Faltam dados do pedido.");

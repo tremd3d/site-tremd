@@ -69,3 +69,7 @@ Testes: `node worker/teste.mjs` e `node worker/teste-pedido.mjs` (o segundo simu
 ## Pedidos de orçamento (POST /orcamento)
 
 O formulário de `impressao-3d-montes-claros.html` manda `{ numero, campos }` para `/orcamento`, e o Worker envia o e-mail ao Gmail da TremD pelo Resend (mesma chave dos e-mails de venda), com remetente `orcamentos@tremd3d.com.br` e assunto `Orçamento ORC-ddmm-XXXX`. Código em `src/orcamento.js`; teste: `node worker/teste-orcamento.mjs`.
+
+## Avise-me, avaliação e "Como conheceu"
+
+`POST /avise-me`, `/avaliacao` e `/origem` recebem `{ campos }` de `index.html` e `avaliar.html` e avisam o Gmail da TremD, com remetente `avisos@tremd3d.com.br`. Código em `src/avisos.js`; teste: `node worker/teste-avisos.mjs`.
