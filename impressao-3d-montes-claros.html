@@ -285,7 +285,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
     <div class="env"><button class="btn laranja" id="go" type="submit">Enviar pedido de orçamento</button><button class="btn zap" id="zap" type="button">Mandar pelo WhatsApp</button></div>
     <small class="dica">Usamos seus dados só para responder este orçamento.</small>
   </form>
-  <div class="papel fim" id="fim" hidden tabindex="-1"><h2>Pedido enviado! 🧡</h2><p>Anote o número <b id="fim-n"></b>. A gente responde pelo contato que você deixou.</p><p id="fim-arq">Tem foto, desenho ou arquivo? Mande agora pelo WhatsApp para o orçamento sair mais certo.</p><div class="env"><a class="btn zap" id="fim-wa" target="_blank" rel="noopener">Mandar foto ou arquivo</a><a class="btn claro" href="#trabalhos">Ver mais trabalhos</a></div><pre id="previa" hidden></pre></div>
+  <div class="papel fim" id="fim" hidden tabindex="-1"><h2>Quase pronto! 🧡</h2><p>O número do seu pedido é <b id="fim-n"></b>.</p><p id="fim-arq"><b>Falta um toque:</b> confirme pelo WhatsApp, que a gente vê mais rápido. A mensagem já vai pronta, e você aproveita para mandar foto ou arquivo.</p><div class="env"><a class="btn zap" id="fim-wa" target="_blank" rel="noopener">Confirmar pelo WhatsApp</a><a class="btn claro" href="#trabalhos">Ver mais trabalhos</a></div><pre id="previa" hidden></pre></div>
 </div></section>
 
 <div class="claro-bg"><div class="wrap" id="como">
@@ -514,7 +514,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
         if (!r.ok || String(j.success) !== "true") throw new Error("envio");
       }
       $("#fim-n").textContent = numero;
-      $("#fim-wa").href = wa(`Olá! Acabei de enviar o pedido de orçamento ${numero} pelo site. Segue a foto ou o arquivo:`);
+      $("#fim-wa").href = wa(`Olá! Acabei de enviar este pedido de orçamento pelo site.\n\n${texto()}`);
       const p = $("#previa"); p.hidden = REAL;
       if (!REAL) p.textContent = `PRÉVIA: nada foi enviado. No site, este e-mail chegaria para a TremD:\n\n${dados.map(c => c.join(": ")).join("\n")}`;
       form.hidden = true; $("#fim").hidden = false; $("#fim").focus({ preventScroll: true });
