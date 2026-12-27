@@ -67,14 +67,23 @@ ${bloco(p.retirada || p.impressora ? "Retirada" : "Entrega", `<div style="font-s
 <tr><td style="padding:8px 24px 22px;font-size:13px;color:${CIN};line-height:1.5">Guarde este e-mail: ele é o resumo da sua compra. Trocas e devoluções: <a href="https://tremd3d.com.br/politicas.html" style="color:${PRE}">tremd3d.com.br/politicas</a>.</td></tr>`);
 }
 
+const linhasCampos = campos => campos.map(([n, v]) => `<tr><td style="padding:9px 12px 9px 0;border-bottom:1px solid #eee;font-size:13px;color:${CIN};vertical-align:top;width:120px">${esc(n)}</td>
+<td style="padding:9px 0;border-bottom:1px solid #eee;font-size:15px;line-height:1.5;word-break:break-word">${esc(v).replace(/\n/g, "<br>")}</td></tr>`).join("");
+
 // pedido de orçamento feito no site (vai só para a TremD)
 export function emailOrcamento(o) {
-  const linhas = o.campos.map(([n, v]) => `<tr><td style="padding:9px 12px 9px 0;border-bottom:1px solid #eee;font-size:13px;color:${CIN};vertical-align:top;width:120px">${esc(n)}</td>
-<td style="padding:9px 0;border-bottom:1px solid #eee;font-size:15px;line-height:1.5;word-break:break-word">${esc(v).replace(/\n/g, "<br>")}</td></tr>`).join("");
   const wa = o.fone && `https://wa.me/55${o.fone}?text=${encodeURIComponent(`Oi, ${o.nome.split(/\s+/)[0]}! Aqui é da TremD. Recebemos o seu pedido de orçamento ${o.numero}.`)}`;
   return casca(`Orçamento ${o.numero}`, `
 <tr><td style="padding:22px 24px 6px"><div style="font-size:13px;color:${CIN}">Pedido de orçamento pelo site · ${esc(o.numero)}</div>
 <div style="font-size:24px;font-weight:bold;margin-top:4px">Orçamento para ${esc(o.nome)}</div></td></tr>
-<tr><td style="padding:6px 24px 14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${linhas}</table></td></tr>
+<tr><td style="padding:6px 24px 14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${linhasCampos(o.campos)}</table></td></tr>
 <tr><td style="padding:6px 24px 22px">${wa ? botao(wa, "Responder no WhatsApp", "#25D366") : ""}${o.email ? botao("mailto:" + o.email, "Responder por e-mail", PRE) : ""}</td></tr>`);
+}
+
+// formulários curtos: avise-me, avaliação e como conheceu (vão só para a TremD)
+export function emailAviso(a) {
+  return casca(a.titulo, `
+<tr><td style="padding:22px 24px 6px"><div style="font-size:13px;color:${CIN}">Enviado pelo site</div>
+<div style="font-size:22px;font-weight:bold;margin-top:4px">${esc(a.titulo)}</div></td></tr>
+<tr><td style="padding:6px 24px 22px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${linhasCampos(a.campos)}</table></td></tr>`);
 }
