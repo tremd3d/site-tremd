@@ -143,7 +143,7 @@ for (const f of fil) {
 <section><h2>Sobre o ${esc(f.tipo)}</h2><p>${SOBRE[f.tipo] || ""}${esc(tambem(f))}</p>
 <p>A TremD é uma loja de filamento 3D em Montes Claros – MG. Entregamos na cidade (R$ 10, grátis acima de R$ 250) ou você retira com a gente. Pagamento no Pix ou no cartão em até 12x.</p></section>
 ${outros.length ? `<section><h2>Outros filamentos ${esc(f.tipo)} a pronta entrega</h2><ul class="lista">${outros.map(itemLista).join("")}</ul></section>` : ""}
-</main>${rodape}</body></html>
+</main>${rodape}<script src="/origem.js"></script></body></html>
 `;
   fs.writeFileSync(path.join(RAIZ, arq(f)), page);
 }
@@ -153,7 +153,7 @@ for (const [antiga, id] of Object.entries(ANTIGAS)) {
   if (f && arq(f) === `filamento/${antiga}`) continue;
   fs.writeFileSync(path.join(RAIZ, "filamento", antiga), `<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Página mudou de endereço | TremD</title><link rel="canonical" href="${destino}"><meta http-equiv="refresh" content="0; url=${destino}"></head>
-<body><p>Esta página mudou de endereço: <a href="${destino}">abrir a página atual</a>.</p></body></html>
+<body><p>Esta página mudou de endereço: <a href="${destino}">abrir a página atual</a>.</p><script src="/origem.js"></script></body></html>
 `);
 }
 
@@ -166,7 +166,7 @@ fs.writeFileSync(path.join(RAIZ, "filamento/index.html"), cab("Filamento 3D em M
 <h1>Filamento 3D em Montes Claros – MG</h1>
 <p>Procurando filamento perto de você em Montes Claros (MOC)? A TremD tem filamento PLA, PETG, ABS e TPU a pronta entrega, com entrega na cidade ou retirada. Veja abaixo todas as cores, com preço no Pix. Para comprar, abra o filamento e toque em <b>Comprar</b>, ou chame no <a href="https://wa.me/5538999811981">WhatsApp</a>.</p>
 ${tipos.map(t => `<section><h2>Filamento ${t} em Montes Claros</h2><ul class="lista">${fil.filter(f => f.tipo === t).sort(ordemLista).map(itemLista).join("")}</ul></section>`).join("\n")}
-</main>${rodape}</body></html>
+</main>${rodape}<script src="/origem.js"></script></body></html>
 `);
 
 // feed do Google Merchant Center (só rolos cheios com foto; chegando/esgotado vão como out_of_stock)
