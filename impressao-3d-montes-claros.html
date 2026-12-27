@@ -507,7 +507,9 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
       if (REAL) {
         const corpo = { _subject: `Orçamento ${numero}: ${marcados("tipo")[0]}, ${val("#qtd")} un., ${val("#nome")}`, _template: "table", _captcha: "false", ...Object.fromEntries(dados) };
         if (val("#email")) corpo._replyto = val("#email");
-        const r = await fetch("https://formsubmit.co/ajax/tremd.impressoes3d@gmail.com", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(corpo) });
+        // o serviço de envio às vezes trava: depois de 15 s, desiste e oferece o WhatsApp
+        const espera = new AbortController(); setTimeout(() => espera.abort(), 15000);
+        const r = await fetch("https://formsubmit.co/ajax/tremd.impressoes3d@gmail.com", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(corpo), signal: espera.signal });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || String(j.success) !== "true") throw new Error("envio");
       }
@@ -518,7 +520,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
       form.hidden = true; $("#fim").hidden = false; $("#fim").focus({ preventScroll: true });
       $("#orcamento").scrollIntoView(); st.textContent = "";
     } catch {
-      st.className = "st"; st.textContent = "Não deu para enviar agora. O que você escreveu continua aqui: toque em “Mandar pelo WhatsApp”.";
+      st.className = "st"; st.textContent = "Não deu para enviar agora. O que você escreveu continua aqui: toque em “Mandar pelo WhatsApp”."; $("#zap").focus();
     } finally { b.disabled = false; }
   });
   // depois de enviado, "Quero um parecido" abre um pedido novo e mantém o contato
