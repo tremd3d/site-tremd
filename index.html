@@ -1869,6 +1869,8 @@ let qT=null, qRolou=false;
 q.addEventListener("focus",()=>{ qRolou=false; });
 q.addEventListener("input",()=>{ clearTimeout(qT); qT=setTimeout(()=>{
   grid.style.minHeight=q.value.trim()?(Math.max(window.innerHeight,screen.height||0)+"px"):"";
+  // digitar procura no catálogo todo: a categoria lembrada da última visita (ex.: PLA) escondia o ABS com o "Todos" de disponibilidade marcado (28/12). Depois dá para tocar numa categoria e afunilar.
+  if(q.value.trim()&&(tipo!=="Todos"||estado!=="Todos")){ tipo=estado="Todos"; renderChips(); chips.scrollLeft=0; }
   render();
   if(!qRolou && q.value.trim()){ qRolou=true; const h=document.querySelector("header.nav").offsetHeight, top=grid.getBoundingClientRect().top;
     if(top>h+40||top<h-40) window.scrollTo({top: top+window.scrollY-h-8, behavior:"instant"}); }
