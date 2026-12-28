@@ -43,6 +43,13 @@ t(() => calcular(cat, [{ id: "PRT-001", q: 2 }], 10), "2 impressoras recusado");
 t(() => calcular(cat, [{ id: "PRT-001", q: 1 }, { id: R, q: 1 }], 10), "impressora junto com filamento recusado");
 t(() => calcular(cat, [{ id: "PRT-002", q: 1 }], 10), "outra impressora recusada");
 t(() => calcular({ ...cat, impressora: null }, [{ id: "PRT-001", q: 1 }], 10), "impressora vendida recusada");
+// sem juros: item sozinho, até N parcelas, valor cheio; fora disso a taxa volta
+const cj = { ...cat, esg: new Set(), estoque: { ...cat.estoque, "ACE-024": 1 } }, pj = cat.preco["ACE-024"];
+const s3 = calcular(cj, [{ id: "ACE-024", q: 1 }], 3);
+ok(cat.semJuros["ACE-024"] === 3 && s3.tot === pj && s3.par === Math.round(pj / 3 * 100) / 100 && s3.semJuros && s3.entrega === 0, "3x sem juros " + JSON.stringify(s3));
+ok(calcular(cj, [{ id: "ACE-024", q: 1 }], 4).tot === cartao(pj, 4).tot, "4x com taxa");
+ok(calcular(cj, [{ id: "ACE-024", q: 1 }, { id: R, q: 1 }], 3).tot === cartao(pj + PR, 3).tot, "com outro item, com taxa");
+t(() => calcular(cj, [{ id: "ACE-024", q: 2 }], 3), "só 1 em estoque");
 // kits: no cartão vale o preço cheio (os 5% do kit são só no Pix) e kit com rolo esgotado some
 ok(cat.preco["KIT-001"] === 190 && cat.nomes["KIT-001"] === "PLA Kit 2 Pretos (Yugmcoce)", "kit lido " + cat.preco["KIT-001"] + " " + cat.nomes["KIT-001"]);
 ok(calcular(cat, [{ id: "KIT-004", q: 1 }], 1, false).produtos === 180, "kit PETG cheio no cartão");

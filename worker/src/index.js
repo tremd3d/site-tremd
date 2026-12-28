@@ -52,6 +52,9 @@ export function lerCatalogo(html, agora = new Date()) {
   // desconto por quantidade fixo (sem data): {id: [[a partir de N, preço cada], ...]}
   const fx = html.match(/const FAIXAS = (\{.*?\});/);
   const faixas = fx ? JSON.parse(fx[1]) : {};
+  // itens sem juros (o Thiago absorve a taxa): {id: até quantas parcelas}
+  const sj = html.match(/const SEM_JUROS = (\{.*?\});/);
+  const semJuros = sj ? JSON.parse(sj[1]) : {};
   const esg = new Set(JSON.parse((html.match(/const ESG = new Set\((\[.*?\])\)/) || [, "[]"])[1]));
   const estoque = JSON.parse((html.match(/const ESTOQUE = (\{.*?\});/) || [, "{}"])[1]);
   for (const [id, q] of Object.entries(estoque)) if (q <= 0) esg.add(id);
@@ -59,7 +62,7 @@ export function lerCatalogo(html, agora = new Date()) {
   const im = html.match(/const IMPRESSORA = \{ id: "([A-Z]{3}-\d{3})", preco: (null|\d+(?:\.\d+)?), parcelas: (\d+) \};/);
   const impressora = im && im[2] !== "null" ? { id: im[1], preco: +im[2], parcelas: +im[3] } : null;
   if (Object.keys(preco).length < 20) throw new Error("poucos produtos lidos do site");
-  return { preco, nomes, cods, promo, faixas, esg, estoque, cat, impressora, kits: lerKits(html) };
+  return { preco, nomes, cods, promo, faixas, esg, estoque, cat, impressora, semJuros, kits: lerKits(html) };
 }
 
 // ---------- cálculo do pedido ----------
@@ -95,7 +98,10 @@ export function calcular(cat, itens, n, receberEmCasa = true) {
   }
   total = Math.round(total * 100) / 100;
   if (total <= 0 || total > MAX_TOTAL) throw erro("Valor fora do limite para pagamento automático. Fale com a gente no WhatsApp.");
-  const ent = receberEmCasa ? entrega(total) : 0, c = cartao(total + ent, n);
+  const ent = receberEmCasa ? entrega(total) : 0;
+  // sem juros só com o item sozinho no pedido (igual à função cartaoPed do index.html)
+  const sj = itens.length === 1 && n <= ((cat.semJuros || {})[det[0].id] || 0), base = Math.round((total + ent) * 100) / 100;
+  const c = sj ? { n, par: Math.round(base / n * 100) / 100, tot: base, semJuros: true } : cartao(base, n);
   return { produtos: total, entrega: ent, retirada: !receberEmCasa, ...c, linhas, det };
 }
 
@@ -169,7 +175,7 @@ export default {
       const sandbox = (env.ASAAS_AMBIENTE || "sandbox") !== "producao";
       const api = env.ASAAS_URL || (sandbox ? "https://api-sandbox.asaas.com/v3" : "https://api.asaas.com/v3");
       const ref = "TD" + Date.now().toString(36).toUpperCase();
-      const desc = (r.linhas.join(" · ") + (r.impressora ? ` · Em até ${r.n}x sem juros · Retirada/entrega combinada no WhatsApp` : r.retirada ? " · Retirada na TremD" : r.entrega ? ` · Entrega R$ ${r.entrega}` : " · Entrega grátis")).slice(0, 480);
+      const desc = (r.linhas.join(" · ") + (r.impressora ? ` · Em até ${r.n}x sem juros · Retirada/entrega combinada no WhatsApp` : r.retirada ? " · Retirada na TremD" : r.entrega ? ` · Entrega R$ ${r.entrega}` : " · Entrega grátis") + (r.semJuros && r.n > 1 ? ` · Em até ${r.n}x sem juros` : "")).slice(0, 480);
       const payload = {
         name: `Pedido TremD ${ref}`,
         description: desc,
@@ -196,7 +202,7 @@ export default {
       if (env.PEDIDOS && data.id) {
         const cat = await catalogo(env), rolos = {};
         for (const it of r.det) for (const id of Object.keys((cat.kits || {})[it.id] || {})) rolos[id] = 1;
-        const ped = { ref, criado: Date.now(), itens: r.det, produtos: r.produtos, entrega: r.entrega, retirada: r.retirada, impressora: !!r.impressora,
+        const ped = { ref, criado: Date.now(), itens: r.det, produtos: r.produtos, entrega: r.entrega, retirada: r.retirada, impressora: !!r.impressora, semJuros: !!r.semJuros,
           n: r.n, par: r.par, tot: r.tot, cliente: limparCliente(body.cliente),
           nomesRolos: Object.fromEntries(Object.keys(rolos).map(id => [id, cat.nomes[id] || id])),
           codsRolos: Object.fromEntries(Object.keys(rolos).map(id => [id, cat.cods[id] || id])) };
