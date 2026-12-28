@@ -137,7 +137,7 @@ async function processar(env, pg) {
     ref: ped ? ped.ref : (pg.externalReference || pg.id), data: agoraBR(),
     parcelas: n, parcela: ped ? ped.par : pg.value, total: ped ? ped.tot : Math.round(pg.value * n * 100) / 100,
     produtos: ped ? ped.produtos : 0, entrega: ped ? ped.entrega : 0, retirada: ped ? ped.retirada : false,
-    pix: pg.billingType === "PIX", impressora: !!(ped && ped.impressora), semJuros: !!(ped && ped.impressora),
+    pix: pg.billingType === "PIX", impressora: !!(ped && ped.impressora), semJuros: !!(ped && (ped.impressora || ped.semJuros)),
     liquido: pg.netValue ? Math.round(pg.netValue * n * 100) / 100 : 0,
     cliente: { nome: (ped && ped.cliente && ped.cliente.nome) || cli.name || "", whats: (ped && ped.cliente && ped.cliente.whats) || cli.mobilePhone || cli.phone || "",
       email: cli.email || "", cpf: mascara(cli.cpfCnpj) },
