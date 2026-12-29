@@ -87,6 +87,9 @@ main .wrap { padding-block: 24px 140px; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
 .card { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; position: relative; }
+/* cor escolhida na paleta (cores/pla/, cores/petg/) */
+.card.alvo { border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange), 0 8px 26px rgba(247,147,30,.45); z-index: 2; }
+.alvo-tag { position: absolute; left: 50%; top: -12px; transform: translateX(-50%); z-index: 6; background: var(--orange); color: var(--ink); font: 800 12px/1 var(--body); padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
 .card.sel { border-color: var(--orange); box-shadow: 0 0 0 2px var(--orange) inset; }
 .stage { background: #fff; border-radius: 12px; aspect-ratio: 1; display: grid; place-items: center; position: relative; overflow: hidden; border: 1px solid #f0eeea; }
 .stage img { width: 100%; height: 100%; object-fit: contain; }
@@ -1639,7 +1642,7 @@ const brl = v => "R$ " + num(v);
 ALL.forEach(f=>{ const fx=FAIXAS[f.id]; if(fx) f.parc=fx.map(([m,p])=>m>=50?`${m} por ${brl(Math.round(m*p*100)/100)}`:`${m}+ folhas: ${brl(p)} cada`).join(" · "); });
 
 // carrinho: {id: quantidade}, salvo no navegador do cliente
-let tipo="Todos", cart={}, estado="Todos", ordem="cor", bolinha=-1; // bolinha: índice em BOLINHAS, -1 = todas as cores
+let alvo="", tipo="Todos", cart={}, estado="Todos", ordem="cor", bolinha=-1; // bolinha: índice em BOLINHAS, -1 = todas as cores
 try { tipo = localStorage.getItem("tremd-tipo") || "Todos";
   const c=localStorage.getItem("tremd-cart");
   if (c) cart=JSON.parse(c)||{}; else JSON.parse(localStorage.getItem("tremd-pick")||"[]").forEach(id=>cart[id]=1);
@@ -1782,7 +1785,7 @@ function render(){
     .sort((a,b)=>st(a)-st(b)||(ordem==="preco"?0:perto(a)-perto(b))||(ordem==="preco"?(a.preco??Infinity)-(b.preco??Infinity)||0:0)||(DE_COR.has(a.cat)&&DE_COR.has(b.cat)?porCor(a,b):0)||a.tipo.localeCompare(b.tipo)||(a.preco??Infinity)-(b.preco??Infinity)||a.nome.localeCompare(b.nome,"pt-BR"));
   const ccTxt=f=>{ if(f.preco==null||f.preco<20||ESG.has(f.id)||/sem juros/.test(f.parc||"")) return ""; const a=cartao(f.preco,1), b=cartao(f.preco,CARTAO.max);
     return `<span class="parc cred">💳 Crédito ${brl(a.tot)}<br>ou até <b>${b.n}x de ${brl(b.par)}</b></span>`; };
-  const card=f=>`<article class="card${picked.has(f.id)?" sel":""}${ESG.has(f.id)?" esg":""}" data-id="${f.id}">
+  const card=f=>`<article class="card${picked.has(f.id)?" sel":""}${ESG.has(f.id)?" esg":""}${f.id===alvo?" alvo":""}" data-id="${f.id}">${f.id===alvo?'<span class="alvo-tag">A cor que você escolheu</span>':""}
       ${ESTOQUE[f.id]>0&&!ESG.has(f.id)?stage(f).replace(/<\/div>$/,`<span class="un-tag">${String(ESTOQUE[f.id]).padStart(2,"0")} un.</span></div>`):stage(f)}${ESG.has(f.id)?`<span class="esg-tag">${esgTxt(f)}</span>`:CHEG.has(f.id)?`<span class="cheg-tag">Chegando${CHEG_ATE[f.id]?`<small>previsão até ${CHEG_ATE[f.id]}</small>`:""}</span>`:NOVO.has(f.id)?'<span class="cheg-tag novo-tag">Praticamente novo</span>':PESO.has(f.id)?'<span class="cheg-tag novo-tag peso-tag">Consultar peso</span>':""}
       <div class="info">
         ${NOVIDADE.has(f.id)&&!ESG.has(f.id)&&!CHEG.has(f.id)?'<span class="nvd">Novidade</span>':""}
@@ -1993,8 +1996,14 @@ function toGrid(){ const h=document.querySelector("header.nav").offsetHeight; wi
 // início da lista: as bolinhas de cor, quando aparecem, ou a própria lista
 function topoLista(){ return ($("cores").hidden?grid:$("cores")).getBoundingClientRect().top; }
 renderChips(); render(); updateBar();
-// vindo da paleta de cores (cores/pla/, cores/petg/): ?busca=PLA*-024 já abre com a busca feita
-(()=>{ const b=new URLSearchParams(location.search).get("busca"); if(!b) return; q.value=b.slice(0,60); history.replaceState(null,"",location.pathname); q.dispatchEvent(new Event("input")); })();
+// vindo da paleta de cores (cores/pla/, cores/petg/): ?cor=FIL-055 abre a lista do material (PLA ou PETG) já parada na cor escolhida, com contorno, sem filtrar: as outras cores ficam em volta (Thiago, 29/12)
+(()=>{ const f=BYID[new URLSearchParams(location.search).get("cor")]; if(!f) return;
+  history.replaceState(null,"",location.pathname); try{localStorage.setItem("tremd-ativo",Date.now())}catch(e){} // veio agora: não perguntar se quer manter o filtro
+  alvo=f.id; tipo=f.tipo; estado="Todos"; bolinha=-1; ordem="cor"; renderChips(); render();
+  if("scrollRestoration" in history) history.scrollRestoration="manual";
+  let mexeu=false; ["pointerdown","wheel","touchmove","keydown"].forEach(t=>addEventListener(t,()=>{mexeu=true},{once:true,passive:true}));
+  const vai=()=>{ const c=grid.querySelector(".card.alvo"); if(!c||mexeu) return; window.scrollTo({top:c.getBoundingClientRect().top+window.scrollY-document.querySelector("header.nav").offsetHeight-22,behavior:"instant"}); };
+  vai(); [150,500,1200].forEach(t=>setTimeout(vai,t)); addEventListener("load",vai); })();
 // vindo da página de um filamento (botão Comprar): põe 1 no carrinho e abre o carrinho
 (()=>{ const id=new URLSearchParams(location.search).get("comprar"); if(!id||!BYID[id]||ESG.has(id)) return; if(SEM_JUROS[id]) pg=String(SEM_JUROS[id]); if(!cart[id]) setQ(id,1); history.replaceState(null,"",location.pathname); openCart(); })();
 $("leadf").addEventListener("submit",e=>{ e.preventDefault(); const f=e.target, nome=f.nome.value.trim(), int=f.interesse.value.trim();

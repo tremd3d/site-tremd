@@ -200,7 +200,7 @@ for (const [tipo, outro] of [["PLA", "PETG"], ["PETG", "PLA"]]) {
   const temos = l => l.filter(f => f.tipo === tipo && st(f) === 0).sort(D.porCor);
   const rolos = temos(D.F.filter(f => f.cat === "Filamentos")), frac = temos(D.P.filter(f => f.cat === "Fracionados"));
   const linhas = (c, comFrac) => Math.ceil(rolos.length / c) + (comFrac ? Math.ceil(frac.length / c) : 0) || 1;
-  const dado = f => ({ c: codF(f), i: amostra(f), h: f.hex || "#999", u: f.cat === "Fracionados" ? `/?busca=${encodeURIComponent(codF(f))}` : "/" + arq(f), n: nomeCurto(f) });
+  const dado = f => ({ c: codF(f), i: amostra(f), h: f.hex || "#999", u: `/?cor=${f.id}`, n: nomeCurto(f) });
   const li = o => `<li><a href="${o.u}" title="${esc(o.n)}" aria-label="${esc(`${o.c}, ${o.n}`)}"><i style="background-color:${o.h}${o.i ? `;background-image:url(${o.i})` : ""}"></i><b>${o.c}</b></a></li>`;
   const R1 = rolos.map(dado), R2 = frac.map(dado), dir = `cores/${tipo.toLowerCase()}`, tit = `Cores de ${tipo} em estoque | TremD`, d1 = "Veja as cores, toque na que gostou ou procure pelo código no site.";
   fs.mkdirSync(path.join(RAIZ, dir), { recursive: true });
