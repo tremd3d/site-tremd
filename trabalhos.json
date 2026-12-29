@@ -1,6 +1,7 @@
 {
   "ajuda": "Trabalhos da página impressao-3d-montes-claros.html, na ordem em que aparecem. id = código do post no Instagram. img/trabalhos/<id>.jpg é a foto; video: true usa também img/trabalhos/<id>.mp4. inteira: true mostra a foto inteira, sem cortar. fora = posts que não entram (promoção de filamento, datas etc.).",
   "trabalhos": [
+    {"id": "DhiJR1uhii8", "url": "https://www.instagram.com/reel/DhiJR1uhii8/", "titulo": "Marcadores de livro em relevo", "tipo": "Lembrancinha ou brinde", "video": true},
     {"id": "Dhd7fGXO8uQ", "url": "https://www.instagram.com/reel/Dhd7fGXO8uQ/", "titulo": "Quadro do Cruzeiro em relevo", "tipo": "Foto ou imagem que vira quadro", "video": true},
     {"id": "DgxPoZIRgvA", "url": "https://www.instagram.com/reel/DgxPoZIRgvA/", "titulo": "Mascote do time com nome e número", "tipo": "Presente personalizado", "video": true},
     {"id": "DhAZtdpRPOp", "url": "https://www.instagram.com/reel/DhAZtdpRPOp/", "titulo": "Nossa Senhora porta-vela", "tipo": "Decoração"},
