@@ -38,7 +38,7 @@
 }
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
-.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: var(--larg, 1120px); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 
 header { background: #fff; border-bottom: 4px solid var(--orange); }
 header .wrap { padding-block: 22px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; }
@@ -67,7 +67,7 @@ main .wrap { padding-block: 24px 140px; }
 @media (max-width: 600px) { .toolbar { gap: 8px; padding: 8px 0; } .toolbar .chip { font-size: 13px; padding: 5px 11px; } .toolbar .search input { padding-top: 8px; padding-bottom: 8px; } }
 .toolbar .search { flex: 1 1 220px; }
 #grid { scroll-margin-top: 130px; }
-.toolbar.fix { position: fixed; top: 0; left: 0; right: 0; padding-left: max(16px, calc((100% - 1120px) / 2)); padding-right: max(16px, calc((100% - 1120px) / 2)); }
+.toolbar.fix { position: fixed; top: 0; left: 0; right: 0; padding-left: max(16px, calc((100% - var(--larg, 1120px)) / 2)); padding-right: max(16px, calc((100% - var(--larg, 1120px)) / 2)); }
 .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { font: 600 14px var(--body); border: 1.5px solid var(--ink); background: transparent; color: var(--ink); padding: 7px 14px; border-radius: 999px; cursor: pointer; }
@@ -96,6 +96,14 @@ main .wrap { padding-block: 24px 140px; }
 .grid.fileira { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 244px; overflow-x: auto; overscroll-behavior-x: contain; padding: 3px 3px 10px; margin: -3px -3px 0; scrollbar-width: thin; }
 @media (max-width: 600px) { .grid.fileira { grid-auto-columns: 162px; margin-right: -16px; padding-right: 16px; scrollbar-width: none; } .grid.fileira::-webkit-scrollbar { display: none; } }
 .grid.fileira:has(.alvo) { padding-top: 16px; }
+.kit-l { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; width: 100%; min-height: 44px; padding: 7px 9px; font: 600 12.5px/1.25 var(--body); text-align: left; color: #0d6b39; background: #eaf6ef; border: 1px solid #b9dfc8; border-radius: 10px; cursor: pointer; }
+.kit-f { display: flex; align-items: center; gap: 4px; } .kit-f i { font-style: normal; font-weight: 800; }
+.kit-f img { width: 38px; height: 38px; object-fit: cover; border-radius: 7px; background: #fff; border: 1px solid #d5e9dc; }
+.kit-t { flex: 1 1 96px; } .kit-t b { display: block; font: 800 14px/1.3 var(--display); }
+.kit-l.on { justify-content: center; font-weight: 700; }
+.kit-l:hover { border-color: #128a4a; } .kit-l:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+/* PRÉVIA C: página mais larga no computador, com cards um pouco maiores */
+@media (min-width: 1200px) { .largo { --larg: min(94vw, 1640px); } .largo .grid:not(.fileira) { grid-template-columns: repeat(auto-fill, minmax(262px, 1fr)); } .largo .grid.fileira { grid-auto-columns: 276px; } }
 .fim-esg { font: 800 18px var(--display); margin: 34px 0 12px; padding-top: 18px; border-top: 1.5px solid var(--line); color: var(--muted); }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
@@ -1816,7 +1824,11 @@ const DE_COR = new Set(["Filamentos","Fracionados","Kits"]);
 const TRILHO={"Filamentos":"Rolos avulsos"}, CORES=["verde","preto","laranja","preto","laranja","preto","laranja","preto"];
 // kits numa fileira só, até tocar em "Ver todos"
 let kitsTodos=false;
-const PREVIA_A=new URLSearchParams(location.search).get("v")==="a"; // PRÉVIA: opção A, só o cabeçalho. Tirar antes de publicar
+const PREVIA=new URLSearchParams(location.search).get("v"), PREVIA_A=PREVIA==="a"; if(PREVIA==="c") document.documentElement.classList.add("largo"); // PRÉVIA: "a" = só o cabeçalho; "c" = B + kit no card do rolo. Tirar antes de publicar
+// kit oferecido no próprio card do rolo avulso (Thiago, 29/12): só um por rolo; 2 iguais vem antes, depois o mais barato. Outlet fica de fora: a linha dele já diz o preço do par, de qualquer cor
+const kitDe=f=>PREVIA!=="c"||f.cat!=="Filamentos"||st(f)!==0?null:KITS.filter(k=>st(k)===0&&!k.semPreco&&!kitOutlet(k)&&k.rolos[f.id]).sort((a,b)=>b.rolos[f.id]-a.rolos[f.id]||a.pix-b.pix)[0]||null;
+const kitBt=(f,k)=>{ const o=Object.keys(k.rolos).find(id=>id!==f.id), ft=id=>(REAL_PRIMEIRO.has(id)?[REAL[id],IMG[id]]:[IMG[id],REAL[id]]).flatMap(x=>x||[])[0];
+  return `<button class="kit-l${cart[k.id]?" on":""}" type="button" data-kit="${k.id}">${cart[k.id]?"✓ Kit no pedido":`<span class="kit-f">${[f.id,o||f.id].map(id=>`<img src="${ft(id)}" alt="" loading="lazy">`).join("<i>+</i>")}</span><span class="kit-t">${o?`Kit com 1 ${BYID[o].nome}`:"Kit com 2 iguais"}<b>${brl(k.pix)} no Pix</b></span>`}</button>`; };
 function render(){
   const rolagem=grid.querySelector(".fileira")?.scrollLeft||0;
   const terms=norm(q.value.trim()).split(/\s+/).filter(Boolean);
@@ -1839,8 +1851,9 @@ function render(){
         ${f.info?`<details class="det"><summary>Ver especificações e vantagens</summary><ul>${f.info.map(t=>`<li>${t}</li>`).join("")}</ul></details>`:""}
       </div>
       ${baixou(f)&&!ESG.has(f.id)?`<div class="baixou"><span><i aria-hidden="true">▼</i> Baixou de preço</span><s>era ${brl(baixou(f))}</s></div>`:""}
-      <div class="foot"><div class="price${ccTxt(f)||(f.rolos&&!f.semPreco)?" pixp":""}">${f.preco==null?(CHEG.has(f.id)?`<small>R$</small>???<span class="parc">Preço na chegada</span>`:`<span class="comb">A combinar</span>`):f.rolos?`<s class="de">${brl(f.preco)}</s><small>R$</small>${num(f.pix)}<span class="no-pix">no Pix</span>`:`<small>R$</small>${num(f.preco)}${ccTxt(f)?'<span class="no-pix">no Pix</span>':""}`}${ccTxt(f)}${f.parc?`<span class="parc">${f.parc}</span>`:""}${pbOk(f)&&!f.semPreco&&!ESG.has(f.id)?`<span class="parc progp">🔥 Leve 2 ou mais pretos/brancos: 5% off no Pix${brindeOk()?` · ${BRINDE.rolos}+ ganha brinde`:""}</span>`:""}${OUTLET.has(f.id)&&!ESG.has(f.id)?`<span class="parc progp">Leve 2 Outlet de qualquer cor: ${brl(OUTLET_PAR)} no Pix</span>`:""}</div>
+      <div class="foot"><div class="price${ccTxt(f)||(f.rolos&&!f.semPreco)?" pixp":""}">${f.preco==null?(CHEG.has(f.id)?`<small>R$</small>???<span class="parc">Preço na chegada</span>`:`<span class="comb">A combinar</span>`):f.rolos?`<s class="de">${brl(f.preco)}</s><small>R$</small>${num(f.pix)}<span class="no-pix">no Pix</span>`:`<small>R$</small>${num(f.preco)}${ccTxt(f)?'<span class="no-pix">no Pix</span>':""}`}${ccTxt(f)}${f.parc?`<span class="parc">${f.parc}</span>`:""}${pbOk(f)&&!f.semPreco&&!ESG.has(f.id)&&!kitDe(f)?`<span class="parc progp">🔥 Leve 2 ou mais pretos/brancos: 5% off no Pix${brindeOk()?` · ${BRINDE.rolos}+ ganha brinde`:""}</span>`:""}${OUTLET.has(f.id)&&!ESG.has(f.id)?`<span class="parc progp">Leve 2 Outlet de qualquer cor: ${brl(OUTLET_PAR)} no Pix</span>`:""}</div>
         ${ESG.has(f.id)?`<button class="pick" type="button" disabled>${esgTxt(f)}</button>`:picked.has(f.id)?stepper(f):`<button class="pick" type="button">${CHEG.has(f.id)?"Reservar":"Quero"}</button>`}</div>
+        ${kitDe(f)?kitBt(f,kitDe(f)):""}
         ${(CHEG.has(f.id)||ESG.has(f.id))&&f.cat!=="Fracionados"?`<button class="avise" type="button">Avise-me quando chegar</button>`:""}
     </article>`;
   // disponíveis e chegando em sequência; esgotados/vendidos vão todos para o final da página
@@ -1983,6 +1996,7 @@ $("cores-x").addEventListener("click",()=>{ bolinha=-1; render(); toGrid(); });
 chips.addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return; tipo=b.dataset.t; try{localStorage.setItem("tremd-tipo",tipo)}catch(e){} renderChips(); render(); toGrid(); });
 grid.addEventListener("click",e=>{ const q=e.target.closest(".qty button"); if(q){ const id=q.closest(".qty").dataset.id; setQ(id,(cart[id]||0)+ +q.dataset.d); return; }
   if(e.target.closest(".shr-f")) return mandarFiltro();
+  const kb=e.target.closest("[data-kit]"); if(kb){ const k=kb.dataset.kit, id=kb.closest(".card").dataset.id; if(cart[k]) return openCart(); if(cart[id]>1) cart[id]--; else delete cart[id]; return setQ(k,1); } // o rolo que já estava no pedido entra no kit
   if(e.target.closest("[data-kits]")){ kitsTodos=!kitsTodos; render(); if(!kitsTodos) toGrid(); grid.querySelector("[data-kits]")?.focus({preventScroll:true}); return; }
   const sh=e.target.closest(".shr"); if(sh) return mandar(BYID[sh.closest(".card").dataset.id]);
   const av=e.target.closest(".avise"); if(av) return abrirAvise(av.closest(".card").dataset.id);
