@@ -326,6 +326,14 @@ main .wrap { padding-block: 24px 140px; }
 #avise-dlg button { font: 700 14px var(--body); border-radius: 999px; padding: 9px 16px; cursor: pointer; border: 1.5px solid var(--ink); background: #fff; }
 #avise-dlg button[type=submit] { background: var(--orange); border-color: var(--orange); }
 #avise-dlg .ok { color: #2e7d32; font-weight: 700; }
+/* filtro esquecido (28/12): aviso preso embaixo do cabeçalho depois de 5 min sem mexer. Lógica no fim do arquivo */
+#volta-f { position: absolute; z-index: 1; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); box-sizing: border-box; width: max-content; max-width: calc(100% - 20px); display: flex; align-items: center; gap: 10px 16px; background: #fff; border: 1.5px solid var(--line); border-left: 5px solid var(--orange); border-radius: 14px; padding: 10px 12px 10px 14px; box-shadow: 0 14px 34px rgba(0,0,0,.25); }
+#volta-f[hidden] { display: none; }
+#volta-f p { margin: 0; font-size: 14px; line-height: 1.35; min-width: 0; overflow-wrap: anywhere; }
+#volta-f .bt { display: flex; gap: 8px; flex: none; }
+#volta-f button { font: 700 14px var(--body); border-radius: 999px; padding: 9px 16px; cursor: pointer; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); white-space: nowrap; }
+#volta-f button.lf { background: var(--orange); border-color: var(--orange); }
+@media (max-width: 560px) { #volta-f { width: calc(100% - 20px); flex-direction: column; align-items: stretch; } #volta-f .bt button { flex: 1; } }
 /* "Como conheceu a TremD?" (18/12): cartão no canto, não trava o site. Respondeu = some de vez (localStorage tremd-origem). Pular = volta na próxima visita (sessionStorage). */
 #origem { position: fixed; z-index: 35; right: 16px; bottom: var(--orig-b, 16px); width: min(360px, calc(100vw - 32px)); background: #fff; border: 1.5px solid var(--line); border-top: 5px solid var(--orange); border-radius: 16px; padding: 16px 16px 12px; box-shadow: 0 18px 44px rgba(0,0,0,.25); animation: orig-in .35s ease-out; }
 #origem[hidden] { display: none; }
@@ -825,6 +833,7 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
     <select class="ordenar" id="ordenar" aria-label="Ordenar produtos"><option value="cor">Por cor</option><option value="preco">Menor preço</option></select>
     <label class="search"><input id="q" type="search" placeholder="Buscar cor, marca…" aria-label="Buscar produto, cor ou marca"></label>
   </div>
+  <div id="volta-f" role="status" hidden></div>
 </header>
 
 <section class="hero" id="inicio" aria-roledescription="carrossel" aria-label="Destaques">
@@ -2081,6 +2090,40 @@ document.addEventListener("keydown",e=>{ if(e.key!=="ArrowLeft"&&e.key!=="ArrowR
   <p id="avise-msg" style="margin:10px 0 0" hidden></p>
   <div class="row"><button type="button" id="avise-x">Fechar</button><button type="submit" id="avise-go">Quero ser avisado</button></div>
 </form></dialog>
+<script>
+// Filtro esquecido (Thiago, 28/12): 5 min sem mexer no site, ou voltando depois disso, com filtro ou busca ligados, pergunta se mantém ou limpa. Não mexe no carrinho nem na ordenação.
+(() => {
+  const PARADO = 5 * 60e3, CHAVE = "tremd-ativo", box = $("volta-f");
+  const guarda = () => { try { localStorage.setItem(CHAVE, ultimo); } catch (e) {} };
+  // filtros ligados agora, com o nome que o cliente vê (a bolinha de cor entra quando existir na página)
+  const ligados = () => [tipo !== "Todos" && tipo, typeof bolinha !== "undefined" && bolinha >= 0 && BOLINHAS[bolinha][0], estado !== "Todos" && estado, q.value.trim() && `busca “${q.value.trim()}”`].filter(Boolean);
+  // última vez que a pessoa mexeu; ao abrir o site, vale a visita anterior (sem registro = visita antiga)
+  let ultimo = 0, salvo = 0, visto = "";
+  try { ultimo = +localStorage.getItem(CHAVE) || 0; } catch (e) {}
+  const fecha = () => { box.hidden = true; };
+  function confere() {
+    if (!box.hidden || document.hidden || Date.now() - ultimo < PARADO) return;
+    const l = ligados(); if (!l.length || document.querySelector("dialog[open], .cart-bg:not([hidden])")) return;
+    visto = l.join(" · ");
+    box.innerHTML = '<p>Você ainda está vendo só: <b></b></p><div class="bt"><button type="button">Manter filtro</button><button type="button" class="lf">Limpar filtro</button></div>';
+    box.querySelector("b").textContent = visto; box.hidden = false;
+  }
+  // confere antes de anotar: o toque que "acorda" a página parada também conta como volta
+  const mexeu = () => { confere(); ultimo = Date.now(); if (ultimo - salvo > 5000) { salvo = ultimo; guarda(); } };
+  ["pointerdown", "keydown", "wheel", "touchmove"].forEach(t => addEventListener(t, mexeu, { passive: true, capture: true }));
+  box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; fecha(); ultimo = Date.now(); guarda();
+    if (!b.classList.contains("lf")) return;
+    tipo = estado = "Todos"; q.value = ""; if (typeof bolinha !== "undefined") bolinha = -1;
+    try { localStorage.setItem("tremd-tipo", tipo); } catch (er) {}
+    grid.style.minHeight = ""; renderChips(); chips.scrollLeft = 0; render();
+    if (grid.getBoundingClientRect().top < 0) toGrid(); });
+  // trocou o filtro por conta própria: o aviso perde o sentido e some
+  ["click", "input"].forEach(t => document.addEventListener(t, () => setTimeout(() => { if (!box.hidden && ligados().join(" · ") !== visto) fecha(); })));
+  document.addEventListener("visibilitychange", () => { if (document.hidden) guarda(); else confere(); });
+  addEventListener("pageshow", confere);
+  setInterval(confere, 15000);
+})();
+</script>
 <aside id="origem" hidden aria-labelledby="origem-t">
   <button type="button" class="x" id="origem-x" aria-label="Pular por agora">&times;</button>
   <h3 id="origem-t">Como você conheceu a TremD?</h3>
