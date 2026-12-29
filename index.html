@@ -93,9 +93,20 @@ main .wrap { padding-block: 24px 140px; }
 .cab button { order: 2; font: 700 13px/1 var(--body); color: var(--ink); background: none; border: 0; padding: 10px 0 10px 4px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .cab button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 /* kits numa fileira só, de lado, para os rolos avulsos aparecerem logo abaixo */
-.grid.fileira { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 244px; overflow-x: auto; overscroll-behavior-x: contain; padding: 3px 3px 10px; margin: -3px -3px 0; scrollbar-width: thin; }
-@media (max-width: 600px) { .grid.fileira { grid-auto-columns: 162px; margin-right: -16px; padding-right: 16px; scrollbar-width: none; } .grid.fileira::-webkit-scrollbar { display: none; } }
+.grid.fileira { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: var(--col); overflow-x: auto; overscroll-behavior-x: contain; padding: 3px 3px 10px; margin: -3px -3px 0; scrollbar-width: none; }
+.grid.fileira::-webkit-scrollbar { display: none; }
+.rolw { --col: 244px; position: relative; }
+@media (max-width: 600px) { .rolw { --col: 162px; } .grid.fileira { margin-right: -16px; padding-right: 16px; } }
 .grid.fileira:has(.alvo) { padding-top: 16px; }
+/* barra da fileira de kits (Thiago, 29/12: mais visível): desenhada aqui porque o celular esconde a dele */
+.rol { margin-top: -4px; } .rol[hidden] { display: none; }
+.rol button { position: absolute; z-index: 5; top: calc(var(--col) / 2 - 22px); width: 44px; height: 44px; display: grid; place-items: center; padding: 0 0 3px; font: 800 26px/1 var(--display); color: var(--ink); background: var(--orange); border: 2px solid #fff; border-radius: 50%; box-shadow: 0 3px 10px rgba(0,0,0,.28); cursor: pointer; }
+.rol button[data-rol="-1"] { left: -8px; } .rol button[data-rol="1"] { right: -8px; }
+.rol button:disabled { display: none; }
+.rol button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.rol-t { height: 32px; display: flex; align-items: center; cursor: grab; touch-action: none; } .rol-t:active { cursor: grabbing; }
+.rol-t span { position: relative; width: 100%; height: 10px; border-radius: 999px; background: #dedad4; }
+.rol-t i { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: var(--orange); }
 .kit-l { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; width: 100%; min-height: 44px; padding: 7px 9px; font: 600 12.5px/1.25 var(--body); text-align: left; color: #0d6b39; background: #eaf6ef; border: 1px solid #b9dfc8; border-radius: 10px; cursor: pointer; }
 .kit-f { display: flex; align-items: center; gap: 4px; } .kit-f i { font-style: normal; font-weight: 800; }
 .kit-f img { width: 38px; height: 38px; object-fit: cover; border-radius: 7px; background: #fff; border: 1px solid #d5e9dc; }
@@ -103,7 +114,7 @@ main .wrap { padding-block: 24px 140px; }
 .kit-l.on { justify-content: center; font-weight: 700; }
 .kit-l:hover { border-color: #128a4a; } .kit-l:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 /* página mais larga no computador, com cards um pouco maiores */
-@media (min-width: 1200px) { :root { --larg: min(94vw, 1640px); } .grid:not(.fileira) { grid-template-columns: repeat(auto-fill, minmax(262px, 1fr)); } .grid.fileira { grid-auto-columns: 276px; } }
+@media (min-width: 1200px) { :root { --larg: min(94vw, 1640px); } .grid:not(.fileira) { grid-template-columns: repeat(auto-fill, minmax(262px, 1fr)); } .rolw { --col: 276px; } }
 .fim-esg { font: 800 18px var(--display); margin: 34px 0 12px; padding-top: 18px; border-top: 1.5px solid var(--line); color: var(--muted); }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
@@ -1822,6 +1833,10 @@ function stage(f){
 const DE_COR = new Set(["Filamentos","Fracionados","Kits"]);
 // nome no cabeçalho do bloco (quando muda) e cores, na ordem de CATS
 const TRILHO={"Filamentos":"Rolos avulsos"}, CORES=["verde","preto","laranja","preto","laranja","preto","laranja","preto"];
+// barra e setas da fileira de kits acompanham a rolagem
+function rolBar(){ const fl=grid.querySelector(".fileira"), b=grid.querySelector(".rol"); if(!fl||!b) return; const max=fl.scrollWidth-fl.clientWidth, i=b.querySelector("i"), w=fl.clientWidth/fl.scrollWidth;
+  b.hidden=max<8; i.style.width=w*100+"%"; i.style.left=(max>0?Math.max(0,Math.min(1,fl.scrollLeft/max)):0)*(1-w)*100+"%";
+  b.querySelector('[data-rol="-1"]').disabled=fl.scrollLeft<4; b.querySelector('[data-rol="1"]').disabled=fl.scrollLeft>max-4; }
 // kits numa fileira só, até tocar em "Ver todos"
 let kitsTodos=false;
 // kit oferecido no próprio card do rolo avulso (Thiago, 29/12): só um por rolo; 2 iguais vem antes, depois o mais barato. Outlet fica de fora: a linha dele já diz o preço do par, de qualquer cor
@@ -1857,11 +1872,12 @@ function render(){
     </article>`;
   // disponíveis e chegando em sequência; esgotados/vendidos vão todos para o final da página
   const bloco=(c,it,cor)=>{ const pode=c==="Kits"&&cor!=="cinza"&&it.length>2&&list.some(f=>f.cat!=="Kits"&&st(f)<2), fil=pode&&!kitsTodos;
-    return `<section class="faixa"><div class="cab ${cor}"><h2>${TRILHO[c]||c}</h2><span class="n">${it.length}</span>${pode?`<button type="button" data-kits aria-expanded="${kitsTodos}">${fil?"Ver todos":"Mostrar menos"}</button>`:""}</div><div class="grid${fil?" fileira":""}"${fil?' tabindex="0" role="group" aria-label="Kits, role para o lado"':""}>${it.map(card).join("")}</div></section>`; };
+    return `<section class="faixa"><div class="cab ${cor}"><h2>${TRILHO[c]||c}</h2><span class="n">${it.length}</span>${pode?`<button type="button" data-kits aria-expanded="${kitsTodos}">${fil?"Ver todos":"Mostrar menos"}</button>`:""}</div>${fil?'<div class="rolw">':""}<div class="grid${fil?" fileira":""}"${fil?' tabindex="0" role="group" aria-label="Kits, role para o lado"':""}>${it.map(card).join("")}</div>${fil?'<div class="rol"><button type="button" data-rol="-1" aria-label="Ver kits anteriores">‹</button><div class="rol-t" aria-hidden="true"><span><i></i></span></div><button type="button" data-rol="1" aria-label="Ver mais kits">›</button></div></div>':""}</section>`; };
   const fila=(l,esg)=>CATS.map(([c],i)=>{ const it=l.filter(f=>f.cat===c); return (it.length?bloco(c,it,esg?"cinza":CORES[i%CORES.length]):"")+(!esg&&c==="Serviços"&&!terms.length&&list.some(f=>f.cat===c)?PORTF:""); }).join("");
   const vivos=list.filter(f=>st(f)<2), esgs=list.filter(f=>st(f)===2), cat=CATS.find(([c])=>c===tipo);
   grid.innerHTML=!list.length?"":`<div class="hint-l"><p class="hint">${cat?cat[1]+" ":""}Toque em <b>Quero</b> para montar seu pedido.</p>${temFiltro()?`<button class="shr-f" type="button">${ICO_SHR}Compartilhar filtro</button>`:""}</div>${ordem==="preco"&&vivos.some(f=>f.cat==="Fracionados")?`<p class="hint"><b>Fracionados:</b> o preço é do rolo inteiro, que tem menos de 1 kg. Compare o peso no nome, porque o menor preço nem sempre é o mais barato por quilo.</p>`:""}${tipo==="Fracionados"&&!terms.length?CARR:""}${fila(vivos)}${esgs.length?`${vivos.length?'<p class="fim-esg">Esgotados e vendidos</p>':""}${fila(esgs,true)}`:""}`;
   if(rolagem){ const fl=grid.querySelector(".fileira"); if(fl) fl.scrollLeft=rolagem; }
+  rolBar();
   empty.hidden=list.length>0;
   if(!list.length) empty.textContent=terms.length?"Nenhum produto com esse nome. Tenta outra cor ou me chama no WhatsApp.":`Nenhum item ${estado==="Chegando"?"chegando":estado==="Esgotados"?"esgotado":"disponível"} ${bolinha<0?"nesta categoria. Toque em Todos para ver tudo":`em ${BOLINHAS[bolinha][0].toLowerCase()} aqui. Toque em Limpar para ver todas as cores`}.`;
 }
@@ -2030,6 +2046,11 @@ q.addEventListener("input",()=>{ clearTimeout(qT); qT=setTimeout(()=>{
   if(!qRolou && q.value.trim()){ qRolou=true; const h=document.querySelector("header.nav").offsetHeight, top=topoLista();
     if(top>h+40||top<h-40) window.scrollTo({top: top+window.scrollY-h-8, behavior:"instant"}); }
 }, 250); });
+grid.addEventListener("scroll",e=>{ if(e.target.classList?.contains("fileira")) rolBar(); },true); addEventListener("resize",rolBar);
+grid.addEventListener("click",e=>{ const b=e.target.closest("[data-rol]"); if(!b) return; const fl=grid.querySelector(".fileira"), c=fl.firstElementChild.offsetWidth+parseFloat(getComputedStyle(fl).columnGap); fl.scrollBy({left:b.dataset.rol*Math.max(1,Math.floor(fl.clientWidth/c))*c,behavior:"smooth"}); });
+{ let puxa=null; const vai=e=>{ const fl=grid.querySelector(".fileira"), t=puxa.t.getBoundingClientRect(), w=puxa.i.offsetWidth; fl.scrollLeft=(e.clientX-t.left-puxa.d)/(t.width-w)*(fl.scrollWidth-fl.clientWidth); };
+  grid.addEventListener("pointerdown",e=>{ const a=e.target.closest(".rol-t"); if(!a) return; const i=a.querySelector("i"), r=i.getBoundingClientRect(), dentro=e.clientX>=r.left&&e.clientX<=r.right; puxa={t:a.firstElementChild,i,d:dentro?e.clientX-r.left:r.width/2}; a.setPointerCapture(e.pointerId); vai(e); });
+  grid.addEventListener("pointermove",e=>{ if(puxa) vai(e); }); ["pointerup","pointercancel"].forEach(t=>addEventListener(t,()=>{puxa=null})); }
 grid.addEventListener("scroll",e=>{ const sl=e.target; if(!sl.classList||!sl.classList.contains("slides")) return; const k=Math.round(sl.scrollLeft/sl.clientWidth); sl.parentElement.querySelectorAll(".dots i").forEach((d,n)=>d.classList.toggle("on",n===k)); }, true);
 function copyTxt(txt,ok,ok2){ const t=$("toast"); const show=m=>{t.textContent=m;t.hidden=false;setTimeout(()=>t.hidden=true,1800)};
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>show(ok)).catch(()=>{ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");show(ok2)}catch(e){show("Não deu para copiar")} ta.remove(); }); }
