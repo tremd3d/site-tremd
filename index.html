@@ -310,6 +310,8 @@ main .wrap { padding-block: 24px 140px; }
 .stage:has(.un-tag) figcaption { bottom: 36px; }
 .un-tag { position: absolute; bottom: 8px; left: 8px; z-index: 2; font: 800 12px var(--display); color: #fff; background: rgba(33,33,33,.82); padding: 3px 8px; border-radius: 6px; letter-spacing: .03em; }
 .meta .cod { font-weight: 700; color: var(--ink, #222); }
+/* fica no texto, não na foto: não pode tampar o selo PLA/PETG (Thiago, 28/12) */
+.nvd { align-self: flex-start; font: 800 10px var(--display); letter-spacing: .06em; text-transform: uppercase; color: #2e7d32; background: #e8f5e9; padding: 2px 7px; border-radius: 5px; }
 .cheg-tag.novo-tag { background: #2e7d32; font-size: 11px; letter-spacing: .06em; }
 .cheg-tag.novo-tag.peso-tag { background: #1565c0; }
 .cheg-tag { position: absolute; top: 22px; left: -8px; z-index: 3; background: #ef6c00; color: #fff; font: 800 13px var(--display); letter-spacing: .12em; text-transform: uppercase; padding: 6px 16px; transform: rotate(-8deg); box-shadow: 0 4px 10px rgba(0,0,0,.25); pointer-events: none; }
@@ -1715,8 +1717,9 @@ function render(){
   const ccTxt=f=>{ if(f.preco==null||f.preco<20||ESG.has(f.id)||/sem juros/.test(f.parc||"")) return ""; const a=cartao(f.preco,1), b=cartao(f.preco,CARTAO.max);
     return `<span class="parc cred">💳 Crédito ${brl(a.tot)}<br>ou até <b>${b.n}x de ${brl(b.par)}</b></span>`; };
   const card=f=>`<article class="card${picked.has(f.id)?" sel":""}${ESG.has(f.id)?" esg":""}" data-id="${f.id}">
-      ${ESTOQUE[f.id]>0&&!ESG.has(f.id)?stage(f).replace(/<\/div>$/,`<span class="un-tag">${String(ESTOQUE[f.id]).padStart(2,"0")} un.</span></div>`):stage(f)}${ESG.has(f.id)?`<span class="esg-tag">${esgTxt(f)}</span>`:CHEG.has(f.id)?`<span class="cheg-tag">Chegando${CHEG_ATE[f.id]?`<small>previsão até ${CHEG_ATE[f.id]}</small>`:""}</span>`:NOVIDADE.has(f.id)?'<span class="cheg-tag novo-tag nvd-tag">Novidade</span>':NOVO.has(f.id)?'<span class="cheg-tag novo-tag">Praticamente novo</span>':PESO.has(f.id)?'<span class="cheg-tag novo-tag peso-tag">Consultar peso</span>':""}
+      ${ESTOQUE[f.id]>0&&!ESG.has(f.id)?stage(f).replace(/<\/div>$/,`<span class="un-tag">${String(ESTOQUE[f.id]).padStart(2,"0")} un.</span></div>`):stage(f)}${ESG.has(f.id)?`<span class="esg-tag">${esgTxt(f)}</span>`:CHEG.has(f.id)?`<span class="cheg-tag">Chegando${CHEG_ATE[f.id]?`<small>previsão até ${CHEG_ATE[f.id]}</small>`:""}</span>`:NOVO.has(f.id)?'<span class="cheg-tag novo-tag">Praticamente novo</span>':PESO.has(f.id)?'<span class="cheg-tag novo-tag peso-tag">Consultar peso</span>':""}
       <div class="info">
+        ${NOVIDADE.has(f.id)&&!ESG.has(f.id)&&!CHEG.has(f.id)?'<span class="nvd">Novidade</span>':""}
         <div class="nm">${f.nome}</div>
         <div class="meta">${f.tipo} · ${f.marca}${cod(f)?` · <span class="cod">${cod(f)}</span>`:""}</div>
         ${f.rolos?`<div class="hexrow">${Object.keys(f.rolos).map(id=>`<span class="sw" style="background:${BYID[id].hex}"></span>`).join("")}2 rolos de 1 kg${f.semPreco?"":`<span class="tag">−${kitOutlet(f)?brl(f.preco-f.pix):"5%"} no Pix</span>`}</div>`:f.hex?`<div class="hexrow"><span class="sw" style="background:${f.hex}"></span>${f.hex}<span class="tag">${LABEL[f.acab]}</span></div>`:`<div class="desc">${f.desc||""}</div>`}
