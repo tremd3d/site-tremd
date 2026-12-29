@@ -169,6 +169,85 @@ ${tipos.map(t => `<section><h2>Filamento ${t} em Montes Claros</h2><ul class="li
 </main>${rodape}<script src="/origem.js"></script></body></html>
 `);
 
+// paleta de cores: cores/pla/ e cores/petg/, um link para cada material (Thiago, 29/12). Só o que está em estoque: vendeu, some sozinho.
+// Fora do menu, do Google (noindex) e do sitemap: é para mandar o link no WhatsApp. A amostra vem de img/cor/<id>.jpg (tools/recortar-cores.py); sem ela, entra o tom do cadastro.
+const LOGO = (() => { const i = html.indexOf("M8516 6337"), a = html.lastIndexOf("<svg", i); return html.slice(a, html.indexOf("</svg>", i) + 6); })();
+const nomeCurto = f => f.nome.replace(/ · .*| \([^)]*\)/g, "").replace(/^Outlet /, "").replace(/ Safira e Dourado|Hyper Speed ?/g, "").replace("Tricolor Silk Ametista,", "Tricolor").trim();
+const vazios = [];
+const amostra = f => { const s = `img/cor/${f.id}.jpg`; if (fs.existsSync(path.join(RAIZ, s))) return "/" + s; vazios.push(cod(f)); return ""; };
+const codF = f => cod(f).replace("-", f.cat === "Fracionados" ? "*-" : "-");
+const PALETA_CSS = `*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:#fff;color:#111;font:16px/1.4 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.w{max-width:620px;margin:0 auto;padding:0 10px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:3px solid #f7931e}
+header svg{display:block;height:38px;width:auto}.ab{display:flex;gap:6px}.ab a{font-weight:800;font-size:16px;text-decoration:none;color:#111;border:2px solid #111;border-radius:999px;padding:6px 14px}.ab a[aria-current]{background:#111;color:#fff}
+h1{font-size:17px;line-height:1.25;margin:8px 2px 7px;font-weight:800}h1 small{font-weight:500;font-size:13.5px;color:#5d5a55;display:block}
+h2{font-size:16px;margin:16px 2px 7px;font-weight:800}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:7px 6px}
+li a{display:block;text-align:center;text-decoration:none;color:#111;border-radius:10px}li a:focus-visible{outline:3px solid #f7931e;outline-offset:2px}
+li i{display:block;height:clamp(46px,13vw,80px);border-radius:10px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px #0003}
+.bola li i{width:clamp(46px,13vw,80px);margin:0 auto;border-radius:50%}
+li b{display:block;font-size:clamp(11.5px,3.2vw,15px);line-height:1.25;font-weight:800;margin-top:2px;white-space:nowrap;letter-spacing:-.2px}
+.n{font-size:13.5px;color:#5d5a55;margin:12px 2px}.ir{display:block;text-align:center;background:#f7931e;color:#111;font-weight:800;font-size:17px;text-decoration:none;border-radius:12px;padding:13px;margin:12px 0 8px}
+#img{display:block;width:100%;font:700 15px/1 inherit;font-family:inherit;background:#fff;color:#111;border:2px solid #111;border-radius:12px;padding:12px;margin:0 0 22px;cursor:pointer}`;
+fs.rmSync(path.join(RAIZ, "cores"), { recursive: true, force: true });
+for (const [tipo, outro] of [["PLA", "PETG"], ["PETG", "PLA"]]) {
+  const temos = l => l.filter(f => f.tipo === tipo && st(f) === 0).sort(D.porCor);
+  const rolos = temos(D.F.filter(f => f.cat === "Filamentos")), frac = temos(D.P.filter(f => f.cat === "Fracionados"));
+  const dado = f => ({ c: codF(f), i: amostra(f), h: f.hex || "#999", u: f.cat === "Fracionados" ? `/?busca=${encodeURIComponent(codF(f))}` : "/" + arq(f), n: nomeCurto(f) });
+  const li = o => `<li><a href="${o.u}" title="${esc(o.n)}" aria-label="${esc(`${o.c}, ${o.n}`)}"><i style="background-color:${o.h}${o.i ? `;background-image:url(${o.i})` : ""}"></i><b>${o.c}</b></a></li>`;
+  const R1 = rolos.map(dado), R2 = frac.map(dado), dir = `cores/${tipo.toLowerCase()}`, tit = `Cores de ${tipo} em estoque | TremD`, d1 = "Veja as cores, toque na que gostou ou procure pelo código no site.";
+  fs.mkdirSync(path.join(RAIZ, dir), { recursive: true });
+  fs.writeFileSync(path.join(RAIZ, dir, "index.html"), `<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${tit}</title><meta name="description" content="${d1}"><meta name="robots" content="noindex"><meta name="theme-color" content="#f7931e">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="TremD Impressões 3D"><meta property="og:title" content="${tit}"><meta property="og:description" content="${d1}">
+<meta property="og:url" content="${SITE}/${dir}/"><meta property="og:image" content="${SITE}/img/cor/previa-${tipo.toLowerCase()}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap">
+<style>${PALETA_CSS}</style></head><body><div class="w">
+<header><a href="/" aria-label="TremD, ir para o site">${LOGO}</a><nav class="ab" aria-label="Material"><a href="/cores/pla/"${tipo === "PLA" ? ' aria-current="page"' : ""}>PLA</a><a href="/cores/petg/"${tipo === "PETG" ? ' aria-current="page"' : ""}>PETG</a></nav></header>
+<main><h1>${rolos.length} opções de ${tipo} em estoque <small>Toque na cor para ver preço e detalhes</small></h1>
+<ul>${R1.map(li).join("")}</ul>
+${R2.length ? `<h2>Fracionados (menos de 1 kg)</h2><ul>${R2.map(li).join("")}</ul>` : ""}
+<p class="n">Cores próximas do real. Podem variar um pouco conforme a tela e o lote.</p>
+<a class="ir" href="/">Ver o site completo</a><button id="img" type="button">Baixar como imagem</button></main></div>
+<script>
+// monta a imagem para o WhatsApp com o que está na página agora
+const T=${JSON.stringify(tipo)}, L=${JSON.stringify(R1.map(({ c, i, h }) => [c, i, h])).replace(/</g, "\\u003c")};
+document.getElementById("img").addEventListener("click", async e => {
+  const b=e.currentTarget, t0=b.textContent; b.disabled=true; b.textContent="Montando a imagem...";
+  try {
+    const car=s=>new Promise(r=>{ if(!s) return r(null); const m=new Image(); m.onload=()=>r(m); m.onerror=()=>r(null); m.src=s; });
+    if(document.fonts) await Promise.all(["800 34px Inter","700 34px Inter"].map(f=>document.fonts.load(f).catch(()=>{})));
+    const svg=document.querySelector("header svg").cloneNode(true); svg.setAttribute("xmlns","http://www.w3.org/2000/svg"); svg.setAttribute("width",332); svg.setAttribute("height",120);
+    const logo=await car("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg.outerHTML.replace(/var\\(--logo-ink,\\s*#111\\)/g,"#111")));
+    const fs=await Promise.all(L.map(x=>car(x[1]))), C=5, lin=Math.ceil(L.length/C), W=1200, M=22, G=14, cw=(W-2*M-(C-1)*G)/C, top=136, pe=86;
+    const cel=Math.max(130,Math.min(270,Math.floor((1600-top-pe-10)/lin))), ha=cel-52, H=top+lin*cel+pe+10;
+    const cv=document.createElement("canvas"); cv.width=W; cv.height=H; const x=cv.getContext("2d");
+    x.fillStyle="#fff"; x.fillRect(0,0,W,H); if(logo) x.drawImage(logo,M,8,288,104);
+    const F="Inter,Arial,sans-serif"; x.fillStyle="#111"; x.textAlign="right"; x.font="800 66px "+F; x.fillText(T,W-M,66);
+    x.font="500 27px "+F; x.fillStyle="#444"; x.fillText("em estoque em "+new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}),W-M,102);
+    x.fillStyle="#f7931e"; x.fillRect(0,118,W,6);
+    L.forEach(([c,,h],k)=>{ const X=M+k%C*(cw+G), Y=top+Math.floor(k/C)*cel, m=fs[k];
+      x.save(); x.beginPath(); x.roundRect(X,Y,cw,ha,14); x.clip(); x.fillStyle=h; x.fillRect(X,Y,cw,ha);
+      if(m){ const r=Math.max(cw/m.width,ha/m.height), sw=cw/r, sh=ha/r; x.drawImage(m,(m.width-sw)/2,(m.height-sh)/2,sw,sh,X,Y,cw,ha); } x.restore();
+      x.beginPath(); x.roundRect(X+.5,Y+.5,cw-1,ha-1,14); x.strokeStyle="#0003"; x.stroke();
+      x.fillStyle="#111"; x.textAlign="center"; x.font="800 36px "+F; x.fillText(c,X+cw/2,Y+ha+37); });
+    x.fillStyle="#111"; x.fillRect(0,H-pe,W,pe); x.font="700 32px "+F; x.textAlign="left";
+    const a="Busque o código em ", z="tremd3d.com.br", wa=x.measureText(a).width, wz=x.measureText(z).width, x0=(W-wa-wz)/2;
+    x.fillStyle="#fff"; x.fillText(a,x0,H-32); x.fillStyle="#f7931e"; x.fillText(z,x0+wa,H-32);
+    const bl=await new Promise(r=>cv.toBlob(r,"image/jpeg",.93)), nome="cores-"+T.toLowerCase()+"-tremd.jpg", arq=new File([bl],nome,{type:"image/jpeg"});
+    const toque=matchMedia("(pointer:coarse)").matches;
+    if(toque&&navigator.canShare&&navigator.canShare({files:[arq]})){ try{ await navigator.share({files:[arq]}); b.disabled=false; b.textContent=t0; return; }catch(er){ if(er.name==="AbortError"){ b.disabled=false; b.textContent=t0; return; } } }
+    const u=document.createElement("a"); u.href=URL.createObjectURL(bl); u.download=nome; document.body.appendChild(u); u.click(); u.remove(); setTimeout(()=>URL.revokeObjectURL(u.href),60000);
+    b.textContent=t0;
+  } catch(er){ b.textContent="Não deu para montar. Toque para tentar de novo"; }
+  b.disabled=false;
+});
+</script><script src="/origem.js"></script></body></html>
+`);
+}
+if (vazios.length) console.log("paleta sem amostra de cor (usa o tom do cadastro):", vazios.join(" "));
+
 // feed do Google Merchant Center (só rolos cheios com foto; chegando/esgotado vão como out_of_stock)
 const itensFeed = fil.filter(f => !f.semPreco && fotos(f.id).length).sort(ordem);
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

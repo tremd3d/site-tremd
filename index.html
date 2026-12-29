@@ -1993,6 +1993,8 @@ function toGrid(){ const h=document.querySelector("header.nav").offsetHeight; wi
 // início da lista: as bolinhas de cor, quando aparecem, ou a própria lista
 function topoLista(){ return ($("cores").hidden?grid:$("cores")).getBoundingClientRect().top; }
 renderChips(); render(); updateBar();
+// vindo da paleta de cores (cores/pla/, cores/petg/): ?busca=PLA*-024 já abre com a busca feita
+(()=>{ const b=new URLSearchParams(location.search).get("busca"); if(!b) return; q.value=b.slice(0,60); history.replaceState(null,"",location.pathname); q.dispatchEvent(new Event("input")); })();
 // vindo da página de um filamento (botão Comprar): põe 1 no carrinho e abre o carrinho
 (()=>{ const id=new URLSearchParams(location.search).get("comprar"); if(!id||!BYID[id]||ESG.has(id)) return; if(SEM_JUROS[id]) pg=String(SEM_JUROS[id]); if(!cart[id]) setQ(id,1); history.replaceState(null,"",location.pathname); openCart(); })();
 $("leadf").addEventListener("submit",e=>{ e.preventDefault(); const f=e.target, nome=f.nome.value.trim(), int=f.interesse.value.trim();
