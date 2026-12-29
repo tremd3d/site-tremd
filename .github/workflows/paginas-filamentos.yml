@@ -21,7 +21,7 @@ jobs:
       - name: Salva se mudou e pede nova publicação
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          git add -A filamento feed-google.xml sitemap.xml
+          git add -A filamento cores feed-google.xml sitemap.xml
           if git diff --cached --quiet; then echo "nada mudou"; exit 0; fi
           git -c user.name="tremd-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Atualiza páginas dos filamentos e feed do Google"
           git pull --rebase origin main && git push origin HEAD:main
