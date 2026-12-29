@@ -1643,7 +1643,7 @@ const PROJETO = new Set(["FIL-067","FIL-080"]);
 const esgTxt = f => f.cat==="Fracionados" ? "Vendido" : "Esgotado";
 // chegando: faixa laranja, dá para reservar pelo WhatsApp
 // chegando: previsão = 1º dia do prazo do vendedor + 1 dia (regra do Thiago, 18/12). "" = sem data
-const CHEG_ATE = {"FIL-153":"","FIL-146":"30/12","FIL-145":"03/01","FIL-143":"08/01","FIL-063":"03/01","FIL-074":"04/01","FIL-075":"04/01","FIL-083":"04/01","FIL-103":"29/12","FIL-122":"29/12","FIL-123":"29/12","FIL-124":"29/12","FIL-125":"29/12","FIL-126":"29/12","FIL-127":"29/12","FIL-128":"29/12","FIL-129":"29/12","FIL-130":"29/12","FIL-131":"29/12"};
+const CHEG_ATE = {"FIL-153":"","FIL-146":"30/12","FIL-145":"03/01","FIL-143":"08/01","FIL-063":"03/01","FIL-074":"04/01","FIL-075":"04/01","FIL-083":"04/01","FIL-103":"29/12"};
 // kit segue o rolo: se algum rolo está chegando, o kit também (vale a previsão mais tardia; sem data se algum rolo não tiver)
 KITS.forEach(k=>{ const ch=Object.keys(k.rolos).filter(id=>id in CHEG_ATE); if(!ch.length) return;
   const ds=ch.map(id=>CHEG_ATE[id]); const dm=d=>{const [a,b]=d.split("/").map(Number); return (b<12?b+12:b)*100+a;};
@@ -1653,7 +1653,7 @@ const CHEG = new Set(Object.keys(CHEG_ATE));
 const NOVIDADE_ATE = new Date("2027-01-12T23:59:59-03:00");
 const NOVIDADE = new Set(new Date() <= NOVIDADE_ATE ? ["FIL-095","FIL-096","FIL-097","FIL-098","FIL-099","FIL-100","FIL-101","FIL-107","FIL-108","FIL-115","FIL-116","FIL-117","FIL-118","FIL-119","FIL-120","FIL-121","FIL-132","FIL-133","FIL-134","FIL-135","FIL-136","FIL-137","FIL-138","FIL-139","FIL-140","FIL-141","FIL-142","FIL-144","FIL-147","FIL-148","FIL-149","FIL-150","FIL-152"] : []);
 // cores novas depois de 28/12: cada uma com a sua data (15 dias após chegar)
-for (const [id,ate] of Object.entries({"FIL-106":"2027-01-13","FIL-102":"2027-01-13"})) if (new Date() <= new Date(ate+"T23:59:59-03:00")) NOVIDADE.add(id);
+for (const [id,ate] of Object.entries({"FIL-106":"2027-01-13","FIL-131":"2027-01-13","FIL-130":"2027-01-13","FIL-129":"2027-01-13","FIL-128":"2027-01-13","FIL-127":"2027-01-13","FIL-126":"2027-01-13","FIL-125":"2027-01-13","FIL-124":"2027-01-13","FIL-123":"2027-01-13","FIL-122":"2027-01-13","FIL-102":"2027-01-13"})) if (new Date() <= new Date(ate+"T23:59:59-03:00")) NOVIDADE.add(id);
 const NOVO = new Set(["FRA-018","FRA-027","FRA-035"]);
 // rolos em uso: peso muda, cliente confirma no WhatsApp.
 const PESO = new Set(["FRA-036"]);
