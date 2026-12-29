@@ -349,12 +349,6 @@
 <g:availability>in_stock</g:availability><g:price>100.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Kilofi</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Branco</g:color><g:material>PLA</g:material>
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
-<item><g:id>FIL-143</g:id><g:title>Filamento PLA Branco Masterprint 1,75 mm 1 kg</g:title>
-<g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento sólido. Pronta entrega em Montes Claros – MG.</g:description>
-<g:link>https://tremd3d.com.br/filamento/pla-branco-masterprint-fil-143.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-143.jpg</g:image_link>
-<g:availability>out_of_stock</g:availability><g:price>100.00 BRL</g:price><g:condition>new</g:condition>
-<g:brand>Masterprint</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Branco</g:color><g:material>PLA</g:material>
-<g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-066</g:id><g:title>Filamento PLA Branco Off White Velvet (aveludado) Voolt 1,75 mm 1 kg</g:title>
 <g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento fosco. Pronta entrega em Montes Claros – MG.</g:description>
 <g:link>https://tremd3d.com.br/filamento/pla-branco-off-white-velvet-aveludado-voolt-fil-066.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-066.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-066-real.jpg</g:additional_image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-066-real2.jpg</g:additional_image_link>
@@ -451,40 +445,64 @@
 <g:availability>in_stock</g:availability><g:price>130.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Prisma</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Marrom</g:color><g:material>PLA</g:material>
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
+<item><g:id>FIL-128</g:id><g:title>Filamento PLA Matte Azul Sól3D 1,75 mm 1 kg</g:title>
+<g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento fosco. Pronta entrega em Montes Claros – MG.</g:description>
+<g:link>https://tremd3d.com.br/filamento/pla-matte-azul-sol3d-fil-128.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-128.jpg</g:image_link>
+<g:availability>in_stock</g:availability><g:price>115.00 BRL</g:price><g:condition>new</g:condition>
+<g:brand>Sól3D</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Matte Azul</g:color><g:material>PLA</g:material>
+<g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-122</g:id><g:title>Filamento PLA Matte Branco Sól3D 1,75 mm 1 kg</g:title>
 <g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento fosco. Pronta entrega em Montes Claros – MG.</g:description>
 <g:link>https://tremd3d.com.br/filamento/pla-matte-branco-sol3d-fil-122.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-122.jpg</g:image_link>
-<g:availability>out_of_stock</g:availability><g:price>115.00 BRL</g:price><g:condition>new</g:condition>
+<g:availability>in_stock</g:availability><g:price>115.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Sól3D</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Matte Branco</g:color><g:material>PLA</g:material>
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-124</g:id><g:title>Filamento PLA Matte Cinza Sól3D 1,75 mm 1 kg</g:title>
 <g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento fosco. Pronta entrega em Montes Claros – MG.</g:description>
 <g:link>https://tremd3d.com.br/filamento/pla-matte-cinza-sol3d-fil-124.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-124.jpg</g:image_link>
-<g:availability>out_of_stock</g:availability><g:price>115.00 BRL</g:price><g:condition>new</g:condition>
+<g:availability>in_stock</g:availability><g:price>115.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Sól3D</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Matte Cinza</g:color><g:material>PLA</g:material>
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-131</g:id><g:title>Filamento PLA Matte Dourado Sól3D 1,75 mm 1 kg</g:title>
 <g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento fosco. Pronta entrega em Montes Claros – MG.</g:description>
 <g:link>https://tremd3d.com.br/filamento/pla-matte-dourado-sol3d-fil-131.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-131.jpg</g:image_link>
-<g:availability>out_of_stock</g:availability><g:price>115.00 BRL</g:price><g:condition>new</g:condition>
+<g:availability>in_stock</g:availability><g:price>115.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Sól3D</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Matte Dourado</g:color><g:material>PLA</g:material>
+<g:product_type>Filamentos &gt; PLA</g:product_type></item>
+<item><g:id>FIL-125</g:id><g:title>Filamento PLA Matte Marrom Sól3D 1,75 mm 1 kg</g:title>
+<g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento fosco. Pronta entrega em Montes Claros – MG.</g:description>
+<g:link>https://tremd3d.com.br/filamento/pla-matte-marrom-sol3d-fil-125.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-125.jpg</g:image_link>
+<g:availability>in_stock</g:availability><g:price>115.00 BRL</g:price><g:condition>new</g:condition>
+<g:brand>Sól3D</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Matte Marrom</g:color><g:material>PLA</g:material>
+<g:product_type>Filamentos &gt; PLA</g:product_type></item>
+<item><g:id>FIL-126</g:id><g:title>Filamento PLA Matte Pele Sól3D 1,75 mm 1 kg</g:title>
+<g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento fosco. Também procurado como bege nude skin. Pronta entrega em Montes Claros – MG.</g:description>
+<g:link>https://tremd3d.com.br/filamento/pla-matte-pele-sol3d-fil-126.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-126.jpg</g:image_link>
+<g:availability>in_stock</g:availability><g:price>115.00 BRL</g:price><g:condition>new</g:condition>
+<g:brand>Sól3D</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Matte Pele</g:color><g:material>PLA</g:material>
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-130</g:id><g:title>Filamento PLA Matte Prata Sól3D 1,75 mm 1 kg</g:title>
 <g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento fosco. Pronta entrega em Montes Claros – MG.</g:description>
 <g:link>https://tremd3d.com.br/filamento/pla-matte-prata-sol3d-fil-130.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-130.jpg</g:image_link>
-<g:availability>out_of_stock</g:availability><g:price>115.00 BRL</g:price><g:condition>new</g:condition>
+<g:availability>in_stock</g:availability><g:price>115.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Sól3D</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Matte Prata</g:color><g:material>PLA</g:material>
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-123</g:id><g:title>Filamento PLA Matte Preto Sól3D 1,75 mm 1 kg</g:title>
 <g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento fosco. Pronta entrega em Montes Claros – MG.</g:description>
 <g:link>https://tremd3d.com.br/filamento/pla-matte-preto-sol3d-fil-123.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-123.jpg</g:image_link>
-<g:availability>out_of_stock</g:availability><g:price>115.00 BRL</g:price><g:condition>new</g:condition>
+<g:availability>in_stock</g:availability><g:price>115.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Sól3D</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Matte Preto</g:color><g:material>PLA</g:material>
+<g:product_type>Filamentos &gt; PLA</g:product_type></item>
+<item><g:id>FIL-129</g:id><g:title>Filamento PLA Matte Verde Sól3D 1,75 mm 1 kg</g:title>
+<g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento fosco. Pronta entrega em Montes Claros – MG.</g:description>
+<g:link>https://tremd3d.com.br/filamento/pla-matte-verde-sol3d-fil-129.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-129.jpg</g:image_link>
+<g:availability>in_stock</g:availability><g:price>125.00 BRL</g:price><g:condition>new</g:condition>
+<g:brand>Sól3D</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Matte Verde</g:color><g:material>PLA</g:material>
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-127</g:id><g:title>Filamento PLA Matte Vermelho Sól3D 1,75 mm 1 kg</g:title>
 <g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento fosco. Pronta entrega em Montes Claros – MG.</g:description>
 <g:link>https://tremd3d.com.br/filamento/pla-matte-vermelho-sol3d-fil-127.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-127.jpg</g:image_link>
-<g:availability>out_of_stock</g:availability><g:price>115.00 BRL</g:price><g:condition>new</g:condition>
+<g:availability>in_stock</g:availability><g:price>115.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Sól3D</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Matte Vermelho</g:color><g:material>PLA</g:material>
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-148</g:id><g:title>Filamento PLA Outlet Marrom (o tom pode variar no rolo) Voolt 1,75 mm 1 kg</g:title>
@@ -534,12 +552,6 @@
 <g:link>https://tremd3d.com.br/filamento/pla-preto-xd3d-fil-071.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-071.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-071-real.jpg</g:additional_image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-071-real2.jpg</g:additional_image_link>
 <g:availability>in_stock</g:availability><g:price>90.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>XD3D</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Preto</g:color><g:material>PLA</g:material>
-<g:product_type>Filamentos &gt; PLA</g:product_type></item>
-<item><g:id>FIL-063</g:id><g:title>Filamento PLA Preto Hyper (alta velocidade) Creality 1,75 mm 1 kg</g:title>
-<g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento sólido. Pronta entrega em Montes Claros – MG.</g:description>
-<g:link>https://tremd3d.com.br/filamento/pla-preto-hyper-alta-velocidade-creality-fil-063.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-063.jpg</g:image_link>
-<g:availability>out_of_stock</g:availability><g:price>105.00 BRL</g:price><g:condition>new</g:condition>
-<g:brand>Creality</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Preto Hyper (alta velocidade)</g:color><g:material>PLA</g:material>
 <g:product_type>Filamentos &gt; PLA</g:product_type></item>
 <item><g:id>FIL-086</g:id><g:title>Filamento PLA Rosa Importado 1,75 mm 1 kg</g:title>
 <g:description>O PLA é o filamento mais fácil de imprimir: quase não empena, tem pouco cheiro e dá ótimo acabamento. Ideal para peças decorativas, miniaturas, protótipos, brinquedos e lembrancinhas. Rolo de 1 kg, 1,75 mm, acabamento sólido. Pronta entrega em Montes Claros – MG.</g:description>
