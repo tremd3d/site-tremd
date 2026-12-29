@@ -157,6 +157,21 @@ for (const [antiga, id] of Object.entries(ANTIGAS)) {
 `);
 }
 
+// fracionados: endereço curto para o botão de compartilhar (Thiago, 29/12). Mostra a foto na prévia do WhatsApp e abre a lista do site parada nele.
+// Fora do Google (noindex) e do sitemap. Sem canonical nem meta refresh, para o WhatsApp não trocar a foto pela da página inicial.
+const frac = D.P.filter(f => f.cat === "Fracionados");
+for (const f of frac) {
+  const nome = `Filamento ${f.tipo} ${f.nome} ${f.marca} (fracionado)`, u = `${SITE}/filamento/${f.id.toLowerCase()}.html`, destino = `/?cor=${f.id}&link=1`, img = fotos(f.id)[0] || "img/PRT-001.jpg";
+  const sit = D.ESG.has(f.id) ? "Vendido." : f.preco != null ? `${brl(f.preco)} no Pix.` : "Valor a combinar.";
+  const desc = `${sit} TremD, Montes Claros – MG.`;
+  fs.writeFileSync(path.join(RAIZ, `filamento/${f.id.toLowerCase()}.html`), `<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(nome)} | TremD</title><meta name="robots" content="noindex"><meta name="description" content="${esc(desc)}">
+<meta property="og:type" content="product"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="TremD Impressões 3D"><meta property="og:title" content="${esc(nome)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${u}"><meta property="og:image" content="${SITE}/${img}">
+<script>location.replace(${JSON.stringify(destino)})</script></head>
+<body><p><a href="${esc(destino)}">Ver ${esc(nome)} no site da TremD</a></p></body></html>
+`);
+}
+
 // lista de todos os filamentos
 const tipos = [...new Set(fil.map(f => f.tipo))];
 const ldLista = { "@context": "https://schema.org", "@type": "ItemList", "name": "Filamentos 3D em Montes Claros", "itemListElement": fil.filter(f => !D.ESG.has(f.id)).sort(ordemLista).map((f, i) => ({ "@type": "ListItem", "position": i + 1, "url": url(f) })) };
