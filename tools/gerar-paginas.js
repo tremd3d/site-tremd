@@ -176,23 +176,30 @@ const nomeCurto = f => f.nome.replace(/ · .*| \([^)]*\)/g, "").replace(/^Outlet
 const vazios = [];
 const amostra = f => { const s = `img/cor/${f.id}.jpg`; if (fs.existsSync(path.join(RAIZ, s))) return "/" + s; vazios.push(cod(f)); return ""; };
 const codF = f => cod(f).replace("-", f.cat === "Fracionados" ? "*-" : "-");
+// Só o menu do site em cima e as cores (Thiago, 29/12): a altura da amostra se ajusta para caber tudo numa tela. --l6/--l8/--l10 = quantas linhas dá com 6, 8 ou 10 colunas.
 const PALETA_CSS = `*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:#fff;color:#111;font:16px/1.4 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.w{max-width:620px;margin:0 auto;padding:0 10px}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:3px solid #f7931e}
-header svg{display:block;height:38px;width:auto}.ab{display:flex;gap:6px}.ab a{font-weight:800;font-size:16px;text-decoration:none;color:#111;border:2px solid #111;border-radius:999px;padding:6px 14px}.ab a[aria-current]{background:#111;color:#fff}
-h1{font-size:17px;line-height:1.25;margin:8px 2px 7px;font-weight:800}h1 small{font-weight:500;font-size:13.5px;color:#5d5a55;display:block}
-h2{font-size:16px;margin:16px 2px 7px;font-weight:800}
-ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:7px 6px}
-li a{display:block;text-align:center;text-decoration:none;color:#111;border-radius:10px}li a:focus-visible{outline:3px solid #f7931e;outline-offset:2px}
-li i{display:block;height:clamp(46px,13vw,80px);border-radius:10px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px #0003}
-.bola li i{width:clamp(46px,13vw,80px);margin:0 auto;border-radius:50%}
-li b{display:block;font-size:clamp(11.5px,3.2vw,15px);line-height:1.25;font-weight:800;margin-top:2px;white-space:nowrap;letter-spacing:-.2px}
-.n{font-size:13.5px;color:#5d5a55;margin:12px 2px}.ir{display:block;text-align:center;background:#f7931e;color:#111;font-weight:800;font-size:17px;text-decoration:none;border-radius:12px;padding:13px;margin:12px 0 8px}
-#img{display:block;width:100%;font:700 15px/1 inherit;font-family:inherit;background:#fff;color:#111;border:2px solid #111;border-radius:12px;padding:12px;margin:0 0 22px;cursor:pointer}`;
+.w{max-width:1180px;margin:0 auto;padding:0 8px}
+header{border-bottom:3px solid #f7931e}header .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 14px;padding-top:6px}
+header svg{display:block;height:32px;width:auto}.ab{display:flex;gap:6px}.ab a{font-weight:800;font-size:15px;line-height:1.2;text-decoration:none;color:#111;border:2px solid #111;border-radius:999px;padding:4px 14px}.ab a[aria-current]{background:#111;color:#fff}
+.mn{order:2;flex:1 0 100%;display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding:5px 1px 6px}.mn::-webkit-scrollbar{display:none}.mn a{flex:none;color:#111;text-decoration:none;font-weight:700;font-size:13.5px;line-height:20px}.mn a:hover{color:#a85500}
+h1{font-size:14px;line-height:20px;margin:4px 2px;font-weight:800}h1 small{font-weight:500;font-size:12.5px;color:#5d5a55}
+h2{font-size:14px;line-height:20px;margin:8px 2px 4px;font-weight:800}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px 5px;--h:clamp(36px,calc((100svh - 104px)/var(--l6) - 21px),60px)}
+li a{display:block;text-align:center;text-decoration:none;color:#111;border-radius:9px}li a:focus-visible{outline:3px solid #f7931e;outline-offset:2px}
+li i{display:block;height:var(--h);border-radius:9px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px #0003}
+.bola li i{width:var(--h);max-width:100%;margin:0 auto;border-radius:50%}
+li b{display:block;font-size:clamp(10.5px,3vw,13px);line-height:16px;font-weight:800;white-space:nowrap;letter-spacing:-.3px}
+.n{font-size:13px;color:#5d5a55;margin:10px 2px}.bt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.bt>*{flex:1 1 200px;text-align:center;font:800 15px/1.2 Inter,system-ui,sans-serif;text-decoration:none;color:#111;border:2px solid #f7931e;background:#f7931e;border-radius:12px;padding:11px;cursor:pointer}.bt button{background:#fff;border-color:#111}
+@media(min-width:600px){ul{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px 10px;--h:clamp(44px,calc((100svh - 120px)/var(--l8) - 24px),72px)}li b{line-height:18px}}
+@media(min-width:900px){.w{padding:0 20px}header .w{flex-wrap:nowrap;padding-top:8px;padding-bottom:8px}header svg{height:40px}.mn{flex:1 1 auto;order:0;justify-content:center;gap:24px;padding:0}.mn a{font-size:15px}.ab{order:1}
+ul{grid-template-columns:repeat(10,minmax(0,1fr));gap:6px 12px;--h:clamp(40px,calc((100svh - 212px)/var(--l10) - 25px),84px)}li b{font-size:14px;line-height:19px}h1{font-size:17px;margin:8px 2px 6px;line-height:22px}h1 small{font-size:14px}
+.n{display:inline-block;margin:10px 16px 14px 2px}.bt{display:inline-flex;margin:8px 0 14px}.bt>*{flex:none;padding:8px 18px;font-size:14px}}`;
 fs.rmSync(path.join(RAIZ, "cores"), { recursive: true, force: true });
 for (const [tipo, outro] of [["PLA", "PETG"], ["PETG", "PLA"]]) {
   const temos = l => l.filter(f => f.tipo === tipo && st(f) === 0).sort(D.porCor);
   const rolos = temos(D.F.filter(f => f.cat === "Filamentos")), frac = temos(D.P.filter(f => f.cat === "Fracionados"));
+  const linhas = (c, comFrac) => Math.ceil(rolos.length / c) + (comFrac ? Math.ceil(frac.length / c) : 0) || 1;
   const dado = f => ({ c: codF(f), i: amostra(f), h: f.hex || "#999", u: f.cat === "Fracionados" ? `/?busca=${encodeURIComponent(codF(f))}` : "/" + arq(f), n: nomeCurto(f) });
   const li = o => `<li><a href="${o.u}" title="${esc(o.n)}" aria-label="${esc(`${o.c}, ${o.n}`)}"><i style="background-color:${o.h}${o.i ? `;background-image:url(${o.i})` : ""}"></i><b>${o.c}</b></a></li>`;
   const R1 = rolos.map(dado), R2 = frac.map(dado), dir = `cores/${tipo.toLowerCase()}`, tit = `Cores de ${tipo} em estoque | TremD`, d1 = "Veja as cores, toque na que gostou ou procure pelo código no site.";
@@ -203,13 +210,15 @@ for (const [tipo, outro] of [["PLA", "PETG"], ["PETG", "PLA"]]) {
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="TremD Impressões 3D"><meta property="og:title" content="${tit}"><meta property="og:description" content="${d1}">
 <meta property="og:url" content="${SITE}/${dir}/"><meta property="og:image" content="${SITE}/img/cor/previa-${tipo.toLowerCase()}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap">
-<style>${PALETA_CSS}</style></head><body><div class="w">
-<header><a href="/" aria-label="TremD, ir para o site">${LOGO}</a><nav class="ab" aria-label="Material"><a href="/cores/pla/"${tipo === "PLA" ? ' aria-current="page"' : ""}>PLA</a><a href="/cores/petg/"${tipo === "PETG" ? ' aria-current="page"' : ""}>PETG</a></nav></header>
-<main><h1>${rolos.length} opções de ${tipo} em estoque <small>Toque na cor para ver preço e detalhes</small></h1>
+<style>${PALETA_CSS}</style></head><body>
+<header><div class="w"><a href="/" aria-label="TremD, ir para o site">${LOGO}</a>
+<nav class="mn" aria-label="Site"><a href="/">Início</a><a href="/#produtos">Filamentos</a><a href="/impressao-3d-montes-claros.html">Nossos trabalhos</a><a href="/calculadora.html">Calculadora 3D</a><a href="/#contato">Contato</a></nav>
+<nav class="ab" aria-label="Material"><a href="/cores/pla/"${tipo === "PLA" ? ' aria-current="page"' : ""}>PLA</a><a href="/cores/petg/"${tipo === "PETG" ? ' aria-current="page"' : ""}>PETG</a></nav></div></header>
+<main class="w" style="--l6:${linhas(6, 0)};--l8:${linhas(8, 0)};--l10:${linhas(10, 1)}"><h1>${rolos.length} opções de ${tipo} <small>· toque na cor para ver o preço</small></h1>
 <ul>${R1.map(li).join("")}</ul>
 ${R2.length ? `<h2>Fracionados (menos de 1 kg)</h2><ul>${R2.map(li).join("")}</ul>` : ""}
 <p class="n">Cores próximas do real. Podem variar um pouco conforme a tela e o lote.</p>
-<a class="ir" href="/">Ver o site completo</a><button id="img" type="button">Baixar como imagem</button></main></div>
+<div class="bt"><a href="/">Ver o site completo</a><button id="img" type="button">Baixar como imagem</button></div></main>
 <script>
 // monta a imagem para o WhatsApp com o que está na página agora
 const T=${JSON.stringify(tipo)}, L=${JSON.stringify(R1.map(({ c, i, h }) => [c, i, h])).replace(/</g, "\\u003c")};
