@@ -133,6 +133,14 @@ main .wrap { padding-block: 24px 140px; }
 .info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .nm { font: 800 16px/1.2 var(--display); text-wrap: balance; }
 .meta { color: var(--muted); font-size: 13px; }
+.shr { float: right; width: 32px; height: 32px; margin: -2px -4px 2px 6px; padding: 0; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; position: relative; }
+.shr::after { content: ""; position: absolute; inset: -6px; } /* área de toque maior que o desenho */
+.shr:hover { background: var(--orange); border-color: var(--orange); }
+.shr:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.info:has(> .shr) { display: block; }
+.info:has(> .shr) > * + * { margin-top: 3px; }
+.info:has(> .shr) .nvd { display: table; margin-top: 0; }
+.info:has(> .shr) .hexrow { clear: both; }
 .hexrow { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .sw { width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgba(0,0,0,.2); flex: none; }
 .tag { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--orange-ink); background: var(--orange-soft); padding: 2px 7px; border-radius: 5px; margin-left: auto; white-space: nowrap; }
@@ -1642,7 +1650,7 @@ const brl = v => "R$ " + num(v);
 ALL.forEach(f=>{ const fx=FAIXAS[f.id]; if(fx) f.parc=fx.map(([m,p])=>m>=50?`${m} por ${brl(Math.round(m*p*100)/100)}`:`${m}+ folhas: ${brl(p)} cada`).join(" · "); });
 
 // carrinho: {id: quantidade}, salvo no navegador do cliente
-let alvo="", tipo="Todos", cart={}, estado="Todos", ordem="cor", bolinha=-1; // bolinha: índice em BOLINHAS, -1 = todas as cores
+let alvo="", tipo="Todos", cart={}, estado="Todos", ordem="cor", bolinha=-1; let alvoTxt="A cor que você escolheu"; // bolinha: índice em BOLINHAS, -1 = todas as cores
 try { tipo = localStorage.getItem("tremd-tipo") || "Todos";
   const c=localStorage.getItem("tremd-cart");
   if (c) cart=JSON.parse(c)||{}; else JSON.parse(localStorage.getItem("tremd-pick")||"[]").forEach(id=>cart[id]=1);
@@ -1733,6 +1741,16 @@ const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 // sinônimos de busca: quem procura "cinza" ou "silver" também acha os prata
 const SINON=f=>(/prata/i.test(f.nome)?" silver cinza":"")+(APELIDO[f.id]?" "+APELIDO[f.id]:"");
 
+// botão de compartilhar (Thiago, 29/12): manda só aquele filamento, com a foto dele na prévia do WhatsApp.
+// Rolo: página própria (filamento/...); fracionado: filamento/fra-001.html, que abre a lista parada nele. As duas saem de tools/gerar-paginas.js: o endereço daqui tem que ser igual ao "url" de lá.
+const podeMandar=f=>f.cat==="Fracionados"||(f.cat==="Filamentos"&&(f.preco!=null||f.semPreco));
+const slugF=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const linkDe=f=>`https://tremd3d.com.br/filamento/${f.cat==="Fracionados"?"":slugF(`${f.tipo} ${f.nome} ${f.marca}`)+"-"}${f.id.toLowerCase()}.html`;
+async function mandar(f){ const url=linkDe(f), title=`Filamento ${f.tipo} ${f.nome} ${f.marca}`;
+  // celular: abre a janela de compartilhar do aparelho (WhatsApp, Instagram...); computador: copia o link
+  if(navigator.share&&matchMedia("(pointer: coarse)").matches){ try{ await navigator.share({title,text:title,url}); return; }catch(e){ if(e.name==="AbortError") return; } }
+  copyTxt(url,"Link copiado. Cole no WhatsApp.","Link copiado. Cole no WhatsApp."); }
+
 function renderChips(){
   const FK=F.concat(KITS), opts=[["Todos",ALL.length],["Kits",KITS.length],["PLA",FK.filter(f=>f.tipo==="PLA").length],["PETG",FK.filter(f=>f.tipo==="PETG").length],["ABS",F.filter(f=>f.tipo==="ABS").length],["TPU",F.filter(f=>f.tipo==="TPU").length]].concat(CATS.filter(([c])=>c!=="Kits"&&c!=="Filamentos").map(([c])=>[c,P.filter(f=>f.cat===c).length]));
   chips.innerHTML=opts.map(([t,n])=>`<button class="chip" type="button" data-t="${t}" aria-pressed="${t===tipo}">${t}<span class="n">${n}</span></button>`).join("");
@@ -1785,9 +1803,9 @@ function render(){
     .sort((a,b)=>st(a)-st(b)||(ordem==="preco"?0:perto(a)-perto(b))||(ordem==="preco"?(a.preco??Infinity)-(b.preco??Infinity)||0:0)||(DE_COR.has(a.cat)&&DE_COR.has(b.cat)?porCor(a,b):0)||a.tipo.localeCompare(b.tipo)||(a.preco??Infinity)-(b.preco??Infinity)||a.nome.localeCompare(b.nome,"pt-BR"));
   const ccTxt=f=>{ if(f.preco==null||f.preco<20||ESG.has(f.id)||/sem juros/.test(f.parc||"")) return ""; const a=cartao(f.preco,1), b=cartao(f.preco,CARTAO.max);
     return `<span class="parc cred">💳 Crédito ${brl(a.tot)}<br>ou até <b>${b.n}x de ${brl(b.par)}</b></span>`; };
-  const card=f=>`<article class="card${picked.has(f.id)?" sel":""}${ESG.has(f.id)?" esg":""}${f.id===alvo?" alvo":""}" data-id="${f.id}">${f.id===alvo?'<span class="alvo-tag">A cor que você escolheu</span>':""}
+  const card=f=>`<article class="card${picked.has(f.id)?" sel":""}${ESG.has(f.id)?" esg":""}${f.id===alvo?" alvo":""}" data-id="${f.id}">${f.id===alvo?`<span class="alvo-tag">${alvoTxt}</span>`:""}
       ${ESTOQUE[f.id]>0&&!ESG.has(f.id)?stage(f).replace(/<\/div>$/,`<span class="un-tag">${String(ESTOQUE[f.id]).padStart(2,"0")} un.</span></div>`):stage(f)}${ESG.has(f.id)?`<span class="esg-tag">${esgTxt(f)}</span>`:CHEG.has(f.id)?`<span class="cheg-tag">Chegando${CHEG_ATE[f.id]?`<small>previsão até ${CHEG_ATE[f.id]}</small>`:""}</span>`:NOVO.has(f.id)?'<span class="cheg-tag novo-tag">Praticamente novo</span>':PESO.has(f.id)?'<span class="cheg-tag novo-tag peso-tag">Consultar peso</span>':""}
-      <div class="info">
+      <div class="info">${podeMandar(f)?`<button class="shr" type="button" title="Compartilhar este filamento" aria-label="Compartilhar ${f.tipo} ${escH(f.nome)}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>`:""}
         ${NOVIDADE.has(f.id)&&!ESG.has(f.id)&&!CHEG.has(f.id)?'<span class="nvd">Novidade</span>':""}
         <div class="nm">${f.nome}</div>
         <div class="meta">${f.tipo} · ${f.marca}${cod(f)?` · <span class="cod">${cod(f)}</span>`:""}</div>
@@ -1936,6 +1954,7 @@ $("cores-b").addEventListener("click",e=>{ const b=e.target.closest("button"); i
 $("cores-x").addEventListener("click",()=>{ bolinha=-1; render(); toGrid(); });
 chips.addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return; tipo=b.dataset.t; try{localStorage.setItem("tremd-tipo",tipo)}catch(e){} renderChips(); render(); toGrid(); });
 grid.addEventListener("click",e=>{ const q=e.target.closest(".qty button"); if(q){ const id=q.closest(".qty").dataset.id; setQ(id,(cart[id]||0)+ +q.dataset.d); return; }
+  const sh=e.target.closest(".shr"); if(sh) return mandar(BYID[sh.closest(".card").dataset.id]);
   const av=e.target.closest(".avise"); if(av) return abrirAvise(av.closest(".card").dataset.id);
   const b=e.target.closest(".pick"); if(!b) return; const id=b.closest(".card").dataset.id; setQ(id,1); });
 // Avise-me: o pedido chega por e-mail no Gmail da TremD, pelo servidor da loja (worker/src/avisos.js)
@@ -1997,9 +2016,9 @@ function toGrid(){ const h=document.querySelector("header.nav").offsetHeight; wi
 function topoLista(){ return ($("cores").hidden?grid:$("cores")).getBoundingClientRect().top; }
 renderChips(); render(); updateBar();
 // vindo da paleta de cores (cores/pla/, cores/petg/): ?cor=FIL-055 abre a lista do material (PLA ou PETG) já parada na cor escolhida, com contorno, sem filtrar: as outras cores ficam em volta (Thiago, 29/12)
-(()=>{ const f=BYID[new URLSearchParams(location.search).get("cor")]; if(!f) return;
+(()=>{ const u=new URLSearchParams(location.search), f=BYID[u.get("cor")], veioLink=u.has("link"); if(!f) return;
   history.replaceState(null,"",location.pathname); try{localStorage.setItem("tremd-ativo",Date.now())}catch(e){} // veio agora: não perguntar se quer manter o filtro
-  alvo=f.id; tipo=f.tipo; estado="Todos"; bolinha=-1; ordem="cor"; renderChips(); render();
+  if(veioLink) alvoTxt="Filamento do link"; alvo=f.id; tipo=f.tipo; estado="Todos"; bolinha=-1; ordem="cor"; renderChips(); render();
   if("scrollRestoration" in history) history.scrollRestoration="manual";
   let mexeu=false; ["pointerdown","wheel","touchmove","keydown"].forEach(t=>addEventListener(t,()=>{mexeu=true},{once:true,passive:true}));
   const vai=()=>{ const c=grid.querySelector(".card.alvo"); if(!c||mexeu) return; window.scrollTo({top:c.getBoundingClientRect().top+window.scrollY-document.querySelector("header.nav").offsetHeight-22,behavior:"instant"}); };
