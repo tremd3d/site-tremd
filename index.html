@@ -310,6 +310,8 @@ main .wrap { padding-block: 24px 140px; }
 .stage:has(.un-tag) figcaption { bottom: 36px; }
 .un-tag { position: absolute; bottom: 8px; left: 8px; z-index: 2; font: 800 12px var(--display); color: #fff; background: rgba(33,33,33,.82); padding: 3px 8px; border-radius: 6px; letter-spacing: .03em; }
 .meta .cod { font-weight: 700; color: var(--ink, #222); }
+/* fica no texto, não na foto: não pode tampar o selo PLA/PETG (Thiago, 28/12) */
+.nvd { align-self: flex-start; font: 800 10px var(--display); letter-spacing: .06em; text-transform: uppercase; color: #2e7d32; background: #e8f5e9; padding: 2px 7px; border-radius: 5px; }
 .cheg-tag.novo-tag { background: #2e7d32; font-size: 11px; letter-spacing: .06em; }
 .cheg-tag.novo-tag.peso-tag { background: #1565c0; }
 .cheg-tag { position: absolute; top: 22px; left: -8px; z-index: 3; background: #ef6c00; color: #fff; font: 800 13px var(--display); letter-spacing: .12em; text-transform: uppercase; padding: 6px 16px; transform: rotate(-8deg); box-shadow: 0 4px 10px rgba(0,0,0,.25); pointer-events: none; }
@@ -641,6 +643,18 @@ header.nav .toolbar .search input { padding-top: 8px; padding-bottom: 8px; }
 @media (min-width: 761px) { header.nav .toolbar .ordenar { margin-left: auto; } header.nav .toolbar .ordenar + .search { margin-left: 0; } }
 @media (max-width: 760px) { header.nav .toolbar .ordenar + .search { flex: 1 1 0; min-width: 0; } }
 @media (min-width: 761px) and (max-width: 1150px) { header.nav .toolbar .ordenar + .search { flex: 1 1 200px; } }
+/* bolinhas de cor em cima da lista (pedido do Thiago, 28/12). Ficam fora do cabeçalho fixo para não comer a tela do celular */
+.cores { margin: 0 0 14px; }
+.cores-t { display: flex; align-items: center; gap: 10px; min-height: 30px; font-size: 14px; color: var(--muted); margin: 0 0 4px; }
+.cores-t b { color: var(--ink); }
+.cores-t button { font: 600 13px var(--body); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; cursor: pointer; white-space: nowrap; }
+.cores-b { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.cores-b button { display: grid; justify-items: center; align-content: start; gap: 5px; padding: 5px 0; border: 0; background: none; color: var(--muted); font: 600 12.5px/1.25 var(--body); cursor: pointer; }
+.cores-b i { width: 34px; height: 34px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.22); }
+.cores-b button[aria-pressed="true"] { color: var(--ink); }
+.cores-b button[aria-pressed="true"] i { outline: 3px solid var(--orange); outline-offset: 2px; }
+.cores-b button:disabled { opacity: .25; cursor: default; }
+@media (max-width: 760px) { .cores { margin-bottom: 10px; } .cores-b i { width: min(30px, 8vw); height: min(30px, 8vw); } .cores-b span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .cores-b button { position: relative; padding: 7px 0; } }
 main .vitrine.wrap { padding-block: 18px 6px; }
 /* celular: topo enxuto para chegar logo aos produtos (23/12) */
 @media (max-width: 760px) {
@@ -983,6 +997,10 @@ c-2 -332 -2 -805 0 -1053 3 -315 0 -447 -7 -440 -6 6 -44 78 -84 160 -41 83
 </section>
 </div>
   <div class="wrap">
+    <div class="cores" id="cores" hidden>
+      <p class="cores-t"><span id="cores-t" aria-live="polite"></span><button type="button" id="cores-x" hidden>Limpar ✕</button></p>
+      <div class="cores-b" role="group" aria-label="Filtrar por cor" id="cores-b"></div>
+    </div>
     <div id="grid"></div>
     <p class="empty" id="empty" hidden>Nenhum produto com esse nome. Tenta outra cor ou me chama no WhatsApp.</p>
     <section class="lead" aria-labelledby="lead-t">
@@ -1619,7 +1637,7 @@ const brl = v => "R$ " + num(v);
 ALL.forEach(f=>{ const fx=FAIXAS[f.id]; if(fx) f.parc=fx.map(([m,p])=>m>=50?`${m} por ${brl(Math.round(m*p*100)/100)}`:`${m}+ folhas: ${brl(p)} cada`).join(" · "); });
 
 // carrinho: {id: quantidade}, salvo no navegador do cliente
-let tipo="Todos", cart={}, estado="Todos", ordem="cor";
+let tipo="Todos", cart={}, estado="Todos", ordem="cor", bolinha=-1; // bolinha: índice em BOLINHAS, -1 = todas as cores
 try { tipo = localStorage.getItem("tremd-tipo") || "Todos";
   const c=localStorage.getItem("tremd-cart");
   if (c) cart=JSON.parse(c)||{}; else JSON.parse(localStorage.getItem("tremd-pick")||"[]").forEach(id=>cart[id]=1);
@@ -1658,6 +1676,30 @@ const porCor = (a,b) => { const x=ordemCor(a), y=ordemCor(b); return x[0]-y[0]||
 // É automático: o preço volta a aparecer quando o rolo chega (sai de CHEG_ATE) ou quando não há mais nenhum parecido mais caro em estoque. Kit com um rolo desses também fica sem preço.
 const ACAB = f => /^(solido|fosco)$/.test(f.acab) ? "liso" : f.acab;
 const familia = f => FAMILIAS[ordemCor(f)[0]];
+// Bolinhas de cor em cima da lista (Thiago, 28/12): [nome, tons da bolinha, famílias que entram]. Para juntar, separar ou trocar a ordem, mexa só aqui; uma família pode estar em duas bolinhas.
+const BOLINHAS = [
+  ["Preto e cinza", ["#1c1c1c","#9b9da1"], ["preto","cinza","pretoebranco","granito"]],
+  ["Branco, bege e transparente", ["#ffffff","#e6d0ab"], ["branco","bege","pretoebranco","granito","transparente"]],
+  ["Azul", ["#1f5fd0"], ["azul"]],
+  ["Verde", ["#1f9d50"], ["verde"]],
+  ["Amarelo e dourado", ["#ffd200","#c0912b"], ["amarelo","dourado"]],
+  ["Vermelho e laranja", ["#d0161e","#ff7f00"], ["vermelho","laranja"]],
+  ["Rosa e roxo", ["#ff69b4","#6a2c91"], ["rosa","roxo"]],
+  ["Marrom e madeira", ["#5c3420","#b07d48"], ["marrom","madeira"]],
+  ["Colorido", ["#e5312b","#ffd200","#1f9d50","#1f5fd0","#8a3fb0"], ["multicor"]]];
+// tom entre duas cores (conferido na foto real): aparece também na bolinha desta outra família
+const TAMBEM = {"FIL-061":"verde","FIL-133":"azul","FIL-118":"azul","FIL-140":"azul","FIL-024":"marrom","FIL-147":"vermelho"};
+// cor de nome desconhecido (sem família): decide pelo tom do cadastro, para nenhum rolo ficar sem bolinha
+const famTom = f => { const h=f.hex||TOM[f.id]; if(!h) return "multicor";
+  const n=parseInt(h.slice(1),16), c=[n>>16,(n>>8)&255,n&255], mx=Math.max(...c), mn=Math.min(...c), d=mx-mn, [r,g,b]=c;
+  if(d<28) return mx>215?"branco":mx<70?"preto":"cinza";
+  const t=60*(mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4);
+  if(t>=15&&t<50&&mx<170) return "marrom"; if(t>=15&&t<50&&d/mx<.4) return "bege";
+  return t<15||t>=350?"vermelho":t<42?"laranja":t<68?"amarelo":t<172?"verde":t<255?"azul":t<300?"roxo":"rosa"; };
+// índices das bolinhas de um item; o kit entra na de cada rolo dele
+const bolinhasDe = f => f.bolinhas || (f.bolinhas = [...new Set(f.rolos
+  ? Object.keys(f.rolos).flatMap(id=>{ const x=F.find(y=>y.id===id); return x?bolinhasDe(x):[]; })
+  : [familia(f)||famTom(f),TAMBEM[f.id]].flatMap(m=>BOLINHAS.flatMap(([,,fs],i)=>fs.includes(m)?[i]:[])))]);
 F.filter(f=>CHEG.has(f.id)&&f.preco!=null&&familia(f)&&familia(f)!=="multicor"&&F.some(g=>!CHEG.has(g.id)&&!ESG.has(g.id)&&g.tipo===f.tipo&&familia(g)===familia(f)&&ACAB(g)===ACAB(f)&&g.preco>f.preco))
   .concat(KITS.filter(k=>CHEG.has(k.id))).forEach(f=>{ if(f.rolos&&!Object.keys(f.rolos).some(id=>F.some(x=>x.id===id&&x.semPreco))) return; f.semPreco=true; f.preco=f.pix=null; delete f.promo; delete f.parc; });
 const combTxt = f => CHEG.has(f.id) ? "preço na chegada" : "valor a combinar";
@@ -1696,8 +1738,20 @@ function renderChips(){
 const st=f=>ESG.has(f.id)?2:CHEG.has(f.id)?1:0;
 const ESTADOS=[["Todos","Todos",""],["Disponíveis","Disponíveis","av"],["Chegando","Chegando","ch"],["Esgotados","Esgotados","es"]];
 const naCat=f=>tipo==="Todos"||f.tipo===tipo||f.cat===tipo;
+// só rolos, fracionados e kits têm cor; nas outras categorias as bolinhas somem e o filtro sai
+const naCor=f=>bolinha<0||(DE_COR.has(f.cat)&&bolinhasDe(f).includes(bolinha));
+$("cores-b").innerHTML=BOLINHAS.map(([n,t],i)=>`<button type="button" data-b="${i}" title="${n}" style="--c:${t.length>2?`conic-gradient(${t.concat(t[0]).join(",")})`:`linear-gradient(135deg,${t[0]} 50%,${t[1]||t[0]} 50%)`}"><i aria-hidden="true"></i><span>${n}</span></button>`).join("");
+function renderCores(ok){ // ok(f): passa nos outros filtros (categoria, disponibilidade e busca)
+  const it=ALL.filter(f=>DE_COR.has(f.cat)&&naCat(f)), some=new Set(it.flatMap(bolinhasDe)).size<2;
+  if(some) bolinha=-1;
+  $("cores").hidden=some; if(some) return;
+  const n=BOLINHAS.map((_,i)=>it.filter(f=>ok(f)&&bolinhasDe(f).includes(i)).length);
+  $("cores-b").querySelectorAll("button").forEach((b,i)=>{ b.setAttribute("aria-pressed",i===bolinha); b.disabled=!n[i]&&i!==bolinha; });
+  $("cores-t").innerHTML=bolinha<0?"Escolha pela <b>cor</b>":`Cor: <b>${BOLINHAS[bolinha][0]}</b> (${n[bolinha]})`;
+  $("cores-x").hidden=bolinha<0;
+}
 function renderEstado(){
-  const it=ALL.filter(naCat), n=[it.length,...[0,1,2].map(k=>it.filter(f=>st(f)===k).length)];
+  const it=ALL.filter(f=>naCat(f)&&naCor(f)), n=[it.length,...[0,1,2].map(k=>it.filter(f=>st(f)===k).length)];
   $("estado").innerHTML=ESTADOS.map(([v,l,c],i)=>`<button type="button" class="${c}" data-e="${v}" aria-pressed="${v===estado}">${l}<span class="n">${n[i]}</span></button>`).join("");
 }
 function stage(f){
@@ -1717,15 +1771,19 @@ const DE_COR = new Set(["Filamentos","Fracionados","Kits"]);
 const TRILHO={"Filamentos":"Rolos avulsos"}, CORES=["verde","preto","laranja","preto","laranja","preto","laranja","preto"];
 function render(){
   const terms=norm(q.value.trim()).split(/\s+/).filter(Boolean);
-  renderEstado();
   const ek=ESTADOS.findIndex(e=>e[0]===estado)-1;
-  const list=ALL.filter(f=>naCat(f) && (ek<0||st(f)===ek) && (!terms.length || (h=>terms.every(w=>h.includes(w)))(norm(`${f.nome} ${f.marca} ${LABEL[f.acab]||""} ${f.tipo} ${f.cat} ${f.desc||""} ${cod(f)}${SINON(f)}${NOVIDADE.has(f.id)?" novidade":""}`))))
-    .sort((a,b)=>st(a)-st(b)||(ordem==="preco"?(a.preco??Infinity)-(b.preco??Infinity)||0:0)||(DE_COR.has(a.cat)&&DE_COR.has(b.cat)?porCor(a,b):0)||a.tipo.localeCompare(b.tipo)||(a.preco??Infinity)-(b.preco??Infinity)||a.nome.localeCompare(b.nome,"pt-BR"));
+  const passa=f=>(ek<0||st(f)===ek) && (!terms.length || (h=>terms.every(w=>h.includes(w)))(norm(`${f.nome} ${f.marca} ${LABEL[f.acab]||""} ${f.tipo} ${f.cat} ${f.desc||""} ${cod(f)}${SINON(f)}${NOVIDADE.has(f.id)?" novidade":""}`)));
+  renderCores(passa); renderEstado();
+  // com uma bolinha escolhida, os itens que são daquela cor vêm antes dos que só chegam perto (ex.: verde menta no azul)
+  const perto=f=>bolinha<0||f.rolos||BOLINHAS[bolinha][2].includes(familia(f)||famTom(f))?0:1;
+  const list=ALL.filter(f=>naCat(f)&&naCor(f)&&passa(f))
+    .sort((a,b)=>st(a)-st(b)||(ordem==="preco"?0:perto(a)-perto(b))||(ordem==="preco"?(a.preco??Infinity)-(b.preco??Infinity)||0:0)||(DE_COR.has(a.cat)&&DE_COR.has(b.cat)?porCor(a,b):0)||a.tipo.localeCompare(b.tipo)||(a.preco??Infinity)-(b.preco??Infinity)||a.nome.localeCompare(b.nome,"pt-BR"));
   const ccTxt=f=>{ if(f.preco==null||f.preco<20||ESG.has(f.id)||/sem juros/.test(f.parc||"")) return ""; const a=cartao(f.preco,1), b=cartao(f.preco,CARTAO.max);
     return `<span class="parc cred">💳 Crédito ${brl(a.tot)}<br>ou até <b>${b.n}x de ${brl(b.par)}</b></span>`; };
   const card=f=>`<article class="card${picked.has(f.id)?" sel":""}${ESG.has(f.id)?" esg":""}" data-id="${f.id}">
-      ${ESTOQUE[f.id]>0&&!ESG.has(f.id)?stage(f).replace(/<\/div>$/,`<span class="un-tag">${String(ESTOQUE[f.id]).padStart(2,"0")} un.</span></div>`):stage(f)}${ESG.has(f.id)?`<span class="esg-tag">${esgTxt(f)}</span>`:CHEG.has(f.id)?`<span class="cheg-tag">Chegando${CHEG_ATE[f.id]?`<small>previsão até ${CHEG_ATE[f.id]}</small>`:""}</span>`:NOVIDADE.has(f.id)?'<span class="cheg-tag novo-tag nvd-tag">Novidade</span>':NOVO.has(f.id)?'<span class="cheg-tag novo-tag">Praticamente novo</span>':PESO.has(f.id)?'<span class="cheg-tag novo-tag peso-tag">Consultar peso</span>':""}
+      ${ESTOQUE[f.id]>0&&!ESG.has(f.id)?stage(f).replace(/<\/div>$/,`<span class="un-tag">${String(ESTOQUE[f.id]).padStart(2,"0")} un.</span></div>`):stage(f)}${ESG.has(f.id)?`<span class="esg-tag">${esgTxt(f)}</span>`:CHEG.has(f.id)?`<span class="cheg-tag">Chegando${CHEG_ATE[f.id]?`<small>previsão até ${CHEG_ATE[f.id]}</small>`:""}</span>`:NOVO.has(f.id)?'<span class="cheg-tag novo-tag">Praticamente novo</span>':PESO.has(f.id)?'<span class="cheg-tag novo-tag peso-tag">Consultar peso</span>':""}
       <div class="info">
+        ${NOVIDADE.has(f.id)&&!ESG.has(f.id)&&!CHEG.has(f.id)?'<span class="nvd">Novidade</span>':""}
         <div class="nm">${f.nome}</div>
         <div class="meta">${f.tipo} · ${f.marca}${cod(f)?` · <span class="cod">${cod(f)}</span>`:""}</div>
         ${f.rolos?`<div class="hexrow">${Object.keys(f.rolos).map(id=>`<span class="sw" style="background:${BYID[id].hex}"></span>`).join("")}2 rolos de 1 kg${f.semPreco?"":`<span class="tag">−${kitOutlet(f)?brl(f.preco-f.pix):"5%"} no Pix</span>`}</div>`:f.hex?`<div class="hexrow"><span class="sw" style="background:${f.hex}"></span>${f.hex}<span class="tag">${LABEL[f.acab]}</span></div>`:`<div class="desc">${f.desc||""}</div>`}
@@ -1742,7 +1800,7 @@ function render(){
   const vivos=list.filter(f=>st(f)<2), esgs=list.filter(f=>st(f)===2), cat=CATS.find(([c])=>c===tipo);
   grid.innerHTML=!list.length?"":`<p class="hint">${cat?cat[1]+" ":""}Toque em <b>Quero</b> para montar seu pedido.</p>${ordem==="preco"&&vivos.some(f=>f.cat==="Fracionados")?`<p class="hint"><b>Fracionados:</b> o preço é do rolo inteiro, que tem menos de 1 kg. Compare o peso no nome, porque o menor preço nem sempre é o mais barato por quilo.</p>`:""}${tipo==="Fracionados"&&!terms.length?CARR:""}${fila(vivos)}${esgs.length?`${vivos.length?'<p class="fim-esg">Esgotados e vendidos</p>':""}${fila(esgs,true)}`:""}`;
   empty.hidden=list.length>0;
-  if(!list.length) empty.textContent=terms.length?"Nenhum produto com esse nome. Tenta outra cor ou me chama no WhatsApp.":`Nenhum item ${estado==="Chegando"?"chegando":estado==="Esgotados"?"esgotado":"disponível"} nesta categoria. Toque em Todos para ver tudo.`;
+  if(!list.length) empty.textContent=terms.length?"Nenhum produto com esse nome. Tenta outra cor ou me chama no WhatsApp.":`Nenhum item ${estado==="Chegando"?"chegando":estado==="Esgotados"?"esgotado":"disponível"} ${bolinha<0?"nesta categoria. Toque em Todos para ver tudo":`em ${BOLINHAS[bolinha][0].toLowerCase()} aqui. Toque em Limpar para ver todas as cores`}.`;
 }
 function items(modo=pg){ return ALL.filter(f=>f.id in cart).map(f=>{ const n=cart[f.id], u=unit(f,n,modo); return {f,n,u,sub:u==null?0:u*n,off:u==null?0:(f.preco-u)*n}; }); }
 const brindeOk = () => BRINDE.restam > 0 && !ESG.has(BRINDE.id);
@@ -1869,6 +1927,8 @@ $("clear").addEventListener("click",()=>{ cart={}; refresh(); closeCart(); });
 $("ordenar").value="cor";
 $("ordenar").addEventListener("change",e=>{ ordem=e.target.value; render(); toGrid(); });
 $("estado").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; estado=b.dataset.e; render(); toGrid(); });
+$("cores-b").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; bolinha=+b.dataset.b===bolinha?-1:+b.dataset.b; render(); toGrid(); });
+$("cores-x").addEventListener("click",()=>{ bolinha=-1; render(); toGrid(); });
 chips.addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return; tipo=b.dataset.t; try{localStorage.setItem("tremd-tipo",tipo)}catch(e){} renderChips(); render(); toGrid(); });
 grid.addEventListener("click",e=>{ const q=e.target.closest(".qty button"); if(q){ const id=q.closest(".qty").dataset.id; setQ(id,(cart[id]||0)+ +q.dataset.d); return; }
   const av=e.target.closest(".avise"); if(av) return abrirAvise(av.closest(".card").dataset.id);
@@ -1898,9 +1958,9 @@ q.addEventListener("focus",()=>{ qRolou=false; });
 q.addEventListener("input",()=>{ clearTimeout(qT); qT=setTimeout(()=>{
   grid.style.minHeight=q.value.trim()?(Math.max(window.innerHeight,screen.height||0)+"px"):"";
   // digitar procura no catálogo todo: a categoria lembrada da última visita (ex.: PLA) escondia o ABS com o "Todos" de disponibilidade marcado (28/12). Depois dá para tocar numa categoria e afunilar.
-  if(q.value.trim()&&(tipo!=="Todos"||estado!=="Todos")){ tipo=estado="Todos"; renderChips(); chips.scrollLeft=0; }
+  if(q.value.trim()&&(tipo!=="Todos"||estado!=="Todos"||bolinha>=0)){ tipo=estado="Todos"; bolinha=-1; renderChips(); chips.scrollLeft=0; }
   render();
-  if(!qRolou && q.value.trim()){ qRolou=true; const h=document.querySelector("header.nav").offsetHeight, top=grid.getBoundingClientRect().top;
+  if(!qRolou && q.value.trim()){ qRolou=true; const h=document.querySelector("header.nav").offsetHeight, top=topoLista();
     if(top>h+40||top<h-40) window.scrollTo({top: top+window.scrollY-h-8, behavior:"instant"}); }
 }, 250); });
 grid.addEventListener("scroll",e=>{ const sl=e.target; if(!sl.classList||!sl.classList.contains("slides")) return; const k=Math.round(sl.scrollLeft/sl.clientWidth); sl.parentElement.querySelectorAll(".dots i").forEach((d,n)=>d.classList.toggle("on",n===k)); }, true);
@@ -1927,7 +1987,9 @@ if(PAGAMENTO_URL&&IMPRESSORA.preco){ $("prt-pay").hidden=false;
 $("pix-copy").addEventListener("click",()=>copyTxt("65095373000139","Chave Pix copiada. Cole no app do banco.","Chave Pix copiada"));
 // altura do cabeçalho fixo, para o nome vertical parar logo abaixo dele
 (()=>{ const n=document.querySelector("header.nav"), f=()=>document.documentElement.style.setProperty("--topo",n.offsetHeight+"px"); f(); new ResizeObserver(f).observe(n); })();
-function toGrid(){ const h=document.querySelector("header.nav").offsetHeight; window.scrollTo({top: $("grid").getBoundingClientRect().top+window.scrollY-h-8, behavior:"smooth"}); }
+function toGrid(){ const h=document.querySelector("header.nav").offsetHeight; window.scrollTo({top: topoLista()+window.scrollY-h-8, behavior:"smooth"}); }
+// início da lista: as bolinhas de cor, quando aparecem, ou a própria lista
+function topoLista(){ return ($("cores").hidden?grid:$("cores")).getBoundingClientRect().top; }
 renderChips(); render(); updateBar();
 // vindo da página de um filamento (botão Comprar): põe 1 no carrinho e abre o carrinho
 (()=>{ const id=new URLSearchParams(location.search).get("comprar"); if(!id||!BYID[id]||ESG.has(id)) return; if(SEM_JUROS[id]) pg=String(SEM_JUROS[id]); if(!cart[id]) setQ(id,1); history.replaceState(null,"",location.pathname); openCart(); })();
@@ -1948,11 +2010,11 @@ $("leadf").addEventListener("submit",e=>{ e.preventDefault(); const f=e.target, 
   box.innerHTML=`<div class="wrap s-in"><div class="s-txt"><span class="kick">Acessório da semana</span><h2 class="ht">${p.nome}</h2><p>${curto}</p><a class="cta" href="#produtos" data-item="${p.id}">Ver o acessório</a></div><div class="s-pics"><img class="wk-img" src="${foto(p.id)}" alt="${p.nome}" loading="lazy"><span class="wk-price"><small>R$</small>${num(p.preco)}</span></div></div>`;
   box.hidden=false; })();
 document.querySelector(".h-dots").innerHTML=[...document.querySelectorAll(".hero .slide")].map((s,i)=>`<button type="button" aria-label="Destaque ${i+1}"${i?"":" class=\"on\""}></button>`).join("");
-document.addEventListener("click",e=>{ const a=e.target.closest("[data-chip]"); if(!a) return; e.preventDefault(); tipo=a.dataset.chip; renderChips(); render(); toGrid(); });
+document.addEventListener("click",e=>{ const a=e.target.closest("[data-chip]"); if(!a) return; e.preventDefault(); tipo=a.dataset.chip; bolinha=-1; renderChips(); render(); toGrid(); });
 // sem estoque do brinde, o slide não promete brinde
 if(!brindeOk()) document.querySelectorAll(".s-prog .pg-br").forEach(x=>x.remove());
 document.addEventListener("click",e=>{ const a=e.target.closest("[data-item]"); if(!a) return; e.preventDefault(); const p=ALL.find(x=>x.id===a.dataset.item); if(!p) return;
-  tipo=p.cat; q.value=p.nome; try{localStorage.setItem("tremd-tipo",tipo)}catch(er){} renderChips(); render(); toGrid(); });
+  tipo=p.cat; bolinha=-1; q.value=p.nome; try{localStorage.setItem("tremd-tipo",tipo)}catch(er){} renderChips(); render(); toGrid(); });
 (()=>{ const sl=[...document.querySelectorAll(".hero .slide")], dots=[...document.querySelectorAll(".h-dots button")]; let k=0, tm;
   const go=n=>{ k=(n+sl.length)%sl.length; sl.forEach((s,i)=>s.classList.toggle("on",i===k)); dots.forEach((d,i)=>d.classList.toggle("on",i===k)); };
   const play=()=>{ clearInterval(tm); if(!matchMedia("(prefers-reduced-motion: reduce)").matches) tm=setInterval(()=>go(k+1),6000); };
@@ -1960,7 +2022,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("[data-item]"); 
   document.querySelectorAll(".h-arr").forEach(b=>b.addEventListener("click",()=>{go(k+ +b.dataset.d);play();}));
   play(); })();
 // links de categoria (menu, banner, cards e rodapé) filtram a lista
-document.addEventListener("click",e=>{ const a=e.target.closest("[data-go]"); if(!a) return; e.preventDefault(); tipo=a.dataset.go; try{localStorage.setItem("tremd-tipo",tipo)}catch(er){} renderChips(); render();
+document.addEventListener("click",e=>{ const a=e.target.closest("[data-go]"); if(!a) return; e.preventDefault(); tipo=a.dataset.go; bolinha=-1; try{localStorage.setItem("tremd-tipo",tipo)}catch(er){} renderChips(); render();
   toGrid(); });
 
 // trocar foto pelo computador: setas, bolinhas e teclado (no celular continua o deslize)
