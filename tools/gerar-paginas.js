@@ -30,7 +30,17 @@ const arq = f => url(f).replace(SITE + "/", "");
 // outro nome da cor (APELIDO no index.html), para quem procura assim
 const tambem = f => D.APELIDO[f.id] ? ` Também procurado como ${D.APELIDO[f.id]}.` : "";
 // item que mudou de nome: o endereço antigo redireciona para a página atual
-const ANTIGAS = { "pla-azul-claro-onyon-3d-fil-035.html": "FIL-035", "petg-vinho-easy-print-fil-116.html": "FIL-116" };
+const ANTIGAS = { "pla-azul-claro-onyon-3d-fil-035.html": "FIL-035", "petg-vinho-easy-print-fil-116.html": "FIL-116",
+  "pla-matte-branco-sol3d-fil-122.html": "FIL-122",
+  "pla-matte-preto-sol3d-fil-123.html": "FIL-123",
+  "pla-matte-cinza-sol3d-fil-124.html": "FIL-124",
+  "pla-matte-marrom-sol3d-fil-125.html": "FIL-125",
+  "pla-matte-pele-sol3d-fil-126.html": "FIL-126",
+  "pla-matte-vermelho-sol3d-fil-127.html": "FIL-127",
+  "pla-matte-azul-sol3d-fil-128.html": "FIL-128",
+  "pla-matte-verde-sol3d-fil-129.html": "FIL-129",
+  "pla-matte-prata-sol3d-fil-130.html": "FIL-130",
+  "pla-matte-dourado-sol3d-fil-131.html": "FIL-131" };
 
 function situacao(f) {
   if (D.ESG.has(f.id)) return { txt: "Esgotado", g: "out_of_stock", s: "https://schema.org/OutOfStock", cls: "esg" };
