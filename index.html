@@ -82,13 +82,21 @@ main .wrap { padding-block: 24px 140px; }
 .shr-f:hover { background: var(--orange); }
 .shr-f:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .hint { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
-/* lista contínua (pedido do Thiago, 22/12): o nome da categoria fica na vertical, na margem esquerda, e os blocos seguem um colado no outro */
-.faixa { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; margin-bottom: 16px; }
-.trilho { --tc: #111; --tt: #fff; background: var(--tc); color: var(--tt); border-radius: 10px; }
-.trilho h2 { position: sticky; top: calc(var(--topo, 130px) + 8px); margin: 0; padding: 12px 0; width: 100%; display: flex; align-items: center; justify-content: flex-end; writing-mode: vertical-rl; transform: rotate(180deg); font: 800 15px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
-.trilho.verde { --tc: #128a4a; } .trilho.laranja { --tc: var(--orange); --tt: #111; } .trilho.cinza { --tc: #d9d6d1; --tt: #4a4743; }
+/* lista contínua (22/12) com cabeçalho discreto em cada bloco (29/12): acompanha a rolagem logo abaixo do topo */
+.faixa { margin-bottom: 18px; }
+.cab { --tc: #111; position: sticky; top: calc(var(--topo, 130px) - 1px); z-index: 7; display: flex; align-items: center; gap: 8px; min-height: 34px; margin-bottom: 6px; background: var(--bg); }
+.cab h2 { margin: 0; font: 800 13px/1 var(--display); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+.cab h2::before { content: ""; display: inline-block; width: 4px; height: 14px; border-radius: 2px; background: var(--tc); margin-right: 8px; vertical-align: -2px; }
+.cab .n { font: 600 13px/1 var(--body); color: var(--muted); }
+.cab::after { content: ""; flex: 1; height: 1px; background: var(--line); order: 1; }
+.cab.verde { --tc: #128a4a; } .cab.laranja { --tc: var(--orange); } .cab.cinza { --tc: #b9b5ae; } .cab.cinza h2 { color: var(--muted); }
+.cab button { order: 2; font: 700 13px/1 var(--body); color: var(--ink); background: none; border: 0; padding: 10px 0 10px 4px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cab button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+/* kits numa fileira só, de lado, para os rolos avulsos aparecerem logo abaixo */
+.grid.fileira { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 244px; overflow-x: auto; overscroll-behavior-x: contain; padding: 3px 3px 10px; margin: -3px -3px 0; scrollbar-width: thin; }
+@media (max-width: 600px) { .grid.fileira { grid-auto-columns: 162px; margin-right: -16px; padding-right: 16px; scrollbar-width: none; } .grid.fileira::-webkit-scrollbar { display: none; } }
+.grid.fileira:has(.alvo) { padding-top: 16px; }
 .fim-esg { font: 800 18px var(--display); margin: 34px 0 12px; padding-top: 18px; border-top: 1.5px solid var(--line); color: var(--muted); }
-@media (max-width: 600px) { .faixa { grid-template-columns: 20px minmax(0, 1fr); gap: 8px; margin: 0 0 10px -10px; } .trilho { border-radius: 7px; } .trilho h2 { font-size: 12px; } }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
 .card { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; position: relative; }
@@ -1804,9 +1812,13 @@ function stage(f){
 }
 // filamento segue a ordem por cor (porCor); o resto do catálogo continua por tipo e preço
 const DE_COR = new Set(["Filamentos","Fracionados","Kits"]);
-// nome no trilho da esquerda (quando muda) e cores, na ordem de CATS
+// nome no cabeçalho do bloco (quando muda) e cores, na ordem de CATS
 const TRILHO={"Filamentos":"Rolos avulsos"}, CORES=["verde","preto","laranja","preto","laranja","preto","laranja","preto"];
+// kits numa fileira só, até tocar em "Ver todos"
+let kitsTodos=false;
+const PREVIA_A=new URLSearchParams(location.search).get("v")==="a"; // PRÉVIA: opção A, só o cabeçalho. Tirar antes de publicar
 function render(){
+  const rolagem=grid.querySelector(".fileira")?.scrollLeft||0;
   const terms=norm(q.value.trim()).split(/\s+/).filter(Boolean);
   const ek=ESTADOS.findIndex(e=>e[0]===estado)-1;
   const passa=f=>(ek<0||st(f)===ek) && (!terms.length || (h=>terms.every(w=>h.includes(w)))(norm(`${f.nome} ${f.marca} ${LABEL[f.acab]||""} ${f.tipo} ${f.cat} ${f.desc||""} ${cod(f)}${SINON(f)}${NOVIDADE.has(f.id)?" novidade":""}`)));
@@ -1832,10 +1844,12 @@ function render(){
         ${(CHEG.has(f.id)||ESG.has(f.id))&&f.cat!=="Fracionados"?`<button class="avise" type="button">Avise-me quando chegar</button>`:""}
     </article>`;
   // disponíveis e chegando em sequência; esgotados/vendidos vão todos para o final da página
-  const bloco=(c,it,cor)=>`<section class="faixa"><div class="trilho ${cor}"><h2>${TRILHO[c]||c}</h2></div><div class="grid">${it.map(card).join("")}</div></section>`;
+  const bloco=(c,it,cor)=>{ const pode=!PREVIA_A&&c==="Kits"&&cor!=="cinza"&&it.length>2&&list.some(f=>f.cat!=="Kits"&&st(f)<2), fil=pode&&!kitsTodos;
+    return `<section class="faixa"><div class="cab ${cor}"><h2>${TRILHO[c]||c}</h2><span class="n">${it.length}</span>${pode?`<button type="button" data-kits aria-expanded="${kitsTodos}">${fil?"Ver todos":"Mostrar menos"}</button>`:""}</div><div class="grid${fil?" fileira":""}"${fil?' tabindex="0" role="group" aria-label="Kits, role para o lado"':""}>${it.map(card).join("")}</div></section>`; };
   const fila=(l,esg)=>CATS.map(([c],i)=>{ const it=l.filter(f=>f.cat===c); return (it.length?bloco(c,it,esg?"cinza":CORES[i%CORES.length]):"")+(!esg&&c==="Serviços"&&!terms.length&&list.some(f=>f.cat===c)?PORTF:""); }).join("");
   const vivos=list.filter(f=>st(f)<2), esgs=list.filter(f=>st(f)===2), cat=CATS.find(([c])=>c===tipo);
   grid.innerHTML=!list.length?"":`<div class="hint-l"><p class="hint">${cat?cat[1]+" ":""}Toque em <b>Quero</b> para montar seu pedido.</p>${temFiltro()?`<button class="shr-f" type="button">${ICO_SHR}Compartilhar filtro</button>`:""}</div>${ordem==="preco"&&vivos.some(f=>f.cat==="Fracionados")?`<p class="hint"><b>Fracionados:</b> o preço é do rolo inteiro, que tem menos de 1 kg. Compare o peso no nome, porque o menor preço nem sempre é o mais barato por quilo.</p>`:""}${tipo==="Fracionados"&&!terms.length?CARR:""}${fila(vivos)}${esgs.length?`${vivos.length?'<p class="fim-esg">Esgotados e vendidos</p>':""}${fila(esgs,true)}`:""}`;
+  if(rolagem){ const fl=grid.querySelector(".fileira"); if(fl) fl.scrollLeft=rolagem; }
   empty.hidden=list.length>0;
   if(!list.length) empty.textContent=terms.length?"Nenhum produto com esse nome. Tenta outra cor ou me chama no WhatsApp.":`Nenhum item ${estado==="Chegando"?"chegando":estado==="Esgotados"?"esgotado":"disponível"} ${bolinha<0?"nesta categoria. Toque em Todos para ver tudo":`em ${BOLINHAS[bolinha][0].toLowerCase()} aqui. Toque em Limpar para ver todas as cores`}.`;
 }
@@ -1969,6 +1983,7 @@ $("cores-x").addEventListener("click",()=>{ bolinha=-1; render(); toGrid(); });
 chips.addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return; tipo=b.dataset.t; try{localStorage.setItem("tremd-tipo",tipo)}catch(e){} renderChips(); render(); toGrid(); });
 grid.addEventListener("click",e=>{ const q=e.target.closest(".qty button"); if(q){ const id=q.closest(".qty").dataset.id; setQ(id,(cart[id]||0)+ +q.dataset.d); return; }
   if(e.target.closest(".shr-f")) return mandarFiltro();
+  if(e.target.closest("[data-kits]")){ kitsTodos=!kitsTodos; render(); if(!kitsTodos) toGrid(); grid.querySelector("[data-kits]")?.focus({preventScroll:true}); return; }
   const sh=e.target.closest(".shr"); if(sh) return mandar(BYID[sh.closest(".card").dataset.id]);
   const av=e.target.closest(".avise"); if(av) return abrirAvise(av.closest(".card").dataset.id);
   const b=e.target.closest(".pick"); if(!b) return; const id=b.closest(".card").dataset.id; setQ(id,1); });
@@ -2024,7 +2039,7 @@ if(PAGAMENTO_URL&&IMPRESSORA.preco){ $("prt-pay").hidden=false;
   });
 }
 $("pix-copy").addEventListener("click",()=>copyTxt("65095373000139","Chave Pix copiada. Cole no app do banco.","Chave Pix copiada"));
-// altura do cabeçalho fixo, para o nome vertical parar logo abaixo dele
+// altura do topo fixo, para o cabeçalho de cada bloco parar logo abaixo dele
 (()=>{ const n=document.querySelector("header.nav"), f=()=>document.documentElement.style.setProperty("--topo",n.offsetHeight+"px"); f(); new ResizeObserver(f).observe(n); })();
 function toGrid(){ const h=document.querySelector("header.nav").offsetHeight; window.scrollTo({top: topoLista()+window.scrollY-h-8, behavior:"smooth"}); }
 // início da lista: as bolinhas de cor, quando aparecem, ou a própria lista
@@ -2036,7 +2051,8 @@ renderChips(); render(); updateBar();
   if(veioLink) alvoTxt=DE_COR.has(f.cat)&&!f.rolos?"Filamento do link":"Item do link"; alvo=f.id; tipo=DE_COR.has(f.cat)?f.tipo:f.cat; estado="Todos"; bolinha=-1; ordem="cor"; renderChips(); render();
   if("scrollRestoration" in history) history.scrollRestoration="manual";
   let mexeu=false; ["pointerdown","wheel","touchmove","keydown"].forEach(t=>addEventListener(t,()=>{mexeu=true},{once:true,passive:true}));
-  const vai=()=>{ const c=grid.querySelector(".card.alvo"); if(!c||mexeu) return; window.scrollTo({top:c.getBoundingClientRect().top+window.scrollY-document.querySelector("header.nav").offsetHeight-22,behavior:"instant"}); };
+  const vai=()=>{ const c=grid.querySelector(".card.alvo"); if(!c||mexeu) return; window.scrollTo({top:c.getBoundingClientRect().top+window.scrollY-document.querySelector("header.nav").offsetHeight-54,behavior:"instant"}); };
+  { const c=grid.querySelector(".fileira .card.alvo"); if(c) c.parentElement.scrollLeft=c.offsetLeft-c.parentElement.offsetLeft-16; } // kit do link dentro da fileira
   vai(); [150,500,1200].forEach(t=>setTimeout(vai,t)); addEventListener("load",vai); })();
 // vindo de um filtro compartilhado (ver/lista-*.html): /?lista=pla&e=Disponíveis&b=verde&o=preco&q=silk
 (()=>{ const u=new URLSearchParams(location.search); if(!u.has("lista")) return;
