@@ -76,6 +76,11 @@ main .wrap { padding-block: 24px 140px; }
 .search { flex: 1 1 220px; max-width: 320px; }
 .search input { width: 100%; font: 400 15px var(--body); padding: 9px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); }
 .sec { font: 900 26px var(--display); margin: 4px 0 2px; letter-spacing: -.01em; }
+.hint-l { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 0 0 16px; }
+.hint-l .hint { flex: 1 1 260px; margin: 0; }
+.shr-f { flex: none; display: inline-flex; align-items: center; gap: 7px; font: 700 13px/1 var(--body); color: var(--ink); background: #fff; border: 1.5px solid var(--ink); border-radius: 999px; padding: 9px 14px; cursor: pointer; }
+.shr-f:hover { background: var(--orange); }
+.shr-f:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .hint { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
 /* lista contínua (pedido do Thiago, 22/12): o nome da categoria fica na vertical, na margem esquerda, e os blocos seguem um colado no outro */
 .faixa { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; margin-bottom: 16px; }
@@ -1741,15 +1746,24 @@ const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 // sinônimos de busca: quem procura "cinza" ou "silver" também acha os prata
 const SINON=f=>(/prata/i.test(f.nome)?" silver cinza":"")+(APELIDO[f.id]?" "+APELIDO[f.id]:"");
 
-// botão de compartilhar (Thiago, 29/12): manda só aquele filamento, com a foto dele na prévia do WhatsApp.
-// Rolo: página própria (filamento/...); fracionado: filamento/fra-001.html, que abre a lista parada nele. As duas saem de tools/gerar-paginas.js: o endereço daqui tem que ser igual ao "url" de lá.
-const podeMandar=f=>f.cat==="Fracionados"||(f.cat==="Filamentos"&&(f.preco!=null||f.semPreco));
+// botão de compartilhar (Thiago, 29/12): em todos os itens, manda só aquele, com a foto dele na prévia do WhatsApp.
+// Rolo: página própria (filamento/...); fracionado: filamento/fra-001.html; o resto: ver/ace-014.html (os dois últimos abrem a lista parada no item). Tudo sai de tools/gerar-paginas.js: o endereço daqui tem que ser igual ao de lá.
+const ICO_SHR='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>';
+const temPagina=f=>f.cat==="Filamentos"&&(f.preco!=null||f.semPreco); // rolo sem preço definido não tem página própria: vai por ver/
 const slugF=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const linkDe=f=>`https://tremd3d.com.br/filamento/${f.cat==="Fracionados"?"":slugF(`${f.tipo} ${f.nome} ${f.marca}`)+"-"}${f.id.toLowerCase()}.html`;
-async function mandar(f){ const url=linkDe(f), title=`Filamento ${f.tipo} ${f.nome} ${f.marca}`;
+const SITE="https://tremd3d.com.br";
+const linkDe=f=>temPagina(f)?`${SITE}/filamento/${slugF(`${f.tipo} ${f.nome} ${f.marca}`)}-${f.id.toLowerCase()}.html`:`${SITE}/${f.cat==="Fracionados"?"filamento":"ver"}/${f.id.toLowerCase()}.html`;
+const mandar=f=>mandarLink(linkDe(f),f.cat==="Filamentos"||f.cat==="Fracionados"?`Filamento ${f.tipo} ${f.nome} ${f.marca}`:f.rolos?`${f.nome} ${f.tipo} ${f.marca}`:f.nome);
+async function mandarLink(url,title){
   // celular: abre a janela de compartilhar do aparelho (WhatsApp, Instagram...); computador: copia o link
   if(navigator.share&&matchMedia("(pointer: coarse)").matches){ try{ await navigator.share({title,text:title,url}); return; }catch(e){ if(e.name==="AbortError") return; } }
   copyTxt(url,"Link copiado. Cole no WhatsApp.","Link copiado. Cole no WhatsApp."); }
+// compartilhar o filtro (Thiago, 29/12): ver/lista-pla.html?e=...&b=...&q=... abre a home com a mesma categoria, disponibilidade, cor, ordem e busca
+const temFiltro=()=>tipo!=="Todos"||estado!=="Todos"||bolinha>=0||!!q.value.trim();
+function mandarFiltro(){ const u=new URLSearchParams(), b=q.value.trim();
+  if(estado!=="Todos") u.set("e",estado); if(bolinha>=0) u.set("b",slugF(BOLINHAS[bolinha][0])); if(ordem!=="cor") u.set("o",ordem); if(b) u.set("q",b);
+  const t=[tipo==="Todos"?"":tipo,bolinha>=0?BOLINHAS[bolinha][0]:"",estado==="Todos"?"":estado,b?`“${b}”`:""].filter(Boolean).join(", ");
+  mandarLink(`${SITE}/ver/lista-${slugF(tipo)}.html${String(u)?"?"+u:""}`,`TremD: ${t}`); }
 
 function renderChips(){
   const FK=F.concat(KITS), opts=[["Todos",ALL.length],["Kits",KITS.length],["PLA",FK.filter(f=>f.tipo==="PLA").length],["PETG",FK.filter(f=>f.tipo==="PETG").length],["ABS",F.filter(f=>f.tipo==="ABS").length],["TPU",F.filter(f=>f.tipo==="TPU").length]].concat(CATS.filter(([c])=>c!=="Kits"&&c!=="Filamentos").map(([c])=>[c,P.filter(f=>f.cat===c).length]));
@@ -1805,7 +1819,7 @@ function render(){
     return `<span class="parc cred">💳 Crédito ${brl(a.tot)}<br>ou até <b>${b.n}x de ${brl(b.par)}</b></span>`; };
   const card=f=>`<article class="card${picked.has(f.id)?" sel":""}${ESG.has(f.id)?" esg":""}${f.id===alvo?" alvo":""}" data-id="${f.id}">${f.id===alvo?`<span class="alvo-tag">${alvoTxt}</span>`:""}
       ${ESTOQUE[f.id]>0&&!ESG.has(f.id)?stage(f).replace(/<\/div>$/,`<span class="un-tag">${String(ESTOQUE[f.id]).padStart(2,"0")} un.</span></div>`):stage(f)}${ESG.has(f.id)?`<span class="esg-tag">${esgTxt(f)}</span>`:CHEG.has(f.id)?`<span class="cheg-tag">Chegando${CHEG_ATE[f.id]?`<small>previsão até ${CHEG_ATE[f.id]}</small>`:""}</span>`:NOVO.has(f.id)?'<span class="cheg-tag novo-tag">Praticamente novo</span>':PESO.has(f.id)?'<span class="cheg-tag novo-tag peso-tag">Consultar peso</span>':""}
-      <div class="info">${podeMandar(f)?`<button class="shr" type="button" title="Compartilhar este filamento" aria-label="Compartilhar ${f.tipo} ${escH(f.nome)}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>`:""}
+      <div class="info"><button class="shr" type="button" title="Compartilhar" aria-label="Compartilhar ${f.tipo} ${escH(f.nome)}">${ICO_SHR}</button>
         ${NOVIDADE.has(f.id)&&!ESG.has(f.id)&&!CHEG.has(f.id)?'<span class="nvd">Novidade</span>':""}
         <div class="nm">${f.nome}</div>
         <div class="meta">${f.tipo} · ${f.marca}${cod(f)?` · <span class="cod">${cod(f)}</span>`:""}</div>
@@ -1821,7 +1835,7 @@ function render(){
   const bloco=(c,it,cor)=>`<section class="faixa"><div class="trilho ${cor}"><h2>${TRILHO[c]||c}</h2></div><div class="grid">${it.map(card).join("")}</div></section>`;
   const fila=(l,esg)=>CATS.map(([c],i)=>{ const it=l.filter(f=>f.cat===c); return (it.length?bloco(c,it,esg?"cinza":CORES[i%CORES.length]):"")+(!esg&&c==="Serviços"&&!terms.length&&list.some(f=>f.cat===c)?PORTF:""); }).join("");
   const vivos=list.filter(f=>st(f)<2), esgs=list.filter(f=>st(f)===2), cat=CATS.find(([c])=>c===tipo);
-  grid.innerHTML=!list.length?"":`<p class="hint">${cat?cat[1]+" ":""}Toque em <b>Quero</b> para montar seu pedido.</p>${ordem==="preco"&&vivos.some(f=>f.cat==="Fracionados")?`<p class="hint"><b>Fracionados:</b> o preço é do rolo inteiro, que tem menos de 1 kg. Compare o peso no nome, porque o menor preço nem sempre é o mais barato por quilo.</p>`:""}${tipo==="Fracionados"&&!terms.length?CARR:""}${fila(vivos)}${esgs.length?`${vivos.length?'<p class="fim-esg">Esgotados e vendidos</p>':""}${fila(esgs,true)}`:""}`;
+  grid.innerHTML=!list.length?"":`<div class="hint-l"><p class="hint">${cat?cat[1]+" ":""}Toque em <b>Quero</b> para montar seu pedido.</p>${temFiltro()?`<button class="shr-f" type="button">${ICO_SHR}Compartilhar filtro</button>`:""}</div>${ordem==="preco"&&vivos.some(f=>f.cat==="Fracionados")?`<p class="hint"><b>Fracionados:</b> o preço é do rolo inteiro, que tem menos de 1 kg. Compare o peso no nome, porque o menor preço nem sempre é o mais barato por quilo.</p>`:""}${tipo==="Fracionados"&&!terms.length?CARR:""}${fila(vivos)}${esgs.length?`${vivos.length?'<p class="fim-esg">Esgotados e vendidos</p>':""}${fila(esgs,true)}`:""}`;
   empty.hidden=list.length>0;
   if(!list.length) empty.textContent=terms.length?"Nenhum produto com esse nome. Tenta outra cor ou me chama no WhatsApp.":`Nenhum item ${estado==="Chegando"?"chegando":estado==="Esgotados"?"esgotado":"disponível"} ${bolinha<0?"nesta categoria. Toque em Todos para ver tudo":`em ${BOLINHAS[bolinha][0].toLowerCase()} aqui. Toque em Limpar para ver todas as cores`}.`;
 }
@@ -1954,6 +1968,7 @@ $("cores-b").addEventListener("click",e=>{ const b=e.target.closest("button"); i
 $("cores-x").addEventListener("click",()=>{ bolinha=-1; render(); toGrid(); });
 chips.addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return; tipo=b.dataset.t; try{localStorage.setItem("tremd-tipo",tipo)}catch(e){} renderChips(); render(); toGrid(); });
 grid.addEventListener("click",e=>{ const q=e.target.closest(".qty button"); if(q){ const id=q.closest(".qty").dataset.id; setQ(id,(cart[id]||0)+ +q.dataset.d); return; }
+  if(e.target.closest(".shr-f")) return mandarFiltro();
   const sh=e.target.closest(".shr"); if(sh) return mandar(BYID[sh.closest(".card").dataset.id]);
   const av=e.target.closest(".avise"); if(av) return abrirAvise(av.closest(".card").dataset.id);
   const b=e.target.closest(".pick"); if(!b) return; const id=b.closest(".card").dataset.id; setQ(id,1); });
@@ -2018,10 +2033,21 @@ renderChips(); render(); updateBar();
 // vindo da paleta de cores (cores/pla/, cores/petg/): ?cor=FIL-055 abre a lista do material (PLA ou PETG) já parada na cor escolhida, com contorno, sem filtrar: as outras cores ficam em volta (Thiago, 29/12)
 (()=>{ const u=new URLSearchParams(location.search), f=BYID[u.get("cor")], veioLink=u.has("link"); if(!f) return;
   history.replaceState(null,"",location.pathname); try{localStorage.setItem("tremd-ativo",Date.now())}catch(e){} // veio agora: não perguntar se quer manter o filtro
-  if(veioLink) alvoTxt="Filamento do link"; alvo=f.id; tipo=f.tipo; estado="Todos"; bolinha=-1; ordem="cor"; renderChips(); render();
+  if(veioLink) alvoTxt=DE_COR.has(f.cat)&&!f.rolos?"Filamento do link":"Item do link"; alvo=f.id; tipo=DE_COR.has(f.cat)?f.tipo:f.cat; estado="Todos"; bolinha=-1; ordem="cor"; renderChips(); render();
   if("scrollRestoration" in history) history.scrollRestoration="manual";
   let mexeu=false; ["pointerdown","wheel","touchmove","keydown"].forEach(t=>addEventListener(t,()=>{mexeu=true},{once:true,passive:true}));
   const vai=()=>{ const c=grid.querySelector(".card.alvo"); if(!c||mexeu) return; window.scrollTo({top:c.getBoundingClientRect().top+window.scrollY-document.querySelector("header.nav").offsetHeight-22,behavior:"instant"}); };
+  vai(); [150,500,1200].forEach(t=>setTimeout(vai,t)); addEventListener("load",vai); })();
+// vindo de um filtro compartilhado (ver/lista-*.html): /?lista=pla&e=Disponíveis&b=verde&o=preco&q=silk
+(()=>{ const u=new URLSearchParams(location.search); if(!u.has("lista")) return;
+  history.replaceState(null,"",location.pathname); try{localStorage.setItem("tremd-ativo",Date.now())}catch(e){}
+  const c=[...chips.querySelectorAll(".chip")].find(x=>slugF(x.dataset.t)===u.get("lista"));
+  tipo=c?c.dataset.t:"Todos"; estado=ESTADOS.some(e=>e[0]===u.get("e"))?u.get("e"):"Todos"; bolinha=BOLINHAS.findIndex(x=>slugF(x[0])===u.get("b"));
+  ordem=u.get("o")==="preco"?"preco":"cor"; $("ordenar").value=ordem; q.value=(u.get("q")||"").slice(0,60); renderChips(); render();
+  const sel=chips.querySelector('[aria-pressed="true"]'); if(sel) chips.scrollLeft=sel.offsetLeft-chips.offsetLeft-16;
+  if("scrollRestoration" in history) history.scrollRestoration="manual";
+  let mexeu=false; ["pointerdown","wheel","touchmove","keydown"].forEach(t=>addEventListener(t,()=>{mexeu=true},{once:true,passive:true}));
+  const vai=()=>{ if(!mexeu) window.scrollTo({top:topoLista()+window.scrollY-document.querySelector("header.nav").offsetHeight-8,behavior:"instant"}); };
   vai(); [150,500,1200].forEach(t=>setTimeout(vai,t)); addEventListener("load",vai); })();
 // vindo da página de um filamento (botão Comprar): põe 1 no carrinho e abre o carrinho
 (()=>{ const id=new URLSearchParams(location.search).get("comprar"); if(!id||!BYID[id]||ESG.has(id)) return; if(SEM_JUROS[id]) pg=String(SEM_JUROS[id]); if(!cart[id]) setQ(id,1); history.replaceState(null,"",location.pathname); openCart(); })();

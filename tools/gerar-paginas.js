@@ -157,19 +157,31 @@ for (const [antiga, id] of Object.entries(ANTIGAS)) {
 `);
 }
 
-// fracionados: endereço curto para o botão de compartilhar (Thiago, 29/12). Mostra a foto na prévia do WhatsApp e abre a lista do site parada nele.
+// links do botão de compartilhar (Thiago, 29/12): uma página curta por item que não é rolo cheio (fracionado em filamento/, o resto em ver/)
+// e uma por categoria, para o filtro. Mostram a foto na prévia do WhatsApp e abrem a home parada no item ou com o filtro.
 // Fora do Google (noindex) e do sitemap. Sem canonical nem meta refresh, para o WhatsApp não trocar a foto pela da página inicial.
-const frac = D.P.filter(f => f.cat === "Fracionados");
-for (const f of frac) {
-  const nome = `Filamento ${f.tipo} ${f.nome} ${f.marca} (fracionado)`, u = `${SITE}/filamento/${f.id.toLowerCase()}.html`, destino = `/?cor=${f.id}&link=1`, img = fotos(f.id)[0] || "img/PRT-001.jpg";
-  const sit = D.ESG.has(f.id) ? "Vendido." : f.preco != null ? `${brl(f.preco)} no Pix.` : "Valor a combinar.";
-  const desc = `${sit} TremD, Montes Claros – MG.`;
-  fs.writeFileSync(path.join(RAIZ, `filamento/${f.id.toLowerCase()}.html`), `<!doctype html>
+fs.rmSync(path.join(RAIZ, "ver"), { recursive: true, force: true });
+fs.mkdirSync(path.join(RAIZ, "ver"), { recursive: true });
+const ponte = (arquivo, nome, desc, img, destino, js) => fs.writeFileSync(path.join(RAIZ, arquivo), `<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(nome)} | TremD</title><meta name="robots" content="noindex"><meta name="description" content="${esc(desc)}">
-<meta property="og:type" content="product"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="TremD Impressões 3D"><meta property="og:title" content="${esc(nome)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${u}"><meta property="og:image" content="${SITE}/${img}">
-<script>location.replace(${JSON.stringify(destino)})</script></head>
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="TremD Impressões 3D"><meta property="og:title" content="${esc(nome)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}/${arquivo}"><meta property="og:image" content="${SITE}/${img}">
+<script>location.replace(${js || JSON.stringify(destino)})</script></head>
 <body><p><a href="${esc(destino)}">Ver ${esc(nome)} no site da TremD</a></p></body></html>
 `);
+const PADRAO = "img/PRT-001.jpg";
+const capa = f => (f.rolos ? Object.keys(f.rolos).flatMap(fotos) : fotos(f.id))[0] || PADRAO;
+const outrosItens = D.P.concat(D.KITS, D.F.filter(f => !fil.includes(f)));
+for (const f of outrosItens) {
+  const nome = f.cat === "Fracionados" ? `Filamento ${f.tipo} ${f.nome} ${f.marca} (fracionado)` : f.cat === "Filamentos" ? `Filamento ${f.tipo} ${f.nome} ${f.marca}` : f.rolos ? `${f.nome} ${f.tipo} ${f.marca}` : f.nome;
+  const valor = f.rolos ? f.pix : f.preco;
+  const sit = D.ESG.has(f.id) ? (f.cat === "Fracionados" ? "Vendido." : "Esgotado.") : f.semPreco ? "Chegando, preço na chegada." : valor != null ? `${brl(valor)} no Pix.` : "Valor a combinar.";
+  ponte(`${f.cat === "Fracionados" ? "filamento" : "ver"}/${f.id.toLowerCase()}.html`, nome, `${sit} TremD, Montes Claros – MG.`, capa(f), `/?cor=${f.id}&link=1`);
+}
+const doGrupo = t => fil.concat(outrosItens).filter(f => t === "Todos" || f.tipo === t || f.cat === t);
+for (const t of ["Todos", "PLA", "PETG", "ABS", "TPU", ...new Set(outrosItens.map(f => f.cat))]) {
+  const s = slug(t), ex = doGrupo(t).find(f => !D.ESG.has(f.id) && capa(f) !== PADRAO), previa = `img/cor/previa-${s}.jpg`;
+  ponte(`ver/lista-${s}.html`, t === "Todos" ? "Produtos para impressão 3D" : /^(PLA|PETG|ABS|TPU)$/.test(t) ? `Filamentos ${t}` : t, "Veja a seleção no site da TremD, Montes Claros – MG.",
+    fs.existsSync(path.join(RAIZ, previa)) ? previa : ex ? capa(ex) : PADRAO, `/?lista=${s}`, `"/?lista=${s}"+(location.search?"&"+location.search.slice(1):"")`);
 }
 
 // lista de todos os filamentos
