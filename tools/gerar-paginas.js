@@ -173,35 +173,37 @@ ${tipos.map(t => `<section><h2>Filamento ${t} em Montes Claros</h2><ul class="li
 // Fora do menu, do Google (noindex) e do sitemap: é para mandar o link no WhatsApp. A amostra vem de img/cor/<id>.jpg (tools/recortar-cores.py); sem ela, entra o tom do cadastro.
 const LOGO = (() => { const i = html.indexOf("M8516 6337"), a = html.lastIndexOf("<svg", i); return html.slice(a, html.indexOf("</svg>", i) + 6); })();
 const nomeCurto = f => f.nome.replace(/ · .*| \([^)]*\)/g, "").replace(/^Outlet /, "").replace(/ Safira e Dourado|Hyper Speed ?/g, "").replace("Tricolor Silk Ametista,", "Tricolor").trim();
+// nome embaixo do código, em até duas linhas (Thiago, 29/12)
+const nomeCartao = f => nomeCurto(f).replace(/^Duo Color Silk /, "Duo ").replace(/^Rainbow Rosa, Amarelo e Verde$/, "Rainbow Amarelo").replace(/^Rainbow Rosa e Verde$/, "Rainbow Rosa").replace("Fluorescente", "Fluor").replace(/^Branco Off White Velvet$/, "Off White Velvet").replace("Azul Shadow e Preto", "Azul e Preto").replace(/^HT Tons de Cinza$/, "Tons de Cinza").replace(/Translúcid([oa])/, "Transl.").replace(/ Premium|^Premium /, "").replace(/^Transl\. (.+)$/, "$1 Transl.").replace(/^Tricolor$/, "Tricolor Silk");
 const vazios = [];
 const amostra = f => { const s = `img/cor/${f.id}.jpg`; if (fs.existsSync(path.join(RAIZ, s))) return "/" + s; vazios.push(cod(f)); return ""; };
 const codF = f => cod(f).replace("-", f.cat === "Fracionados" ? "*-" : "-");
-// Só o menu do site em cima e as cores (Thiago, 29/12): a altura da amostra se ajusta para caber tudo numa tela. --l6/--l8/--l10 = quantas linhas dá com 6, 8 ou 10 colunas.
+// Só o menu do site em cima e as cores (Thiago, 29/12): a altura da amostra se ajusta para caber tudo numa tela. --l8/--l12 = quantas linhas dá com 8 ou 12 colunas; no celular são 5 colunas, para o nome caber.
 const PALETA_CSS = `*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:#fff;color:#111;font:16px/1.4 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.w{max-width:1180px;margin:0 auto;padding:0 8px}
+.w{max-width:1320px;margin:0 auto;padding:0 8px}
 header{border-bottom:3px solid #f7931e}header .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 14px;padding-top:6px}
 header svg{display:block;height:32px;width:auto}.ab{display:flex;gap:6px}.ab a{font-weight:800;font-size:15px;line-height:1.2;text-decoration:none;color:#111;border:2px solid #111;border-radius:999px;padding:4px 14px}.ab a[aria-current]{background:#111;color:#fff}
 .mn{order:2;flex:1 0 100%;display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding:5px 1px 6px}.mn::-webkit-scrollbar{display:none}.mn a{flex:none;color:#111;text-decoration:none;font-weight:700;font-size:13.5px;line-height:20px}.mn a:hover{color:#a85500}
 h1{font-size:14px;line-height:20px;margin:4px 2px;font-weight:800}h1 small{font-weight:500;font-size:12.5px;color:#5d5a55}
 h2{font-size:14px;line-height:20px;margin:8px 2px 4px;font-weight:800}
-ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px 5px;--h:clamp(36px,calc((100svh - 104px)/var(--l6) - 21px),60px)}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 6px;--h:52px}
 li a{display:block;text-align:center;text-decoration:none;color:#111;border-radius:9px}li a:focus-visible{outline:3px solid #f7931e;outline-offset:2px}
 li i{display:block;height:var(--h);border-radius:9px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px #0003}
 .bola li i{width:var(--h);max-width:100%;margin:0 auto;border-radius:50%}
-li b{display:block;font-size:clamp(10.5px,3vw,13px);line-height:16px;font-weight:800;white-space:nowrap;letter-spacing:-.3px}
+li b{display:block;font-size:clamp(10.5px,3vw,13px);line-height:16px;font-weight:800;white-space:nowrap;letter-spacing:-.3px}li span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:clamp(10px,2.8vw,12px);line-height:12.5px;min-height:25px;color:#33312e;letter-spacing:-.2px}
 .n{font-size:13px;color:#5d5a55;margin:10px 2px}.bt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .bt>*{flex:1 1 200px;text-align:center;font:800 15px/1.2 Inter,system-ui,sans-serif;text-decoration:none;color:#111;border:2px solid #f7931e;background:#f7931e;border-radius:12px;padding:11px;cursor:pointer}.bt button{background:#fff;border-color:#111}
-@media(min-width:600px){ul{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px 10px;--h:clamp(44px,calc((100svh - 120px)/var(--l8) - 24px),72px)}li b{line-height:18px}}
+@media(min-width:600px){ul{grid-template-columns:repeat(8,minmax(0,1fr));gap:8px 10px;--h:clamp(48px,calc((100svh - 120px)/var(--l8) - 54px),72px)}li b{line-height:18px}li span{font-size:12px;line-height:14px;min-height:28px}}
 @media(min-width:900px){.w{padding:0 20px}header .w{flex-wrap:nowrap;padding-top:8px;padding-bottom:8px}header svg{height:40px}.mn{flex:1 1 auto;order:0;justify-content:center;gap:24px;padding:0}.mn a{font-size:15px}.ab{order:1}
-ul{grid-template-columns:repeat(10,minmax(0,1fr));gap:6px 12px;--h:clamp(40px,calc((100svh - 212px)/var(--l10) - 25px),84px)}li b{font-size:14px;line-height:19px}h1{font-size:17px;margin:8px 2px 6px;line-height:22px}h1 small{font-size:14px}
+ul{grid-template-columns:repeat(12,minmax(0,1fr));gap:6px 12px;--h:clamp(42px,calc((100svh - 212px)/var(--l12) - 53px),92px)}li b{font-size:14px;line-height:19px}h1{font-size:17px;margin:8px 2px 6px;line-height:22px}h1 small{font-size:14px}
 .n{display:inline-block;margin:10px 16px 14px 2px}.bt{display:inline-flex;margin:8px 0 14px}.bt>*{flex:none;padding:8px 18px;font-size:14px}}`;
 fs.rmSync(path.join(RAIZ, "cores"), { recursive: true, force: true });
 for (const [tipo, outro] of [["PLA", "PETG"], ["PETG", "PLA"]]) {
   const temos = l => l.filter(f => f.tipo === tipo && st(f) === 0).sort(D.porCor);
   const rolos = temos(D.F.filter(f => f.cat === "Filamentos")), frac = temos(D.P.filter(f => f.cat === "Fracionados"));
   const linhas = (c, comFrac) => Math.ceil(rolos.length / c) + (comFrac ? Math.ceil(frac.length / c) : 0) || 1;
-  const dado = f => ({ c: codF(f), i: amostra(f), h: f.hex || "#999", u: `/?cor=${f.id}`, n: nomeCurto(f) });
-  const li = o => `<li><a href="${o.u}" title="${esc(o.n)}" aria-label="${esc(`${o.c}, ${o.n}`)}"><i style="background-color:${o.h}${o.i ? `;background-image:url(${o.i})` : ""}"></i><b>${o.c}</b></a></li>`;
+  const dado = f => ({ c: codF(f), i: amostra(f), h: f.hex || "#999", u: `/?cor=${f.id}`, n: nomeCurto(f), m: nomeCartao(f) });
+  const li = o => `<li><a href="${o.u}" title="${esc(o.n)}" aria-label="${esc(`${o.c}, ${o.n}`)}"><i style="background-color:${o.h}${o.i ? `;background-image:url(${o.i})` : ""}"></i><b>${o.c}</b><span>${esc(o.m)}</span></a></li>`;
   const R1 = rolos.map(dado), R2 = frac.map(dado), dir = `cores/${tipo.toLowerCase()}`, tit = `Cores de ${tipo} em estoque | TremD`, d1 = "Veja as cores, toque na que gostou ou procure pelo código no site.";
   fs.mkdirSync(path.join(RAIZ, dir), { recursive: true });
   fs.writeFileSync(path.join(RAIZ, dir, "index.html"), `<!doctype html>
@@ -214,14 +216,14 @@ for (const [tipo, outro] of [["PLA", "PETG"], ["PETG", "PLA"]]) {
 <header><div class="w"><a href="/" aria-label="TremD, ir para o site">${LOGO}</a>
 <nav class="mn" aria-label="Site"><a href="/">Início</a><a href="/#produtos">Filamentos</a><a href="/impressao-3d-montes-claros.html">Nossos trabalhos</a><a href="/calculadora.html">Calculadora 3D</a><a href="/#contato">Contato</a></nav>
 <nav class="ab" aria-label="Material"><a href="/cores/pla/"${tipo === "PLA" ? ' aria-current="page"' : ""}>PLA</a><a href="/cores/petg/"${tipo === "PETG" ? ' aria-current="page"' : ""}>PETG</a></nav></div></header>
-<main class="w" style="--l6:${linhas(6, 0)};--l8:${linhas(8, 0)};--l10:${linhas(10, 1)}"><h1>${rolos.length} opções de ${tipo} <small>· toque na cor para ver o preço</small></h1>
+<main class="w" style="--l8:${linhas(8, 0)};--l12:${linhas(12, 1)}"><h1>${rolos.length} opções de ${tipo} <small>· toque na cor para ver o preço</small></h1>
 <ul>${R1.map(li).join("")}</ul>
 ${R2.length ? `<h2>Fracionados (menos de 1 kg)</h2><ul>${R2.map(li).join("")}</ul>` : ""}
 <p class="n">Cores próximas do real. Podem variar um pouco conforme a tela e o lote.</p>
 <div class="bt"><a href="/">Ver o site completo</a><button id="img" type="button">Baixar como imagem</button></div></main>
 <script>
 // monta a imagem para o WhatsApp com o que está na página agora
-const T=${JSON.stringify(tipo)}, L=${JSON.stringify(R1.map(({ c, i, h }) => [c, i, h])).replace(/</g, "\\u003c")};
+const T=${JSON.stringify(tipo)}, L=${JSON.stringify(R1.map(({ c, i, h, m }) => [c, i, h, m])).replace(/</g, "\\u003c")};
 document.getElementById("img").addEventListener("click", async e => {
   const b=e.currentTarget, t0=b.textContent; b.disabled=true; b.textContent="Montando a imagem...";
   try {
@@ -230,17 +232,19 @@ document.getElementById("img").addEventListener("click", async e => {
     const svg=document.querySelector("header svg").cloneNode(true); svg.setAttribute("xmlns","http://www.w3.org/2000/svg"); svg.setAttribute("width",332); svg.setAttribute("height",120);
     const logo=await car("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg.outerHTML.replace(/var\\(--logo-ink,\\s*#111\\)/g,"#111")));
     const fs=await Promise.all(L.map(x=>car(x[1]))), C=5, lin=Math.ceil(L.length/C), W=1200, M=22, G=14, cw=(W-2*M-(C-1)*G)/C, top=136, pe=86;
-    const cel=Math.max(130,Math.min(270,Math.floor((1600-top-pe-10)/lin))), ha=cel-52, H=top+lin*cel+pe+10;
+    const cel=Math.max(206,Math.min(290,Math.floor((1600-top-pe-10)/lin))), ha=cel-106, H=top+lin*cel+pe+10;
     const cv=document.createElement("canvas"); cv.width=W; cv.height=H; const x=cv.getContext("2d");
     x.fillStyle="#fff"; x.fillRect(0,0,W,H); if(logo) x.drawImage(logo,M,8,288,104);
     const F="Inter,Arial,sans-serif"; x.fillStyle="#111"; x.textAlign="right"; x.font="800 66px "+F; x.fillText(T,W-M,66);
     x.font="500 27px "+F; x.fillStyle="#444"; x.fillText("em estoque em "+new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}),W-M,102);
     x.fillStyle="#f7931e"; x.fillRect(0,118,W,6);
-    L.forEach(([c,,h],k)=>{ const X=M+k%C*(cw+G), Y=top+Math.floor(k/C)*cel, m=fs[k];
+    L.forEach(([c,,h,n],k)=>{ const X=M+k%C*(cw+G), Y=top+Math.floor(k/C)*cel, m=fs[k];
       x.save(); x.beginPath(); x.roundRect(X,Y,cw,ha,14); x.clip(); x.fillStyle=h; x.fillRect(X,Y,cw,ha);
       if(m){ const r=Math.max(cw/m.width,ha/m.height), sw=cw/r, sh=ha/r; x.drawImage(m,(m.width-sw)/2,(m.height-sh)/2,sw,sh,X,Y,cw,ha); } x.restore();
       x.beginPath(); x.roundRect(X+.5,Y+.5,cw-1,ha-1,14); x.strokeStyle="#0003"; x.stroke();
-      x.fillStyle="#111"; x.textAlign="center"; x.font="800 36px "+F; x.fillText(c,X+cw/2,Y+ha+37); });
+      x.fillStyle="#111"; x.textAlign="center"; x.font="800 36px "+F; x.fillText(c,X+cw/2,Y+ha+35);
+      x.font="500 24px "+F; x.fillStyle="#333"; const ls=[""]; n.split(" ").forEach(p=>{ const u=ls.length-1, j=(ls[u]+" "+p).trim(); if(ls[u]&&x.measureText(j).width>cw+4) ls.push(p); else ls[u]=j; });
+      ls.slice(0,2).forEach((s,q)=>x.fillText(s,X+cw/2,Y+ha+62+q*26,cw+8)); });
     x.fillStyle="#111"; x.fillRect(0,H-pe,W,pe); x.font="700 32px "+F; x.textAlign="left";
     const a="Busque o código em ", z="tremd3d.com.br", wa=x.measureText(a).width, wz=x.measureText(z).width, x0=(W-wa-wz)/2;
     x.fillStyle="#fff"; x.fillText(a,x0,H-32); x.fillStyle="#f7931e"; x.fillText(z,x0+wa,H-32);
