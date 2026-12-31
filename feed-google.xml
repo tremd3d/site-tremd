@@ -61,12 +61,6 @@
 <g:availability>in_stock</g:availability><g:price>95.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Print Pulse</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Azul Escuro</g:color><g:material>PETG</g:material>
 <g:product_type>Filamentos &gt; PETG</g:product_type></item>
-<item><g:id>FIL-135</g:id><g:title>Filamento PETG Azul Lagoa Print Pulse 1,75 mm 1 kg</g:title>
-<g:description>O PETG é mais resistente e um pouco flexível, aguenta mais calor e umidade que o PLA e quase não empena. Bom para peças funcionais, suportes, utilidades e peças que ficam ao ar livre. Rolo de 1 kg, 1,75 mm, acabamento sólido. Também procurado como azul royal. Pronta entrega em Montes Claros – MG.</g:description>
-<g:link>https://tremd3d.com.br/filamento/petg-azul-lagoa-print-pulse-fil-135.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-135-real.jpg</g:image_link>
-<g:availability>in_stock</g:availability><g:price>85.00 BRL</g:price><g:condition>new</g:condition>
-<g:brand>Print Pulse</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Azul Lagoa</g:color><g:material>PETG</g:material>
-<g:product_type>Filamentos &gt; PETG</g:product_type></item>
 <item><g:id>FIL-132</g:id><g:title>Filamento PETG Azul Pavão Print Pulse 1,75 mm 1 kg</g:title>
 <g:description>O PETG é mais resistente e um pouco flexível, aguenta mais calor e umidade que o PLA e quase não empena. Bom para peças funcionais, suportes, utilidades e peças que ficam ao ar livre. Rolo de 1 kg, 1,75 mm, acabamento sólido. Também procurado como azul petróleo. Pronta entrega em Montes Claros – MG.</g:description>
 <g:link>https://tremd3d.com.br/filamento/petg-azul-pavao-print-pulse-fil-132.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-132.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-132-real.jpg</g:additional_image_link>
@@ -648,6 +642,12 @@
 <g:link>https://tremd3d.com.br/filamento/petg-azul-brilho-polimus-fil-089.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-089.jpg</g:image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-089-real.jpg</g:additional_image_link><g:additional_image_link>https://tremd3d.com.br/img/FIL-089-real2.jpg</g:additional_image_link>
 <g:availability>out_of_stock</g:availability><g:price>85.00 BRL</g:price><g:condition>new</g:condition>
 <g:brand>Polimus</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Azul Brilho</g:color><g:material>PETG</g:material>
+<g:product_type>Filamentos &gt; PETG</g:product_type></item>
+<item><g:id>FIL-135</g:id><g:title>Filamento PETG Azul Lagoa Print Pulse 1,75 mm 1 kg</g:title>
+<g:description>O PETG é mais resistente e um pouco flexível, aguenta mais calor e umidade que o PLA e quase não empena. Bom para peças funcionais, suportes, utilidades e peças que ficam ao ar livre. Rolo de 1 kg, 1,75 mm, acabamento sólido. Também procurado como azul royal. Pronta entrega em Montes Claros – MG.</g:description>
+<g:link>https://tremd3d.com.br/filamento/petg-azul-lagoa-print-pulse-fil-135.html</g:link><g:image_link>https://tremd3d.com.br/img/FIL-135-real.jpg</g:image_link>
+<g:availability>out_of_stock</g:availability><g:price>85.00 BRL</g:price><g:condition>new</g:condition>
+<g:brand>Print Pulse</g:brand><g:identifier_exists>no</g:identifier_exists><g:color>Azul Lagoa</g:color><g:material>PETG</g:material>
 <g:product_type>Filamentos &gt; PETG</g:product_type></item>
 <item><g:id>FIL-002</g:id><g:title>Filamento PETG Azul Translúcido Masterprint 1,75 mm 1 kg</g:title>
 <g:description>O PETG é mais resistente e um pouco flexível, aguenta mais calor e umidade que o PLA e quase não empena. Bom para peças funcionais, suportes, utilidades e peças que ficam ao ar livre. Rolo de 1 kg, 1,75 mm, acabamento translúcido. Pronta entrega em Montes Claros – MG.</g:description>
