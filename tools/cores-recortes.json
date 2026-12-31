@@ -46,7 +46,7 @@
 "FIL-065": {"foto": "FIL-065.jpg", "x": 41, "y": 111, "l": 22},
 "FIL-066": {"foto": "FIL-066-real.jpg", "x": 95, "y": 33, "l": 40},
 "FIL-068": {"foto": "FIL-068.jpg", "x": 184, "y": 110, "l": 14},
-"FIL-069": {"foto": "FIL-069.jpg", "x": 62, "y": 115, "l": 24},
+"FIL-069": {"foto": "FIL-069.jpg", "x": 52, "y": 140, "l": 46, "orig": "7780bbe3cb80", "neutro": 1, "luz": 1.38},
 "FIL-070": {"foto": "FIL-070-real.jpg", "x": 149, "y": 132, "l": 32},
 "FIL-071": {"foto": "FIL-071.jpg", "x": 42, "y": 134, "l": 38, "orig": "154f37f0d6c0", "neutro": 1},
 "FIL-072": {"foto": "FIL-072-real2.jpg", "x": 80.0, "y": 110.0, "l": 50.0, "neutro": 1, "orig": "074dc3a222c9"},
