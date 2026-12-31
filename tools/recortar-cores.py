@@ -5,6 +5,7 @@ Rolo novo ou foto real nova: acrescente ou troque a linha em tools/cores-recorte
          Sem acesso à pasta, a amostra que já está em img/cor/ é mantida;
   neutro = 1 tira o tom amarelado/azulado da luz (só em preto, cinza, branco e transparente);
   luz = quanto clarear a foto escura (1.3 = 30%), só para o branco não parecer cinza; use uma etiqueta branca da mesma foto como referência.
+  viva = reforço da cor (1.3 = 30%), só quando o plástico ou o reflexo lavou o tom (vermelho que saiu rosado); compare com o rolo e a etiqueta.
 Sem ids, refaz todas. Precisa de Pillow. Confira o recorte a olho: não pode aparecer carretel, caixa nem reflexo grande."""
 import glob, io, json, os, sys
 from PIL import Image, ImageCms, ImageEnhance, ImageFilter, ImageOps
@@ -34,6 +35,8 @@ for i in sys.argv[1:] or tab:
         s = s.filter(ImageFilter.UnsharpMask(radius=300 / lado, percent=70, threshold=0))
     if c.get("neutro"):
         s = ImageEnhance.Color(s).enhance(0.15)
+    if c.get("viva"):
+        s = ImageEnhance.Color(s).enhance(c["viva"])
     if c.get("luz"):
         s = ImageEnhance.Brightness(s).enhance(c["luz"])
     s.save(os.path.join(RAIZ, "img/cor", i + ".jpg"), quality=84, optimize=True)
