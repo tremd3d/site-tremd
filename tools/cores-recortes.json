@@ -26,7 +26,7 @@
 "FIL-031": {"foto": "FIL-031-real.jpg", "x": 70, "y": 70, "l": 50},
 "FIL-032": {"foto": "FIL-032-real.jpg", "x": 85.0, "y": 108.0, "l": 56.0, "orig": "54abaa1f589c"},
 "FIL-034": {"foto": "FIL-034.jpg", "x": 190, "y": 110, "l": 22},
-"FIL-035": {"foto": "FIL-035-speed.jpg", "x": 30, "y": 110, "l": 40},
+"FIL-035": {"foto": "FIL-035-real3.jpg", "x": 93, "y": 120, "l": 32, "orig": "6d438b70823f"},
 "FIL-039": {"foto": "FIL-039.jpg", "x": 57, "y": 68, "l": 22},
 "FIL-042": {"foto": "FIL-042-real.jpg", "x": 95, "y": 166, "l": 62},
 "FIL-047": {"foto": "FIL-047-real.jpg", "x": 108, "y": 185, "l": 17},
@@ -142,9 +142,8 @@
 "FRA-029": {"foto": "FRA-029-real2.jpg", "x": 98, "y": 85, "l": 27},
 "FRA-030": {"foto": "FRA-030-real2.jpg", "x": 138, "y": 90, "l": 24, "neutro": 1},
 "FRA-031": {"foto": "FRA-031-real.jpg", "x": 57.0, "y": 40.0, "l": 13.0, "orig": "50b3794678f5"},
-"FRA-032": {"foto": "FIL-034.jpg", "x": 190, "y": 110, "l": 40},
+"FRA-032": {"foto": "FIL-034.jpg", "x": 60, "y": 120, "l": 30, "orig": "834bfbb283b1", "luz": 1.12},
 "FRA-033": {"foto": "FRA-033-real2.jpg", "x": 91, "y": 90, "l": 26},
 "FRA-035": {"foto": "FRA-035-rolo.jpg", "orig": "88350bc67d1a", "x": 116, "y": 82, "l": 27.5, "neutro": 1},
-"FRA-036": {"foto": "FRA-036-rolo.jpg", "x": 49.9, "y": 74.5, "l": 14.9, "neutro": 1, "orig": "1c77f1610b96"},
-"FRA-037": {"foto": "FRA-037-real2.jpg", "x": 93, "y": 120, "l": 32, "orig": "6d438b70823f"}
+"FRA-036": {"foto": "FRA-036-rolo.jpg", "x": 49.9, "y": 74.5, "l": 14.9, "neutro": 1, "orig": "1c77f1610b96"}
 }
