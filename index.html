@@ -1645,7 +1645,7 @@ const PROJETO = new Set(["FIL-067","FIL-080"]);
 const esgTxt = f => f.cat==="Fracionados" ? "Vendido" : "Esgotado";
 // chegando: faixa laranja, dá para reservar pelo WhatsApp
 // chegando: previsão = 1º dia do prazo do vendedor + 1 dia (regra do Thiago, 18/12). "" = sem data
-const CHEG_ATE = {"FIL-154":"","FIL-153":"","FIL-145":"03/01","FIL-143":"08/01","FIL-063":"03/01","FIL-075":"04/01","FIL-103":"29/12"};
+const CHEG_ATE = {"FIL-154":"15/01","FIL-153":"07/01","FIL-145":"03/01","FIL-143":"08/01","FIL-063":"03/01","FIL-075":"04/01","FIL-103":"06/01"};
 // kit segue o rolo: se algum rolo está chegando, o kit também (vale a previsão mais tardia; sem data se algum rolo não tiver)
 KITS.forEach(k=>{ const ch=Object.keys(k.rolos).filter(id=>id in CHEG_ATE); if(!ch.length) return;
   const ds=ch.map(id=>CHEG_ATE[id]); const dm=d=>{const [a,b]=d.split("/").map(Number); return (b<12?b+12:b)*100+a;};
