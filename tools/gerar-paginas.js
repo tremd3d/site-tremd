@@ -30,7 +30,7 @@ const arq = f => url(f).replace(SITE + "/", "");
 // outro nome da cor (APELIDO no index.html), para quem procura assim
 const tambem = f => D.APELIDO[f.id] ? ` Também procurado como ${D.APELIDO[f.id]}.` : "";
 // item que mudou de nome: o endereço antigo redireciona para a página atual
-const ANTIGAS = {"pla-dourado-hyper-speed-digital-qualy-fil-074.html":"FIL-074", "pla-azul-claro-onyon-3d-fil-035.html": "FIL-035", "petg-vinho-easy-print-fil-116.html": "FIL-116",
+const ANTIGAS = {"pla-laranja-sunrise-masterprint-fil-146.html":"FIL-146","pla-dourado-hyper-speed-digital-qualy-fil-074.html":"FIL-074", "pla-azul-claro-onyon-3d-fil-035.html": "FIL-035", "petg-vinho-easy-print-fil-116.html": "FIL-116",
   "pla-matte-branco-sol3d-fil-122.html": "FIL-122",
   "pla-matte-preto-sol3d-fil-123.html": "FIL-123",
   "pla-matte-cinza-sol3d-fil-124.html": "FIL-124",
