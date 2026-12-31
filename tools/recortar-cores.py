@@ -3,10 +3,11 @@ Rolo novo ou foto real nova: acrescente ou troque a linha em tools/cores-recorte
   foto = arquivo em img/ (prefira a foto real); x, y = centro do recorte e l = largura, medidos com a foto reduzida a 226 px no lado maior;
   orig = final do nome da foto original que o Thiago mandou (pasta UPLOADS, 4000 px): quando existe, x, y e l valem para ela e a amostra sai bem mais nítida.
          Sem acesso à pasta, a amostra que já está em img/cor/ é mantida;
-  neutro = 1 tira o tom amarelado/azulado da luz (só em preto, cinza, branco e transparente).
+  neutro = 1 tira o tom amarelado/azulado da luz (só em preto, cinza, branco e transparente);
+  luz = quanto clarear a foto escura (1.3 = 30%), só para o branco não parecer cinza; use uma etiqueta branca da mesma foto como referência.
 Sem ids, refaz todas. Precisa de Pillow. Confira o recorte a olho: não pode aparecer carretel, caixa nem reflexo grande."""
-import glob, json, os, sys
-from PIL import Image, ImageEnhance, ImageFilter, ImageOps
+import glob, io, json, os, sys
+from PIL import Image, ImageCms, ImageEnhance, ImageFilter, ImageOps
 UPLOADS = os.environ.get("UPLOADS", "/mnt/project-files/uploads/hearth/")
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 tab = json.load(open(os.path.join(RAIZ, "tools/cores-recortes.json"), encoding="utf-8"))
@@ -19,7 +20,11 @@ for i in sys.argv[1:] or tab:
         if not arq:
             print("sem a foto original, mantive a amostra atual:", i)
             continue
-    a = ImageOps.exif_transpose(Image.open(arq)).convert("RGB")
+    a = Image.open(arq)
+    icc = a.info.get("icc_profile")
+    a = ImageOps.exif_transpose(a).convert("RGB")
+    if icc:  # foto de iPhone vem em Display P3: sem converter, a cor sai lavada
+        a = ImageCms.profileToProfile(a, ImageCms.ImageCmsProfile(io.BytesIO(icc)), ImageCms.createProfile("sRGB"))
     k = max(a.size) / 226
     lado = min(c["l"] * 8 / 11 * k, *a.size)
     x = min(max(0, c["x"] * k - lado / 2), a.width - lado)
@@ -29,5 +34,7 @@ for i in sys.argv[1:] or tab:
         s = s.filter(ImageFilter.UnsharpMask(radius=300 / lado, percent=70, threshold=0))
     if c.get("neutro"):
         s = ImageEnhance.Color(s).enhance(0.15)
+    if c.get("luz"):
+        s = ImageEnhance.Brightness(s).enhance(c["luz"])
     s.save(os.path.join(RAIZ, "img/cor", i + ".jpg"), quality=84, optimize=True)
 print("ok")
