@@ -145,5 +145,6 @@
 "FRA-032": {"foto": "FIL-034.jpg", "x": 190, "y": 110, "l": 40},
 "FRA-033": {"foto": "FRA-033-real2.jpg", "x": 91, "y": 90, "l": 26},
 "FRA-035": {"foto": "FRA-035-rolo.jpg", "orig": "88350bc67d1a", "x": 116, "y": 82, "l": 27.5, "neutro": 1},
-"FRA-036": {"foto": "FRA-036-rolo.jpg", "x": 49.9, "y": 74.5, "l": 14.9, "neutro": 1, "orig": "1c77f1610b96"}
+"FRA-036": {"foto": "FRA-036-rolo.jpg", "x": 49.9, "y": 74.5, "l": 14.9, "neutro": 1, "orig": "1c77f1610b96"},
+"FRA-037": {"foto": "FRA-037-real2.jpg", "x": 93, "y": 120, "l": 32, "orig": "6d438b70823f"}
 }
