@@ -6,8 +6,8 @@ Rolo novo ou foto real nova: acrescente ou troque a linha em tools/cores-recorte
   neutro = 1 tira o tom amarelado/azulado da luz (só em preto, cinza, branco e transparente);
   luz = quanto clarear a foto escura (1.3 = 30%), só para o branco não parecer cinza; use uma etiqueta branca da mesma foto como referência.
 Sem ids, refaz todas. Precisa de Pillow. Confira o recorte a olho: não pode aparecer carretel, caixa nem reflexo grande."""
-import glob, json, os, sys
-from PIL import Image, ImageEnhance, ImageFilter, ImageOps
+import glob, io, json, os, sys
+from PIL import Image, ImageCms, ImageEnhance, ImageFilter, ImageOps
 UPLOADS = os.environ.get("UPLOADS", "/mnt/project-files/uploads/hearth/")
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 tab = json.load(open(os.path.join(RAIZ, "tools/cores-recortes.json"), encoding="utf-8"))
@@ -20,7 +20,11 @@ for i in sys.argv[1:] or tab:
         if not arq:
             print("sem a foto original, mantive a amostra atual:", i)
             continue
-    a = ImageOps.exif_transpose(Image.open(arq)).convert("RGB")
+    a = Image.open(arq)
+    icc = a.info.get("icc_profile")
+    a = ImageOps.exif_transpose(a).convert("RGB")
+    if icc:  # foto de iPhone vem em Display P3: sem converter, a cor sai lavada
+        a = ImageCms.profileToProfile(a, ImageCms.ImageCmsProfile(io.BytesIO(icc)), ImageCms.createProfile("sRGB"))
     k = max(a.size) / 226
     lado = min(c["l"] * 8 / 11 * k, *a.size)
     x = min(max(0, c["x"] * k - lado / 2), a.width - lado)
