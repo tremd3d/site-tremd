@@ -80,7 +80,7 @@
 "FIL-102": {"foto": "FIL-102-real.jpg", "x": 25, "y": 160, "l": 28},
 "FIL-103": {"foto": "FIL-103.jpg", "x": 92, "y": 100, "l": 14},
 "FIL-106": {"foto": "FIL-106-real.jpg", "x": 100, "y": 85, "l": 40},
-"FIL-107": {"foto": "FIL-107.jpg", "x": 52, "y": 110, "l": 42},
+"FIL-107": {"foto": "FIL-107.jpg", "x": 66, "y": 122, "l": 38, "orig": "b11593ea5b00", "luz": 1.25},
 "FIL-108": {"foto": "FIL-108-real.jpg", "x": 110, "y": 115, "l": 60},
 "FIL-109": {"foto": "FIL-109-real.jpg", "x": 107.0, "y": 195.0, "l": 28.0, "orig": "66527f1c2443"},
 "FIL-110": {"foto": "FIL-110-real.jpg", "x": 80.0, "y": 200.0, "l": 26.0, "neutro": 1, "orig": "7233aefdfc15"},
